@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 from common import *
 import json
-b='''<div class="hero rv"><img class="hero-img" src="img/engraving.jpg" alt="">
-<h1>🗺️ 历史 · 故事线 · 地理 · 文化</h1><p class="sub">把多特信经放回 17 世纪初的低地国家：战争中的新兴共和国、大学里的神学争论、省议会与亲王的权力角力，以及一场汇聚欧洲改革宗的国际大会。</p></div>'''
+b='''<div class="hero big rv"><div class="hero-glow"></div><img class="hero-img" src="img/engraving.jpg" alt="" width="420" height="300" decoding="async">
+<div class="chips"><span class="chip">🇳🇱 低地国家</span><span class="chip">⚔️ 八十年战争</span><span class="chip">🕊️ 十二年停战</span></div>
+<h1>🗺️ 历史 · 故事线 · 地理 · 文化</h1><p class="sub">把信经放回 17 世纪初的低地国家：<mark class="m-key">战争中的新兴共和国</mark>、大学讲堂的神学争论、<span class="m-hard">省议会与亲王的权力角力</span>，以及一场汇聚欧洲改革宗的国际大会。</p></div>'''
 TL=[('1559/60','奥德瓦特','雅各·阿米念（Jacobus Arminius）出生。','#94a3b8'),
 ('1561','南尼德兰','德布利写成《比利时信条》，向西班牙腓力二世表明改革宗信徒是守法的公民。','#38bdf8'),
 ('1563','海德堡','选帝侯腓德烈三世下令编写的《海德堡要理问答》出版。','#38bdf8'),
@@ -33,6 +34,23 @@ TL=[('1559/60','奥德瓦特','雅各·阿米念（Jacobus Arminius）出生。'
 ('1643–1649','威斯敏斯特','威斯敏斯特会议召开，其信仰告白在恩典教义上与多特一致。','#38bdf8'),
 ('1648','明斯特','《明斯特和约》：西班牙正式承认荷兰共和国独立。','#94a3b8')]
 tl=''.join(f'<div class="tl rv" style="--c:{c}"><div class="glass"><span class="yr">{y}</span> <span class="where">📍 {w}</span><div>{t}</div></div></div>' for y,w,t,c in TL)
+ERA=[(1559,1568,'信仰与逼迫','#38bdf8'),(1568,1603,'独立战争','#f43f5e'),(1603,1610,'莱顿之争','#a78bfa'),(1610,1618,'抗辩危机','#e11d48'),(1618,1619.5,'多特大会','#059669'),(1619.5,1648,'余波·和约','#94a3b8')]
+a0,a1=1559,1648
+band=''.join(f'<div class="era" style="--l:{(x-a0)/(a1-a0)*100:.2f}%;--w:{(y-x)/(a1-a0)*100:.2f}%;--c:{c}" title="{int(x)}–{int(y)} {t}"><span>{t}</span></div>' for x,y,t,c in ERA)
+ticks=''.join(f'<span style="--l:{(y-a0)/(a1-a0)*100:.2f}%">{y}</span>' for y in [1559,1568,1603,1610,1618,1648])
+b+=sec('eras','📏','时代刻度：90 年一眼看完',f'<div class="glass rv"><div class="eraband">{band}</div><div class="eraticks">{ticks}</div>'+call('key','抓住关键年份','^^1561 比利时信条 · 1563 海德堡 · 1610 抗辩书 · 1618-19 多特^^ —— 三项联合信条 ==58 年间==先后成形。')+'</div>')
+b+=sec('power','🏛️','权力结构：为什么神学争论变成政治危机',mm('''flowchart TB
+  SG["联省议会 States General<br/>召集全国大会"] --- MA["执政 莫里斯亲王<br/>军队 · 支持反抗辩派"]
+  SG --- HO["荷兰省议会<br/>大议长 奥尔登巴内费尔特"]
+  HO -->|"保护 · 宽容"| RE["抗辩派 Remonstrants<br/>1610 抗辩书"]
+  MA -->|"1618 逮捕大议长"| HO
+  CR["反抗辩派 Contra-Remonstrants<br/>难民教会 · 多数牧师"] -->|"要求全国教会会议"| SG
+  SG ==>|"1618.11"| SY["🏛️ 多特大会<br/>国内+外国代表"]
+  SY ==>|"1619"| CD["📜 多特信经"]
+  style SY fill:#059669,color:#fff,stroke:#059669
+  style CD fill:#e11d48,color:#fff,stroke:#e11d48
+  style RE fill:#7c3aed,color:#fff,stroke:#7c3aed
+  style MA fill:#d97706,color:#fff,stroke:#d97706''','政治与教会的交织（简化）')+call('core','一句话','表面是**预定论**之争，深处是==教会与国家谁说了算==、==各省主权与联省团结==之争。'))
 b+=sec('timeline','⏳','时间线（1559–1648）',f'<div class="timeline">{tl}</div>')
 # storyline
 ST=[('第一幕','🔥 风暴前夜：信仰与自由的战争（1559–1600）','低地国家十七省属于西班牙哈布斯堡王朝。改革宗信徒遭受宗教裁判所逼迫，德布利以《比利时信条》为信仰辩护并殉道。1568年起，北方各省在奥兰治的威廉领导下反抗西班牙，宗教自由与政治独立交织在一起。大量南方（弗兰德、布拉班特）改革宗难民北迁，成为荷兰改革宗教会的骨干。'),
@@ -68,7 +86,7 @@ PL=[('多特雷赫特 Dordrecht',51.8133,4.6901,'#059669','🏛️ 多特大会�
 ('瓦朗谢讷 Valenciennes',50.3579,3.5234,'#f43f5e','🔥 1567年德布利殉道。'),
 ('威斯敏斯特 Westminster',51.4994,-0.1273,'#a78bfa','📙 1643–1649 威斯敏斯特会议。')]
 b+=sec('geo','🗺️','地理位置：从欧洲各地汇聚多特',
-'<div class="glass rv"><div id="map"></div><p class="muted" style="font-size:.85rem">🟢 大会 · 🟣 学术/教会中心 · 🔴 抗辩/逼迫 · 🔵 外国代表来源 · 虚线：外国代表前往多特雷赫特的方向（示意）。地图底图 © OpenStreetMap 贡献者。</p></div>'+
+'<div class="glass rv"><div id="map" class="lazymap"><button class="btn" id="mapLoad">🗺️ 加载交互地图</button></div><p class="muted" style="font-size:.85rem">🟢 大会 · 🟣 学术/教会中心 · 🔴 抗辩/逼迫 · 🔵 外国代表来源 · 虚线：外国代表前往多特雷赫特的方向（示意）。地图底图 © OpenStreetMap 贡献者。</p></div>'+
 table(['代表来源','代表人物（部分）','备注'],[
 ['🇳🇱 荷兰各省','博格曼（主席）、戈马鲁斯、卢贝图斯、亨米乌斯（书记）','各省教会代表 + 大学教授 + 联省议会政治代表'],
 ['🇬🇧 英国','乔治·卡尔顿、约翰·达文南特、约瑟·霍尔（后由古德接替）、撒母耳·沃德；苏格兰的巴尔坎夸尔','英王詹姆士一世派遣；在第二项的表述上持较温和的“普遍充足性”立场'],
@@ -91,10 +109,10 @@ PE=[('img/arminius.jpg','雅各·阿米念','Jacobus Arminius，1559/60–1609',
 (None,'莫里斯亲王','Maurits van Oranje，1567–1625','奥兰治的威廉之子，联省执政、军事统帅；1617年后支持反抗辩派，促成全国大会。'),
 (None,'约翰内斯·博格曼','Johannes Bogerman，1576–1637','弗里斯兰牧师，多特大会主席；后参与国家译本旧约翻译。'),
 (None,'西门·埃皮斯科皮乌斯','Simon Episcopius，1583–1643','抗辩派代表团领袖，后成为抗辩派神学院院长。')]
-pe=''.join(f'<div class="glass card rv person">{f"<img src=\"{im}\" alt=\"{n}\" loading=\"lazy\">" if im else "<div style=\"width:78px;height:98px;border-radius:12px;display:grid;place-items:center;font-size:2rem;background:var(--glass2);flex:0 0 auto\">👤</div>"}<div><b>{n}</b><div class="muted" style="font-size:.8rem">{e}</div><p style="margin:.3em 0 0">{d}</p></div></div>' for im,n,e,d in PE)
+pe=''.join(f'<div class="glass card rv person">{f"<img src=\"{im}\" alt=\"{n}\" loading=\"lazy\" decoding=\"async\" width=\"78\" height=\"98\">" if im else "<div style=\"width:78px;height:98px;border-radius:12px;display:grid;place-items:center;font-size:2rem;background:var(--glass2);flex:0 0 auto\">👤</div>"}<div><b>{n}</b><div class="muted" style="font-size:.8rem">{e}</div><p style="margin:.3em 0 0">{d}</p></div></div>' for im,n,e,d in PE)
 b+=sec('people','👥','人物群像',f'<div class="grid g3">{pe}</div>')
-b+=sec('gallery','🖼️','历史图像','<div class="grid g3">'+''.join(f'<figure class="glass rv"><img src="{s}" alt="{c}" loading="lazy" style="border-radius:12px;width:100%"><figcaption>{c}</figcaption></figure>' for s,c in [('img/synod.jpg','多特大会（17世纪版画，公有领域，Wikimedia Commons）'),('img/engraving.jpg','多特大会会场版画（17世纪荷兰，公有领域，Wikimedia Commons）'),('img/grotekerk.jpg','多特雷赫特大教堂 Grote Kerk（Wikimedia Commons，CC BY-SA 3.0 NL）')])+'</div>')
-b+='<div class="pager"><a class="glass card" href="index.html">⬅ 总览</a><a class="glass card" style="text-align:right" href="head1.html">📜 第一项教义：拣选与弃绝 ➡</a></div>'
-js='<script>(function(){var P='+json.dumps(PL,ensure_ascii=False)+';var m=L.map("map",{scrollWheelZoom:false}).setView([51.2,5.2],5);L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:"&copy; OpenStreetMap"}).addTo(m);var D=[51.8133,4.6901];P.forEach(function(p){var ic=L.divIcon({className:"",html:"<div style=\\"width:16px;height:16px;border-radius:50%;background:"+p[3]+";border:2px solid #fff;box-shadow:0 0 12px "+p[3]+"\\"></div>",iconSize:[16,16],iconAnchor:[8,8]});L.marker([p[1],p[2]],{icon:ic}).addTo(m).bindPopup("<b>"+p[0]+"</b><br>"+p[4]);if(p[3]=="#38bdf8")L.polyline([[p[1],p[2]],D],{color:"#38bdf8",weight:2,dashArray:"6 6",opacity:.7}).addTo(m)});L.circle(D,{radius:30000,color:"#059669",fillOpacity:.15}).addTo(m);setTimeout(function(){m.invalidateSize()},500);window.addEventListener("resize",function(){m.invalidateSize()})})();</script>'
-open('../history.html','w').write(page('history.html','历史·地理·文化',b,extra_js=js,leaflet=True))
+b+=sec('gallery','🖼️','历史图像','<div class="grid g3">'+''.join(f'<figure class="glass rv"><img src="{s}" alt="{c}" loading="lazy" decoding="async" width="600" height="420" style="border-radius:12px;width:100%;height:auto"><figcaption>{c}</figcaption></figure>' for s,c in [('img/synod.jpg','多特大会（17世纪版画，公有领域，Wikimedia Commons）'),('img/engraving.jpg','多特大会会场版画（17世纪荷兰，公有领域，Wikimedia Commons）'),('img/grotekerk.jpg','多特雷赫特大教堂 Grote Kerk（Wikimedia Commons，CC BY-SA 3.0 NL）')])+'</div>')
+b+='<nav class="pager"><a class="glass" href="index.html"><small>上一页</small>⬅ 总览</a><a class="glass r" href="head1.html"><small>下一页</small>📜 第一项：拣选与弃绝 ➡</a></nav>'
+js='<script>window.initMap=function(){var e=document.getElementById("map");e.innerHTML="";var P='+json.dumps(PL,ensure_ascii=False)+';var m=L.map("map",{scrollWheelZoom:false}).setView([51.2,5.2],5);L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:"&copy; OpenStreetMap"}).addTo(m);var D=[51.8133,4.6901];P.forEach(function(p){var ic=L.divIcon({className:"",html:"<div style=\\"width:16px;height:16px;border-radius:50%;background:"+p[3]+";border:2px solid #fff;box-shadow:0 0 12px "+p[3]+"\\"></div>",iconSize:[16,16],iconAnchor:[8,8]});L.marker([p[1],p[2]],{icon:ic}).addTo(m).bindPopup("<b>"+p[0]+"</b><br>"+p[4]);if(p[3]=="#38bdf8")L.polyline([[p[1],p[2]],D],{color:"#38bdf8",weight:2,dashArray:"6 6",opacity:.7}).addTo(m)});L.circle(D,{radius:30000,color:"#059669",fillOpacity:.15}).addTo(m);setTimeout(function(){m.invalidateSize()},500);window.addEventListener("resize",function(){m.invalidateSize()},{passive:true})};</script>'
+open('../history.html','w').write(page('history.html','历史·地理·文化',b,extra_js=js,map_=True))
 print('history ok')

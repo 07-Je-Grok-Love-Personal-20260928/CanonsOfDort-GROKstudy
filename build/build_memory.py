@@ -8,7 +8,7 @@ for hk in ['h1','h2','h34','h5']:
     h=HEADS[hk]
     for n,e in ART[hk].items():
         t=byp[f'/{h["sec"]}/{n}']['title']
-        cards.append({'h':h['no'],'c':h['color'],'f':t,'b':e['k']})
+        cards.append({'h':h['no'],'c':h['color'],'f':t,'b':re.sub(r'(\*\*|==|~~|!!|\^\^|%%)','',e['k']),'m':e['m']})
 Q=[('多特大会召开于哪座城市？',['莱顿','多特雷赫特','海牙','阿姆斯特丹'],1,'Dordrecht（多特），会期1618.11.13–1619.5.29。'),
 ('《抗辩书》是哪一年提出的？',['1561','1603','1610','1619'],2,'1610年，46位牧师在豪达签署。'),
 ('多特信经的正确教义次序是？',['T-U-L-I-P','U-L-T-I-P','L-U-T-I-P','P-I-L-U-T'],1,'信经次序：拣选(U)—救赎(L)—败坏与恩典(T·I)—持守(P)。'),
@@ -27,22 +27,24 @@ Q=[('多特大会召开于哪座城市？',['莱顿','多特雷赫特','海牙',
 ('比利时信条第几条明确接受三大普世信经？',['第1条','第9条','第16条','第37条'],1,'第九条 三位一体论的圣经依据。'),
 ('多特信经错谬反驳共多少条？',['27','34','37','59'],1,'9+7+9+9=34。'),
 ('“救恩的金链”出自哪段经文？',['约3:16','罗8:30','弗2:8','诗23'],1,'预定—呼召—称义—得荣耀。')]
-b='''<div class="hero rv"><h1>🧠 记忆训练营</h1><p class="sub">口诀 · 颜色 · 数字 · 闪卡 · 测验 —— 让五项教义刻在心版上。</p></div>'''
+b='''<div class="hero rv"><div class="hero-glow"></div><h1>🧠 记忆训练营</h1><p class="sub">口诀 · 颜色 · 数字 · 闪卡 · 测验 —— 让五项教义刻在心版上。</p></div>'''
+prog='<div class="grid g4">'+''.join(f'<div class="glass rv prog" data-head="{k}" data-total="{len(ART[k])}" style="--c:{HEADS[k]["color"]}"><div class="ring-p"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.9" class="rb"/><circle cx="18" cy="18" r="15.9" class="rf"/></svg><b>0%</b></div><div><b>{HEADS[k]["icon"]} {HEADS[k]["short"]}</b><div class="muted tiny"><span class="pc">0</span> / {len(ART[k])} 条已背</div><a class="tiny" href="{HEADS[k]["slug"]}.html#articles">去背诵 ➜</a></div></div>' for k in ['h1','h2','h34','h5'])+'</div>'
+b+=sec('progress','📈','我的背诵进度',prog+call('note','怎么记录','在各教义页每条的右上角点 ☆ 已背，进度保存在本机浏览器（localStorage），这里自动汇总。')+'<p class="center"><button class="btn" id="memReset">🗑️ 清空进度</button></p>')
 mn=f'''<div class="grid g4">
 <div class="glass card rv" style="border-top:4px solid var(--h1)"><h3>🔤 中文五字诀</h3><p style="font-size:1.6rem;font-family:var(--serif);text-align:center;letter-spacing:.3em"><span style="color:var(--h1)">选</span><span style="color:var(--h2)">赎</span><span style="color:var(--h34)">败</span><span style="color:var(--h34)">召</span><span style="color:var(--h5)">守</span></p><p>选（拣选）· 赎（救赎）· 败（败坏）· 召（有效呼召）· 守（保守）—— 正是信经本身的次序。</p></div>
-<div class="glass card rv" style="border-top:4px solid var(--h2)"><h3>✨ 三一口诀</h3><p style="font-size:1.25rem;text-align:center;font-family:var(--serif)">父<b class="em-red">选</b>、子<b class="em-gold">赎</b>、灵<b class="em-vio">召</b>、神<b class="em-green">守</b></p><p>三一神的工作次序，对应四个部分。</p></div>
+<div class="glass card rv" style="border-top:4px solid var(--h2)"><h3>✨ 三一口诀</h3><p style="font-size:1.25rem;text-align:center;font-family:var(--serif)">父<b style="color:var(--h1)">选</b>、子<b style="color:var(--h2)">赎</b>、灵<b style="color:var(--h34)">召</b>、神<b style="color:var(--h5)">守</b></p><p>三一神的工作次序，对应四个部分。</p></div>
 <div class="glass card rv" style="border-top:4px solid var(--h34)"><h3>🔢 数字诀</h3><p style="font-size:1.25rem;text-align:center"><b>18 · 9 · 17 · 15</b> ＝ 59条<br><b>9 · 7 · 9 · 9</b> ＝ 34条驳斥</p><p>“一八、九、一七、一五”；驳斥“九七九九”。</p></div>
 <div class="glass card rv" style="border-top:4px solid var(--h5)"><h3>📅 年份诀</h3><p style="text-align:center;font-size:1.1rem"><b>1610</b> 抗辩书 → <b>1618</b> 开幕 → <b>1619</b> 签署</p><p>“十年争、八年开、九年成”。</p></div></div>
-<div class="grid g4" style="margin-top:16px">{''.join(f'<div class="glass card rv" style="border-left:6px solid {HEADS[k]["color"]}"><span class="tag" style="--c:{HEADS[k]["color"]}">{HEADS[k]["no"]}</span><h3>{HEADS[k]["icon"]} {HEADS[k]["short"]}</h3><p>{HEADS[k]["hook"]}</p></div>' for k in ['h1','h2','h34','h5'])}</div>'''
+<div class="grid g4" style="margin-top:16px">{''.join(f'<div class="glass card rv" style="border-left:6px solid {HEADS[k]["color"]}"><span class="tag" style="--c:{HEADS[k]["color"]}">{HEADS[k]["no"]}</span><h3>{HEADS[k]["icon"]} {HEADS[k]["short"]}</h3><p>{mk(HEADS[k]["hook"])}</p></div>' for k in ['h1','h2','h34','h5'])}</div>'''
 b+=sec('mnemonic','💡','口诀与记忆钩子',mn)
-b+=sec('colors','🎨','颜色编码（全站通用）','<div class="glass rv legend">'+''.join(f'<span class="chip"><span style="width:14px;height:14px;border-radius:4px;background:{c};display:inline-block"></span>{t}</span>' for c,t in [('#e11d48','第一项 拣选'),('#f59e0b','第二项 救赎'),('#7c3aed','第三四项 败坏与恩典'),('#059669','第五项 持守'),('#f5c451','🎯 重点'),('#f43f5e','⚠️ 难点 / 错谬'),('#34d399','🌱 应用'),('#38bdf8','🤝 圣约'),('#a78bfa','📖 圣经神学')])+'</div>')
+b+=sec('colors','🏷️','标记图例 · 颜色编码',f'<div class="glass rv">{legend_html()}</div>')
 b+=sec('flash','🃏',f'闪卡（{len(cards)} 张：条目标题 → 一句话核心）','''<div class="glass rv"><div class="sticky-tools" style="position:static"><select id="fcSel" class="btn"><option value="">全部教义</option><option>第一项教义</option><option>第二项教义</option><option>第三、四项教义</option><option>第五项教义</option></select><button class="btn" id="fcPrev">⬅ 上一张</button><button class="btn" id="fcFlip">🔄 翻面</button><button class="btn" id="fcNext">下一张 ➡</button><button class="btn" id="fcShuf">🔀 洗牌</button><span class="chip" id="fcPos"></span></div>
-<div class="fc-wrap"><div class="fc" id="fc"><div class="front"><span class="tag" id="fcH"></span><b id="fcF"></b><p class="muted">点击卡片翻面</p></div><div class="back"><b id="fcB" style="font-size:1.15rem;font-family:var(--serif)"></b></div></div></div></div>''')
+<div class="fc-wrap"><div class="fc" id="fc"><div class="front"><span class="tag" id="fcH"></span><b id="fcF"></b><p class="muted">点击卡片翻面</p></div><div class="back"><b id="fcB" style="font-size:1.15rem;font-family:var(--serif)"></b><p class="m-hook" id="fcM"></p></div></div></div></div>''')
 b+=sec('quiz','✅',f'自我测验（{len(Q)} 题）','<div class="glass rv qz" id="quizBox"></div><p class="center"><button class="btn on" id="quizReset">🔁 重新测验</button> <span class="chip" id="quizScore"></span></p>')
-b+=sec('verses','📖','钥匙经文背诵卡','<div class="grid g4">'+''.join(f'<div class="glass card rv" style="border-top:4px solid {HEADS[k]["color"]}"><h3 style="margin-top:0">{HEADS[k]["icon"]} {HEADS[k]["short"]}</h3><p>'+'　'.join(f'<span class="verse">{v}</span>' for v in HEADS[k]['verses'])+'</p></div>' for k in ['h1','h2','h34','h5'])+'</div>')
+b+=sec('verses','📖','钥匙经文背诵卡','<div class="grid g4">'+''.join(f'<div class="glass card rv" style="border-top:4px solid {HEADS[k]["color"]}"><h3 style="margin-top:0">{HEADS[k]["icon"]} {HEADS[k]["short"]}</h3><p>'+'　'.join(f'<span class="m-bib">{v}</span>' for v in HEADS[k]['verses'])+'</p></div>' for k in ['h1','h2','h34','h5'])+'</div>')
 b+=sec('plan','🗓️','七天背诵计划',table(['天','内容','方法'],[['Day 1','总览 + 历史故事线','讲给别人听：六幕剧'],['Day 2','第一项 1-9条','闪卡 + 遮盖背诵第7条'],['Day 3','第一项 10-18条 + 驳斥','背诵罗11:33-36'],['Day 4','第二项全部','“价值无限、意图特定、果效确实”'],['Day 5','第三四项 1-9条','流程图默画'],['Day 6','第三四项 10-17条','填空背诵第11、16条'],['Day 7','第五项 + 三项对比','完成测验，满分为止']]))
 js='<script>(function(){var C='+json.dumps(cards,ensure_ascii=False)+',Q='+json.dumps(Q,ensure_ascii=False)+''';
-var list=C.slice(),i=0,fc=document.getElementById('fc');function show(){if(!list.length)return;var c=list[i];fc.classList.remove('flip');var t=document.getElementById('fcH');t.textContent=c.h;t.style.setProperty('--c',c.c);document.getElementById('fcF').textContent=c.f;document.getElementById('fcB').textContent=c.b;document.getElementById('fcPos').textContent=(i+1)+' / '+list.length}
+var list=C.slice(),i=0,fc=document.getElementById('fc');function show(){if(!list.length)return;var c=list[i];fc.classList.remove('flip');var t=document.getElementById('fcH');t.textContent=c.h;t.style.setProperty('--c',c.c);document.getElementById('fcF').textContent=c.f;document.getElementById('fcB').textContent=c.b;document.getElementById('fcM').textContent='🪝 '+c.m;document.getElementById('fcPos').textContent=(i+1)+' / '+list.length}
 fc.onclick=function(){fc.classList.toggle('flip')};document.getElementById('fcFlip').onclick=function(){fc.classList.toggle('flip')};
 document.getElementById('fcNext').onclick=function(){i=(i+1)%list.length;show()};document.getElementById('fcPrev').onclick=function(){i=(i-1+list.length)%list.length;show()};
 document.getElementById('fcShuf').onclick=function(){for(var k=list.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=list[k];list[k]=list[j];list[j]=t}i=0;show()};
@@ -71,10 +73,14 @@ S=[('📚 主要原文来源','https://ccifellowship.org','基督教华人网络
 ('🎓 神学院','https://canadianreformedseminary.ca','Canadian Reformed Theological Seminary'),
 ('🎓 神学院','https://www.wts.edu','Westminster Theological Seminary'),
 ('🎓 神学院','https://crts.edu','Canadian Reformed Theological Seminary (crts.edu)')]
-b='<div class="hero rv"><h1>🔗 资料来源 · 版本说明</h1><p class="sub">原文出处、参考网站、图像版权与版本记录。</p></div>'
+b='<div class="hero rv"><div class="hero-glow"></div><h1>🔗 资料来源 · 版本说明</h1><p class="sub">原文出处、参考网站、图像版权与版本记录。</p></div>'
 b+=sec('src','📚','参考网站',table(['类别','网址','说明'],[(a,f'<a href="{u}" target="_blank" rel="noopener">{u}</a>',d) for a,u,d in S]))
 b+=sec('policy','📌','引用原则',call('key','原文一字不差','本站所有标注“原文 · ccifellowship.org”的区块，以及“干净阅读版”各页，均为程序从 ccifellowship.org 逐页抓取的原始文字（2026-10-23），未作改写；上标数字与经文出处列表亦来自原站。高亮、着色、填空、遮盖只改变显示效果。')+call('note','讲解与概括','“一句话核心”“深度解析”“应用”、错谬反驳概括表、历史叙述等为 GROKstudy 原创研读笔记，立场为欧陆改革宗（三项联合信条）正统神学，可与原文对照阅读。')+call('note','对照校验','原文另与用户提供的《中国改革宗教会敬拜手册》（2015）PDF 作了抽样对照，两者为同一译本。该中文译本未收录多特信经“结语”（Conclusion）。'))
 b+=sec('img','🖼️','图像来源',table(['图像','来源','授权'],[['多特大会版画','Wikimedia Commons: Synode van Dordrecht.jpg','公有领域'],['多特大会会场版画','Wikimedia Commons: The-Synod-of-Dort-in-a-seventeenth-century-Dutch-engraving.jpg','公有领域'],['阿米念肖像','Wikimedia Commons: Jacobus Arminius.jpg','公有领域'],['奥尔登巴内费尔特肖像','Wikimedia Commons: Johan van Oldenbarnevelt.jpg','公有领域'],['多特雷赫特大教堂','Wikimedia Commons: Grote Kerk Dordrecht.jpg','CC BY-SA 3.0 NL'],['地图底图','OpenStreetMap','ODbL']]))
-b+=sec('ver','🏷️','版本记录',table(['版本','日期（台北时间）','说明'],[[VERSION,DATE,'首个发布版：总览/圣经与圣约神学、历史时间线·故事线·地图·文化、五项教义逐条精读（59条+34条驳斥）、三项联合信条深度对比、四个原文干净阅读页（多特、普世信经、比利时、海德堡）、背诵模式、闪卡与测验。']]))
+V1='https://github.com/07-Je-Grok-Love-Personal-20260928/CanonsOfDort-GROKstudy/releases/tag/v1.0.0'
+V2='https://github.com/07-Je-Grok-Love-Personal-20260928/CanonsOfDort-GROKstudy/releases/tag/v2.0.0'
+b+=sec('ver','🏷️','版本记录',table(['版本','日期（台北时间）','链接','说明'],[
+['v2.0.0',DATE,f'<a href="https://canonsofdort-20261023-v2-0-0-grokstudy.surge.sh" target="_blank" rel="noopener">Surge</a> · <a href="https://canonsofdort-20261023-v2-0-0-grokstudy.netlify.app" target="_blank" rel="noopener">Netlify</a> · <a href="{V2}" target="_blank" rel="noopener">Release</a>','性能重构（去掉大面积模糊与 backdrop-filter、流程图预渲染为 SVG、IntersectionObserver、content-visibility、可选丝滑滚动）；5 套主题配色；统一标记系统与图例；内容精炼（三句话核心、条文地图、易错汇总、记忆钩）；新增图表（维恩图、热力表、时代刻度、救恩论光谱、篇幅分布）；背诵进度。'],
+['v1.0.0',DATE,f'<a href="https://canonsofdort-20261023-v1-0-0-grokstudy.surge.sh" target="_blank" rel="noopener">Surge</a> · <a href="https://canonsofdort-20261023-v1-0-0-grokstudy.netlify.app" target="_blank" rel="noopener">Netlify</a> · <a href="{V1}" target="_blank" rel="noopener">Release</a>','首个发布版：总览/圣经与圣约神学、历史时间线·故事线·地图·文化、五项教义逐条精读（59条+34条驳斥）、三项联合信条深度对比、四个原文干净阅读页、背诵模式、闪卡与测验。']]))
 open('../sources.html','w').write(page('sources.html','资料来源',b))
 print('memory+sources ok')

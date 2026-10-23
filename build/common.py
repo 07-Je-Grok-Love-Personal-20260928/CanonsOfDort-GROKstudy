@@ -1,20 +1,21 @@
 # -*- coding: utf-8 -*-
-import json, re, html as H
-from bs4 import BeautifulSoup
+import json, re, os, hashlib, html as H
+from bs4 import BeautifulSoup, NavigableString
 SRC='data/'
-VERSION='v1.0.0'; DATE='2026-10-23'
+VERSION='v2.0.0'; DATE='2026-10-23'
 CCI='https://ccifellowship.org'
-PAGES=[('index.html','🏠 总览'),('history.html','🗺️ 历史·地理'),('head1.html','👑 第一项'),('head2.html','✝️ 第二项'),('head34.html','🕊️ 第三、四项'),('head5.html','🛡️ 第五项'),('compare.html','⚖️ 三项对比'),('texts-dort.html','📜 多特原文'),('texts-creeds.html','📖 普世信经'),('texts-belgic.html','📘 比利时信条'),('texts-heidelberg.html','📗 海德堡'),('memory.html','🧠 记忆训练'),('sources.html','🔗 资料来源')]
+PAGES=[('index.html','🏠','总览'),('history.html','🗺️','历史·地理'),('head1.html','👑','第一项'),('head2.html','✝️','第二项'),('head34.html','🕊️','第三四项'),('head5.html','🛡️','第五项'),('compare.html','⚖️','三项对比'),('texts-dort.html','📜','多特原文'),('texts-creeds.html','📖','普世信经'),('texts-belgic.html','📘','比利时信条'),('texts-heidelberg.html','📗','海德堡'),('memory.html','🧠','记忆训练'),('sources.html','🔗','来源')]
+PALS=[('tulip','郁金香','#e11d48','#7c3aed'),('delft','代尔夫特蓝','#1d4ed8','#38bdf8'),('rembrandt','伦勃朗金','#b45309','#fbbf24'),('polder','圩田绿','#059669','#84cc16'),('ink','水墨朱砂','#b91c1c','#64748b')]
 def load(k): return json.load(open(SRC+f'src_{k}.json'))
 def clean_html(h):
-    """keep source text verbatim; only make links absolute and strip classes"""
+    """keep source text verbatim; only make links absolute and strip attributes"""
     s=BeautifulSoup(h,'lxml')
     for a in s.find_all('a'):
         href=a.get('href','')
         if href.startswith('/'): a['href']=CCI+href
         a['target']='_blank'; a['rel']='noopener'
     for t in s.find_all(True):
-        if t.name in('a',): continue
+        if t.name=='a': continue
         for at in list(t.attrs):
             if at!='class' or t.name!='div': del t[at]
     b=s.body
@@ -23,43 +24,127 @@ def text_of(h):
     s=BeautifulSoup(h,'lxml')
     for t in s.find_all('sup'): t.decompose()
     return s.get_text()
-def page(fname,title,body,extra_head='',extra_js='',mermaid=False,leaflet=False,desc='多特信经深度研读 · GROKstudy'):
-    nav=''.join(f'<a href="{f}">{t}</a>' for f,t in PAGES)
-    libs=''
-    if mermaid: libs+='<script src="vendor/mermaid.min.js"></script>'
-    if leaflet: extra_head+='<link rel="stylesheet" href="vendor/leaflet.css"><script src="vendor/leaflet.js"></script>'
-    return f'''<!doctype html><html lang="zh-Hans" data-theme="dark"><head><meta charset="utf-8">
+MISSING=[]
+def highlight(h, phrases, ctx=''):
+    """display-only marks over verbatim text: wraps exact phrases (may span tags, sup ignored) in <mark>. text itself unchanged."""
+    if not phrases: return h
+    s=BeautifulSoup(f'<div id="__r">{h}</div>','lxml'); root=s.find(id='__r')
+    for i,ph in enumerate(phrases):
+        kind='o-core' if i==0 else 'o-key'
+        nodes=[n for n in root.find_all(string=True) if not n.find_parent('sup') and not n.find_parent('mark')]
+        full=''.join(str(n) for n in nodes)
+        idx=full.find(ph)
+        if idx<0: MISSING.append((ctx,ph)); continue
+        end=idx+len(ph); pos=0
+        for n in nodes:
+            t=str(n); a,b=pos,pos+len(t); pos=b
+            if b<=idx or a>=end: continue
+            s0=max(idx,a)-a; e0=min(end,b)-a
+            m=s.new_tag('mark'); m['class']=kind; m.string=t[s0:e0]
+            parts=[]
+            if s0>0: parts.append(NavigableString(t[:s0]))
+            parts.append(m)
+            if e0<len(t): parts.append(NavigableString(t[e0:]))
+            n.replace_with(*parts)
+    return root.decode_contents()
+BOOKS='创|出|利|民|申|书|士|得|撒上|撒下|王上|王下|代上|代下|拉|尼|斯|伯|诗|箴|传|歌|赛|耶|哀|结|但|何|珥|摩|俄|拿|弥|鸿|哈|番|该|亚|玛|太|可|路|约壹|约贰|约叁|约|徒|罗|林前|林后|加|弗|腓|西|帖前|帖后|提前|提后|多|门|来|雅|彼前|彼后|犹|启'
+REF=re.compile(r'(?<![\u4e00-\u9fff])((?:'+BOOKS+r')\d+(?::\d+(?:[-,，]\d+)*)?(?:[;；]\s?(?:(?:'+BOOKS+r')?\d+(?::\d+(?:[-,]\d+)*)?))*)')
+REF2=re.compile(r'((?:'+BOOKS+r')\d+:\d+(?:[-,]\d+(?::\d+)?)*)')
+def mk(s):
+    """inline marking system -> spans"""
+    if s is None: return ''
+    s=re.sub(r'\*\*(.+?)\*\*',r'<strong class="m-core">\1</strong>',s)
+    s=re.sub(r'==(.+?)==',r'<mark class="m-key">\1</mark>',s)
+    s=re.sub(r'~~(.+?)~~',r'<span class="m-hard">\1</span>',s)
+    s=re.sub(r'!!(.+?)!!',r'<span class="m-err">\1</span>',s)
+    s=re.sub(r'\^\^(.+?)\^\^',r'<span class="m-hook">\1</span>',s)
+    s=re.sub(r'%%(.+?)%%',r'<span class="m-dim">\1</span>',s)
+    # scripture refs (only outside tags)
+    parts=re.split(r'(<[^>]+>)',s)
+    for i,p in enumerate(parts):
+        if p.startswith('<'): continue
+        parts[i]=REF2.sub(r'<span class="m-bib">\1</span>',p)
+    return ''.join(parts)
+KINDS={'core':('🎯','核心'),'key':('⭐','重点'),'hard':('🧗','难点'),'bib':('📖','经文'),'err':('⚠️','易错'),'hook':('🪝','记忆钩'),'app':('🌱','应用'),'cov':('🤝','圣约'),'note':('ℹ️','说明'),'why':('❓','为何写')}
+def call(kind,title,text,cls=''):
+    ic,lab=KINDS.get(kind,('•',''))
+    return f'<div class="call k-{kind} rv {cls}"><div class="ct"><span class="cb">{ic} {lab}</span><b>{title}</b></div><div class="cx">{mk(text)}</div></div>'
+def sec(id,ico,title,inner,cls='block',sub=''):
+    sb=f'<p class="sec-sub">{sub}</p>' if sub else ''
+    return f'<section class="{cls}" id="s-{id}"><h2 class="sec" id="{id}"><span class="ico">{ico}</span><span>{title}</span></h2>{sb}{inner}</section>'
+def table(headers,rows,cls=''):
+    th=''.join(f'<th>{h}</th>' for h in headers)
+    tr=''.join('<tr>'+''.join(f'<td>{mk(c) if isinstance(c,str) else c}</td>' for c in r)+'</tr>' for r in rows)
+    return f'<div class="table-wrap rv {cls}"><table><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table></div>'
+def bars(items,unit='',maxv=None,cls=''):
+    """items: (label,value,color[,note]) -> animated css bar chart"""
+    mx=maxv or max(i[1] for i in items)
+    out=''.join(f'<div class="bar"><span class="bl">{i[0]}</span><span class="bt"><i style="--w:{i[1]/mx:.4f};--c:{i[2]}"></i></span><b class="bv">{i[1]}{unit}</b>{f"<small class=bn>{i[3]}</small>" if len(i)>3 else ""}</div>' for i in items)
+    return f'<div class="bars rv {cls}">{out}</div>'
+# ---------- mermaid prerender (build-time SVG) ----------
+MMC='mm_cache.json'; MMP='mm_pending.json'
+_cache=json.load(open(MMC)) if os.path.exists(MMC) else {}
+def mm(code,cap=''):
+    h=hashlib.sha1(code.encode()).hexdigest()[:12]
+    c=_cache.get(h)
+    capt=f'<figcaption>{cap}</figcaption>' if cap else ''
+    if not c:
+        p=json.load(open(MMP)) if os.path.exists(MMP) else {}
+        p[h]=code; json.dump(p,open(MMP,'w'),ensure_ascii=False)
+        return f'<figure class="mm glass rv"><div class="mm-d">⏳ diagram {h}</div>{capt}</figure>'
+    return f'<figure class="mm glass rv"><div class="mm-in"><div class="mm-d">{c["d"]}</div><div class="mm-l">{c["l"]}</div></div>{capt}</figure>'
+LEGEND_INLINE=[('m-core','核心','<strong class="m-core">加粗＋主题色</strong>','一句话主干，必须记住'),
+ ('m-key','重点','<mark class="m-key">荧光底色</mark>','关键词、关键定义'),
+ ('m-hard','难点','<span class="m-hard">红色波浪线</span>','需要反复思考的难处'),
+ ('m-err','易错','<span class="m-err">橙色虚线</span>','最常见的误解'),
+ ('m-bib','经文','<span class="m-bib">罗8:30</span>','紫色实线＋衬线体（自动识别）'),
+ ('m-hook','记忆钩','<span class="m-hook">先爱后信</span>','口诀、联想，背诵用'),
+ ('m-dim','淡化','<span class="m-dim">次要信息</span>','可略读'),
+ ('o-core','原文核心句','<mark class="o-core">原文中的核心句</mark>','只改显示，不改原文'),
+ ('o-key','原文重点句','<mark class="o-key">原文中的重点句</mark>','只改显示，不改原文')]
+def legend_html(full=True):
+    il=''.join(f'<li><span class="lg-s">{s}</span><span class="lg-n">{n}</span><span class="lg-d">{d}</span></li>' for _,n,s,d in LEGEND_INLINE)
+    bl=''.join(f'<span class="lgb k-{k}">{ic} {lab}</span>' for k,(ic,lab) in KINDS.items() if k!='why')
+    return f'<div class="legend-box"><ul class="lg">{il}</ul><div class="lgb-row"><span class="muted">提示框：</span>{bl}</div></div>'
+def toc_html(body):
+    out=[]
+    for m in re.finditer(r'<h([23])\b([^>]*)\bid="([^"]+)"([^>]*)>(.*?)</h\1>',body,re.S):
+        attrs=m.group(2)+m.group(4); dt=re.search(r'data-toc="([^"]*)"',attrs)
+        txt=dt.group(1) if dt else H.escape(re.sub(r'<[^>]+>','',m.group(5)).strip())
+        out.append(f'<li class="l{m.group(1)}"><a href="#{m.group(3)}">{txt}</a></li>')
+    return ''.join(out)
+def page(fname,title,body,extra_js='',map_=False,desc='多特信经深度研读 · GROKstudy'):
+    nav=''.join(f'<a href="{f}"><span class="ni">{i}</span>{t}</a>' for f,i,t in PAGES)
+    pals=''.join(f'<button class="pal" data-pal="{k}" title="{n}" style="--p1:{a};--p2:{b}"><i></i><span>{n}</span></button>' for k,n,a,b in PALS)
+    return f'''<!doctype html><html lang="zh-Hans" data-theme="dark" data-pal="tulip"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>{title} · 多特信经 GROKstudy</title><meta name="description" content="{desc}">
+<title>{title} · 多特信经 GROKstudy</title><meta name="description" content="{desc}"><meta name="color-scheme" content="dark light">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌷</text></svg>">
-<link rel="stylesheet" href="assets/style.css">{extra_head}
-<script>try{{var t=localStorage.getItem('gs-theme');if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
+<script>(function(){{var d=document.documentElement,s=localStorage;d.classList.add('js');try{{d.dataset.theme=s.getItem('gs-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');d.dataset.pal=s.getItem('gs-pal')||'tulip';var f=s.getItem('gs-fs');if(f)d.style.setProperty('--fs',f+'px');if(innerWidth>=1100&&s.getItem('gs-toc')!=='0')d.classList.add('toc-open');if(s.getItem('gs-motion')==='0')d.classList.add('no-motion')}}catch(e){{}}}})()</script>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/app.js" defer></script>
 </head><body>
-<div class="bg-orbs"><i></i><i></i><i></i><i></i></div>
+<div class="sky" aria-hidden="true"><i></i><i></i></div>
 <header class="topbar">
- <button class="btn icon-btn" id="tocBtn" title="目录 显示/隐藏" aria-label="目录">☰</button>
- <a class="brand" href="index.html">🌷 <b>多特信经</b> <small class="muted">GROKstudy</small></a>
+ <button class="ib" id="tocBtn" title="目录 显示/隐藏" aria-label="目录">☰</button>
+ <a class="brand" href="index.html"><span class="logo">🌷</span><b>多特信经</b><small>GROKstudy</small></a>
  <nav class="nav">{nav}</nav>
- <button class="btn icon-btn hide-sm" id="fsDn" title="字体缩小">A-</button>
- <button class="btn icon-btn hide-sm" id="fsUp" title="字体放大">A+</button>
- <button class="btn icon-btn" id="themeBtn" title="明暗切换">🌓</button>
+ <button class="ib" id="lgBtn" title="标记图例" aria-label="标记图例">🏷️</button>
+ <button class="ib" id="setBtn" title="主题与阅读设置" aria-label="主题">🎨</button>
 </header>
-<div class="progress"></div>
-<aside class="toc" id="toc"><h4>📑 本页目录 <button class="btn" id="tocClose" title="隐藏目录">✕</button></h4>
-<input id="tocFilter" placeholder="🔍 筛选目录…"><ol id="tocList"></ol>
-<hr style="border-color:var(--line)"><h4>🧭 全站页面</h4><ol>{''.join(f'<li><a href="{f}">{t}</a></li>' for f,t in PAGES)}</ol></aside>
+<div class="progress"><i></i></div>
+<div class="pop" id="setPop" hidden><h4>🎨 主题配色</h4><div class="pals">{pals}</div>
+<h4>🌓 明暗</h4><div class="seg"><button data-mode="light">☀️ 亮色</button><button data-mode="dark">🌙 暗色</button></div>
+<h4>🔠 字号</h4><div class="seg"><button id="fsDn">A−</button><button id="fsRe">默认</button><button id="fsUp">A+</button></div>
+<h4>✨ 动效</h4><div class="seg"><button id="smoothBtn">🌊 丝滑滚动</button><button id="motionBtn">🎞️ 动画</button></div>
+<p class="muted tiny">设置自动保存在本机浏览器。</p></div>
+<div class="pop" id="lgPop" hidden><h4>🏷️ 全站标记图例</h4>{legend_html()}<p class="tiny muted">原文区块中的标亮只改变显示效果，文字与 ccifellowship.org 原文逐字一致。</p></div>
+<aside class="toc" id="toc" data-lenis-prevent><div class="toc-h"><b>📑 本页目录</b><button class="ib sm" id="tocClose" title="隐藏目录">✕</button></div>
+<input id="tocFilter" placeholder="🔍 筛选目录…" aria-label="筛选目录"><ol id="tocList">{toc_html(body)}</ol>
+<div class="toc-h"><b>🧭 全站</b></div><ol class="site">{''.join(f'<li><a href="{f}">{i} {t}</a></li>' for f,i,t in PAGES)}</ol></aside>
 <div class="scrim"></div>
 <main id="main">{body}</main>
-<footer><div>🌷 多特信经 · Canons of Dort — <b>CanonsOfDort-{DATE}-{VERSION}-GROKstudy</b>。信经/信条原文一律引自 <a href="{CCI}" target="_blank" rel="noopener">基督教华人网络团契 ccifellowship.org</a>（敬拜手册），讲解为 GROKstudy 原创研读笔记，仅供学习。</div></footer>
-<button class="btn icon-btn totop" title="回到顶部">⬆</button>
-{libs}<script src="assets/app.js"></script>{extra_js}
+<footer><div>🌷 <b>CanonsOfDort-{DATE}-{VERSION}-GROKstudy</b> · 信经/信条原文一律逐字引自 <a href="{CCI}" target="_blank" rel="noopener">ccifellowship.org</a>（敬拜手册）；讲解为 GROKstudy 原创研读笔记，立场：欧陆改革宗正统（三项联合信条）。</div></footer>
+<button class="ib totop" title="回到顶部" aria-label="回到顶部">⬆</button>
+{extra_js}
 </body></html>'''
-def sec(id,ico,title,inner,cls='block'):
-    return f'<section class="{cls}"><h2 class="sec rv" id="{id}"><span class="ico">{ico}</span>{title}</h2>{inner}</section>'
-def call(kind,title,text):
-    return f'<div class="call k-{kind} rv"><b class="t">{title}</b>{text}</div>'
-def table(headers,rows):
-    th=''.join(f'<th>{h}</th>' for h in headers)
-    tr=''.join('<tr>'+''.join(f'<td>{c}</td>' for c in r)+'</tr>' for r in rows)
-    return f'<div class="table-wrap rv"><table><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table></div>'
-def mm(code): return f'<div class="mm glass rv"><pre class="mermaid">{H.escape(code)}</pre></div>'
