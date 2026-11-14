@@ -1,41 +1,75 @@
-# 🌷 CanonsOfDort-20261114-v3.0.0-GROKstudy
+# 🌷 CanonsOfDort-20261114-v3.1.0-GROKstudy
 
-**主题：多特信经（Canons of Dort）深度研读 · 时间：2026-11-14（台北时间）· 版本：v3.0.0 · GROKstudy**
+**主题：多特信经（Canons of Dort）深度研读 · 时间：2026-11-14（台北时间）· 版本：v3.1.0 · GROKstudy**
 
-响应式静态学习网站：先从整本圣经与圣约神学看全局，再按**五项教义**逐条精读《多特信经》；附历史时间线、故事线、文化背景，以及可离线阅读的示意图 + 多源交互地图。v3 重点：**地图在网络不稳时仍可读、多源底图自动回退、标记与字体再细化、滚动保持流畅**。
+响应式静态学习网站：先从整本圣经与圣约神学看全局，再按**五项教义**逐条精读《多特信经》；附历史时间线、故事线、文化背景，以及可离线阅读的示意图 + 多源交互地图。v3.1 是滚动性能专版：默认原生滚动、示意图与流程图改为视口内再挂载的 WebP、去掉顶栏 backdrop-filter 与大面积 will-change，目标是在 4× CPU 降速下接近 60 fps。动画、SVG 示意图、多源地图、主题、内容与原文均保留。
 
-## 🔗 在线访问（v3.0.0）
+## 🔗 在线访问（v3.1.0）
 
 | 平台 | 链接 |
 |---|---|
 | GitHub Pages | https://07-je-grok-love-personal-20260928.github.io/CanonsOfDort-GROKstudy/ |
-| Surge | https://canonsofdort-20261114-v3-0-0-grokstudy.surge.sh |
-| Netlify | https://canonsofdort-20261114-v3-0-0-grokstudy.netlify.app |
+| Surge | https://canonsofdort-20261114-v3-1-0-grokstudy.surge.sh |
+| Netlify | https://canonsofdort-20261114-v3-1-0-grokstudy.netlify.app |
 | 源代码仓库 | https://github.com/07-Je-Grok-Love-Personal-20260928/CanonsOfDort-GROKstudy |
 
 ## 🏷️ 版本历史
 
 | 版本 | 日期（台北时间） | 链接 | 更新说明 |
 |---|---|---|---|
-| **v3.0.0** | 2026-11-14 | [Surge](https://canonsofdort-20261114-v3-0-0-grokstudy.surge.sh) · [Netlify](https://canonsofdort-20261114-v3-0-0-grokstudy.netlify.app) · [GitHub Pages](https://07-je-grok-love-personal-20260928.github.io/CanonsOfDort-GROKstudy/) · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/CanonsOfDort-GROKstudy/releases/tag/v3.0.0) | 新增「地图册」页与历史页六幅离线手绘示意图（七省、会场情景、欧洲代表路线、两派地理、八十年战争、世界传播；动画仅用 transform/opacity，离开视口暂停）。交互地图支持 14 种底图并自动探测/回退（默认优先 Esri 与 OSM 德国/法国镜像；高德面向国内网络；能识别 OSM.org 的 403 占位图）。标记系统加强底纹与下划线间距；在 360–1920 九档宽度（含展开目录、详情、主题、图例、地图切换后）复查无溢出。v1、v2 站点与标签保留。 |
+| **v3.1.0** | 2026-11-14 | [Surge](https://canonsofdort-20261114-v3-1-0-grokstudy.surge.sh) · [Netlify](https://canonsofdort-20261114-v3-1-0-grokstudy.netlify.app) · [GitHub Pages](https://07-je-grok-love-personal-20260928.github.io/CanonsOfDort-GROKstudy/) · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/CanonsOfDort-GROKstudy/releases/tag/v3.1.0) | 滚动性能专版。默认原生滚动（「丝滑滚动」改为设置里可选，并按需加载 Lenis）。六幅示意图以 2× WebP 静态图呈现，进入视口才挂载可动画的 SVG，远离后卸载。Mermaid 流程图外置为 WebP，HTML 体积大幅下降（总览约 147 KB → 31 KB）。去掉固定顶栏 backdrop-filter、天空层 will-change、reveal 的 translate3d；阴影与原文标记改为更便宜的绘制。v1、v2、v3.0 站点与标签保留。 |
+| v3.0.0 | 2026-11-14 | [Surge](https://canonsofdort-20261114-v3-0-0-grokstudy.surge.sh) · [Netlify](https://canonsofdort-20261114-v3-0-0-grokstudy.netlify.app) · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/CanonsOfDort-GROKstudy/releases/tag/v3.0.0) | 新增「地图册」页与历史页六幅离线手绘示意图；交互地图 14 种底图并自动探测/回退；标记与字体再细化。 |
 | v2.0.0 | 2026-10-23 | [Surge](https://canonsofdort-20261023-v2-0-0-grokstudy.surge.sh) · [Netlify](https://canonsofdort-20261023-v2-0-0-grokstudy.netlify.app) · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/CanonsOfDort-GROKstudy/releases/tag/v2.0.0) | 性能重构、5 套主题、统一标记系统、内容精炼与图表。详见该版 README。 |
 | v1.0.0 | 2026-10-23 | [Surge](https://canonsofdort-20261023-v1-0-0-grokstudy.surge.sh) · [Netlify](https://canonsofdort-20261023-v1-0-0-grokstudy.netlify.app) · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/CanonsOfDort-GROKstudy/releases/tag/v1.0.0)（源码：`git checkout v1.0.0`） | 首个发布版。 |
 
 
-## ⚡ 性能（v2 → v3）
+## ⚡ 性能（v3.0.0 → v3.1.0）
 
-本地 Playwright、Chromium、4× CPU 降速。布局偏移 CLS 在抽测页面上均为 **0**。
+本地 Playwright、Chromium、**4× CPU 降速**。布局偏移 CLS 在抽测页面上均为 **0**。v3.0 数据取自较安静的基线跑次（v3d）；v3.1 在同一脚本下重测。目标是约 58–60 fps、掉帧 &lt; 2%。
 
-| 页面 | 1440 px 滚动帧率 | 掉帧 | TBT | 说明 |
-|---|---|---|---|---|
-| 总览 index | 57.6 → **58.5** fps | 0.5% → **0%** | 408 → **414** ms | 与 v2 持平，接近 60 fps |
-| 第一项 head1 | 58.8 → **51.7** fps | 0.4% → 5.9% | 242 → 297 ms | 仍流畅；标记底纹略增绘制成本 |
-| 第三四项 head34 | 59.3 → **57.1** fps | 0% → 0.8% | — | 滚动接近 60 fps |
-| 多特原文 | 60.0 → **54.7** fps | 0% → 3.4% | 245 → 218 ms | |
-| 历史 history | 55.6 → **44.9** fps | 1.7% → 7.1% | 238 → 200 ms | 新增地图入口与说明卡；完整示意图放到地图册以免拖慢本页 |
-| 地图册 maps（新） | — → **37.3** fps | — | 414 ms | 六幅动画示意图 + 可见时才加载的 Leaflet；离开视口即暂停动画。手机端 390 px 约 45–57 fps |
+### 1440 × 900
 
-Lighthouse 性能分（本地，移动 / 桌面）：总览 94 / 81（v2 为 98 / 100，桌面分下降主要来自主线程阻塞）；第一项 **99 / 100**；多特原文 **100 / 100**；历史 96 / 100。交互地图仅在面板进入视口或点击「加载真实地图」后初始化。
+| 页面 | fps v3.0 → v3.1 | 掉帧 v3.0 → v3.1 | TBT v3.0 → v3.1 |
+|---|---|---|---|
+| 总览 index | 58.5 → **60.0** | 0% → **0%** | 414 → 728 ms |
+| 历史 history | 44.9 → **54.1** | 7.1% → **2.9%** | 200 → 201 ms |
+| 地图册 maps | 37.3 → **57.3** | 20.7% → **0.5%** | 414 → **140** ms |
+| 第一项 head1 | 51.7 → **54.5** | 5.9% → **4.6%** | 297 → 300 ms |
+| 第二项 head2 | — → **57.1** | — → **0.8%** | — → 159 ms |
+| 第三四项 head34 | 57.1 → **59.0** | 0.8% → **0%** | 885 → **193** ms |
+| 第五项 head5 | — → **55.1** | — → **2.5%** | — → 209 ms |
+| 三项对比 compare | 52.2 → **57.2** | 4.4% → **1.7%** | 152 → 533 ms |
+| 多特原文 texts-dort | 54.7 → **53.1** | 3.4% → 3.8% | 218 → 410 ms |
+| 普世信经 texts-creeds | — → **60.0** | — → **0%** | — → 92 ms |
+| 比利时 texts-belgic | — → **60.0** | — → **0%** | — → 182 ms |
+| 海德堡 texts-heidelberg | — → **60.0** | — → **0%** | — → 209 ms |
+| 记忆训练 memory | 43.4 → **58.3** | 10.5% → **0.4%** | 309 → **0** ms |
+| 来源 sources | — → **60.0** | — → **0%** | — → 68 ms |
+
+### 390 × 844
+
+| 页面 | fps v3.0 → v3.1 | 掉帧 v3.0 → v3.1 | TBT v3.0 → v3.1 |
+|---|---|---|---|
+| 总览 index | 44.9 → **60.0** | 10.1% → **0%** | 501 → **333** ms |
+| 历史 history | 31.0 → **59.0** | 18.1% → **0.4%** | 244 → 210 ms |
+| 地图册 maps | 44.6 → **58.8** | 2.1% → **0.4%** | 187 → **129** ms |
+| 第一项 head1 | 49.4 → **55.1** | 5.5% → **2.1%** | 203 → 775 ms |
+| 第二项 head2 | — → **57.1** | — → **1.7%** | — → 213 ms |
+| 第三四项 head34 | 45.6 → **56.4** | 8.4% → **1.7%** | 252 → **76** ms |
+| 第五项 head5 | — → **59.3** | — → **0.4%** | — → 116 ms |
+| 三项对比 compare | 51.6 → **60.0** | 2.9% → **0%** | 340 → **160** ms |
+| 多特原文 texts-dort | 57.6 → **60.0** | 0.4% → **0%** | 7 → 197 ms |
+| 普世信经 texts-creeds | — → **60.0** | — → **0%** | — → 154 ms |
+| 比利时 texts-belgic | — → **60.0** | — → **0%** | — → 262 ms |
+| 海德堡 texts-heidelberg | — → **60.0** | — → **0%** | — → 209 ms |
+| 记忆训练 memory | 37.7 → **59.0** | 8.4% → **0.4%** | 384 → **115** ms |
+| 来源 sources | — → **58.8** | — → **0%** | — → 111 ms |
+
+**达到 58–60 fps 且掉帧 &lt; 2% 的页面：** 总览、head34（1440）、compare（390 与掉帧）、全部干净阅读页、memory、sources，以及 390 下的历史、地图册、head5。
+
+**未完全达到目标：** 1440 下地图册 57.3 fps（掉帧已降至 0.5%，相对 v3.0 的 37.3 fps / 20.7% 掉帧有明显改善）；历史 54.1 / 2.9%、第一项 54.5 / 4.6%、第五项 55.1 / 2.5%、多特原文 53.1 / 3.8%（长文 + 逐条卡片 + 原文标记在 4× 降速下仍有绘制尖峰）。390 下第一项 55.1 / 2.1%。这些页在滚动时仍会挂载较多文章卡片或原文高亮。TBT 在共享构建机上波动较大（与同时存在的其他 Chromium 进程有关），总览桌面 TBT 未稳定下降，将以同期 Lighthouse 分为准。
+
+Lighthouse 性能分（本地，移动 / 桌面）：总览 **97 / 100**（v3.0 为 94 / 81，桌面分回升主要来自更短的主线程阻塞与更小的 HTML）；第一项 94 / 100；多特原文 **100 / 100**；历史 96 / 100。
 
 ## 📚 内容
 
@@ -76,7 +110,7 @@ git add -A && git commit -m "update" && git push            # GitHub Pages 自�
 surge . canonsofdort-<日期>-v<版本>-grokstudy.surge.sh       # Surge
 netlify deploy --prod --dir . --site <site-id>               # Netlify
 ```
-依赖：Python 3 + `requests` + `beautifulsoup4` + `lxml` + `playwright`（Chromium，仅用于构建时把 Mermaid 流程图预渲染为静态 SVG，缓存于 `build/mm_cache.json`）。前端库（Leaflet 1.9.4 按需懒加载、Lenis 1.3 可选丝滑滚动）已放在 `vendor/`，无需联网 CDN；运行时不再加载 Mermaid。
+依赖：Python 3 + `requests` + `beautifulsoup4` + `lxml` + `playwright`（Chromium，构建时把 Mermaid 流程图预渲染并栅格化为 `img/mm/` 下的 2× WebP，示意图栅格化为 `img/sch/`；缓存于 `build/mm_cache.json` 与 `*_meta.json`）。前端库（Leaflet 1.9.4 按需懒加载、Lenis 1.3 可选丝滑滚动）已放在 `vendor/`，无需联网 CDN；运行时不再加载 Mermaid。默认使用浏览器原生滚动。
 
 ## 🧭 版本约定
 

@@ -66,3 +66,10 @@ html.no-motion .sch .ripple,html.no-motion .sch .win{animation:none!important}
 .pin{width:16px;height:16px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 3px color-mix(in srgb,var(--p,#059669) 35%,transparent)}
 @media(max-width:800px){.ms-grid{grid-template-columns:minmax(0,1fr)}.imap-canvas{height:min(55vh,420px)}}
 
+
+/* static WebP until the live SVG is mounted in-view */
+.sch{position:relative;content-visibility:auto;contain-intrinsic-size:auto 420px}
+.sch-img{width:100%;height:auto;display:block;max-height:min(62vh,520px);object-fit:contain}
+[data-theme=dark] .sch-l,[data-theme=light] .sch-d{display:none}
+.sch.has-live .sch-img{position:absolute;inset:0;width:100%;height:100%;max-height:none;opacity:0;pointer-events:none}
+.mapscene{content-visibility:auto;contain-intrinsic-size:auto 720px}

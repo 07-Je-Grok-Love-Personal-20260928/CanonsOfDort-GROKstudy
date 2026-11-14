@@ -1,14 +1,24 @@
 # -*- coding: utf-8 -*-
-"""Offline inline SVG schematics for history/maps pages. Animations are CSS transform/opacity only."""
+"""Offline SVG schematics for history/maps. Live SVG mounts only in view; static WebP otherwise."""
+import os, json as _json
+_SCHMETA=_json.load(open('sch_meta.json')) if os.path.exists('sch_meta.json') else {}
 
 def wrap(vb, aria, inner, cls=''):
     w,h=vb.split()[2:]
-    return (f'<div class="sch {cls}" data-anim="1">'
-            f'<svg viewBox="{vb}" role="img" aria-label="{aria}" xmlns="http://www.w3.org/2000/svg" '
-            f'preserveAspectRatio="xMidYMid meet">'
-            f'<style>.sch text,.sch .t{{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;'
-            f'paint-order:stroke;stroke:var(--bg,transparent);stroke-width:3px;stroke-linejoin:round}}</style>'
-            f'{inner}</svg></div>')
+    kid=(cls or 'sch').split()[0]
+    svg=(f'<svg viewBox="{vb}" role="img" aria-label="{aria}" xmlns="http://www.w3.org/2000/svg" '
+         f'preserveAspectRatio="xMidYMid meet">'
+         f'<style>.sch text,.sch .t{{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;'
+         f'paint-order:stroke;stroke:var(--bg,transparent);stroke-width:3px;stroke-linejoin:round}}</style>'
+         f'{inner}</svg>')
+    meta=_SCHMETA.get(kid)
+    if meta and os.path.exists('../img/sch/'+kid+'-dark.webp'):
+        iw,ih=meta.get('w',int(float(w))),meta.get('h',int(float(h)))
+        return (f'<div class="sch {cls}" data-anim="1" data-id="{kid}">'
+                f'<img class="sch-img sch-d" alt="{aria}" width="{iw}" height="{ih}" decoding="async" loading="lazy" src="img/sch/{kid}-dark.webp">'
+                f'<img class="sch-img sch-l" alt="" width="{iw}" height="{ih}" decoding="async" loading="lazy" src="img/sch/{kid}-light.webp">'
+                f'<template class="sch-live">{svg}</template></div>')
+    return f'<div class="sch {cls}" data-anim="1" data-id="{kid}">{svg}</div>'
 
 # ---------- 1. Seven provinces 1618 ----------
 def svg_provinces():

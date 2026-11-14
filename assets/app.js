@@ -1,4 +1,4 @@
-/* GROKstudy · 多特信经 v3.0.0 — lean runtime: IntersectionObserver everywhere, rAF-throttled passive listeners, lazy Leaflet/Lenis */
+/* GROKstudy · 多特信经 v3.1.0 — native-scroll first, work deferred to idle */
 (function(){
 'use strict';
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>Array.from(r.querySelectorAll(s));
@@ -13,23 +13,26 @@ document.addEventListener('click',e=>{if(!e.target.closest('.pop'))pops.forEach(
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){pops.forEach(([,q])=>{const Q=$(q);if(Q)Q.hidden=true});if(innerWidth<1100)root.classList.remove('toc-open')}});
 function syncSet(){$$('.pal').forEach(b=>b.classList.toggle('on',b.dataset.pal===root.dataset.pal));$$('[data-mode]').forEach(b=>b.classList.toggle('on',b.dataset.mode===root.dataset.theme));
  $('#smoothBtn')?.classList.toggle('on',!!window.__lenis);$('#motionBtn')?.classList.toggle('on',!root.classList.contains('no-motion'))}
-$$('.pal').forEach(b=>b.addEventListener('click',()=>{root.dataset.pal=b.dataset.pal;set('gs-pal',b.dataset.pal);syncSet()}));
-$$('[data-mode]').forEach(b=>b.addEventListener('click',()=>{root.dataset.theme=b.dataset.mode;set('gs-theme',b.dataset.mode);syncSet()}));
+$$('.pal').forEach(b=>b.addEventListener('click',()=>{root.dataset.pal=b.dataset.pal;set('gs-pal',b.dataset.pal);syncSet();document.dispatchEvent(new Event('gs-theme'))}));
+$$('[data-mode]').forEach(b=>b.addEventListener('click',()=>{root.dataset.theme=b.dataset.mode;set('gs-theme',b.dataset.mode);syncSet();document.dispatchEvent(new Event('gs-theme'))}));
 let fs=parseFloat(get('gs-fs','16.5'));const setFs=v=>{fs=Math.max(13,Math.min(22,v));root.style.setProperty('--fs',fs+'px');set('gs-fs',fs)};
 $('#fsUp')?.addEventListener('click',()=>setFs(fs+1));$('#fsDn')?.addEventListener('click',()=>setFs(fs-1));$('#fsRe')?.addEventListener('click',()=>setFs(16.5));
 $('#motionBtn')?.addEventListener('click',()=>{const off=!root.classList.toggle('no-motion');set('gs-motion',off?'1':'0');if(!off)stopLenis();syncSet()});
 $('#smoothBtn')?.addEventListener('click',()=>{if(window.__lenis){stopLenis();set('gs-smooth','0')}else{set('gs-smooth','1');startLenis()}});
-/* ---------- Lenis smooth scroll (lazy, desktop pointer only, respects reduced motion) ---------- */
-function startLenis(){if(window.__lenis||reduced||root.classList.contains('no-motion'))return /* ---------- pause offscreen decorative motion ---------- */
-if('IntersectionObserver' in window){const aio=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('off',!e.isIntersecting)),{rootMargin:'80px 0px'});
-$$('.sch').forEach(el=>aio.observe(el))}
-syncSet();
- const go=()=>{window.__lenis=new Lenis({lerp:.11,wheelMultiplier:1,smoothWheel:true,anchors:{offset:-70},prevent:n=>!!n.closest&&!!n.closest('[data-lenis-prevent],.pop,.table-wrap,.imap,.imap-canvas,.leaflet-container,#map')});
-  const raf=t=>{if(!window.__lenis)return;window.__lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf);syncSet()};
- if(window.Lenis)return go();const s=document.createElement('script');s.src='vendor/lenis.min.js';s.onload=go;document.head.appendChild(s)}
+/* ---------- Lenis: opt-in only (native scroll is the default; smoother under load) ---------- */
+function startLenis(){
+  if(window.__lenis||reduced||root.classList.contains('no-motion'))return syncSet();
+  const go=()=>{
+    window.__lenis=new Lenis({lerp:.14,wheelMultiplier:1,smoothWheel:true,anchors:{offset:-70},
+      prevent:n=>!!n.closest&&!!n.closest('[data-lenis-prevent],.pop,.table-wrap,.imap,.imap-canvas,.leaflet-container,#map')});
+    const raf=t=>{if(!window.__lenis)return;window.__lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf);syncSet()};
+  if(window.Lenis)return go();
+  const s=document.createElement('script');s.src='vendor/lenis.min.js';s.onload=go;document.head.appendChild(s);
+}
 function stopLenis(){if(window.__lenis){window.__lenis.destroy();window.__lenis=null}syncSet()}
-if(get('gs-smooth','1')!=='0'&&matchMedia('(pointer:fine)').matches&&!reduced)addEventListener('load',()=>idle(startLenis));
-/* ---------- TOC + scrollspy ---------- */
+/* only start if the user previously enabled it — default is native scroll */
+if(get('gs-smooth','0')==='1'&&matchMedia('(pointer:fine)').matches&&!reduced)addEventListener('load',()=>idle(startLenis));
+/* ---------- TOC + scrollspy (rAF-batched) ---------- */
 const tocList=$('#tocList');let tocLinks=[];
 if(tocList){
  const hs=$$('a',tocList).map(a=>document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
@@ -47,8 +50,10 @@ $('#tocClose')?.addEventListener('click',()=>{root.classList.remove('toc-open');
 $('.scrim')?.addEventListener('click',()=>root.classList.remove('toc-open'));
 /* ---------- progress bar + to-top (passive + rAF) ---------- */
 const pb=$('.progress i'),tt=$('.totop');let ticking=false,maxS=1;
-const measure=()=>{maxS=Math.max(1,root.scrollHeight-innerHeight)};measure();addEventListener('resize',()=>{measure()},{passive:true});
-if('ResizeObserver' in window)new ResizeObserver(()=>measure()).observe(document.body);
+const measure=()=>{maxS=Math.max(1,root.scrollHeight-innerHeight)};
+addEventListener('resize',()=>{measure()},{passive:true});
+/* measure once after layout; avoid ResizeObserver on the whole body (it fires during cv/reveal and costs style) */
+idle(()=>{measure();if('ResizeObserver' in window){const ro=new ResizeObserver(()=>measure());ro.observe(document.getElementById('main')||document.body)}});
 const onScroll=()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{ticking=false;const y=scrollY;if(pb)pb.style.transform=`scaleX(${Math.min(1,y/maxS)})`;tt&&tt.classList.toggle('show',y>700)})};
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 tt?.addEventListener('click',()=>window.__lenis?window.__lenis.scrollTo(0):scrollTo({top:0,behavior:reduced?'auto':'smooth'}));
@@ -68,11 +73,11 @@ $$('.memBtn').forEach(b=>{const on=!!mem[b.dataset.id];b.classList.toggle('on',o
 $$('.prog').forEach(p=>{const k=p.dataset.head,t=+p.dataset.total,c=Object.keys(mem).filter(x=>x.startsWith(k+'-a')).length,pc=Math.round(c/t*100);
  p.querySelector('.pc').textContent=c;p.querySelector('b').textContent=pc+'%';requestAnimationFrame(()=>p.querySelector('.rf').style.setProperty('--off',100-pc))});
 $('#memReset')?.addEventListener('click',()=>{if(confirm('确定清空本机的背诵进度？')){mem={};saveMem();location.reload()}});
-/* ---------- TTS ---------- */
-const synth=window.speechSynthesis;
-function speak(text,btn){if(!synth){alert('此浏览器不支持朗读');return}
- if(synth.speaking){synth.cancel();const was=btn.classList.contains('on');$$('.tts.on').forEach(b=>b.classList.remove('on'));if(was)return}
- const u=new SpeechSynthesisUtterance(text);u.lang='zh-CN';u.rate=1;u.onend=()=>btn.classList.remove('on');btn.classList.add('on');synth.speak(u)}
+/* ---------- TTS (constructed only on first use) ---------- */
+function speak(text,btn){
+  const synth=window.speechSynthesis;if(!synth){alert('此浏览器不支持朗读');return}
+  if(synth.speaking){synth.cancel();const was=btn.classList.contains('on');$$('.tts.on').forEach(b=>b.classList.remove('on'));if(was)return}
+  const u=new SpeechSynthesisUtterance(text);u.lang='zh-CN';u.rate=1;u.onend=()=>btn.classList.remove('on');btn.classList.add('on');synth.speak(u)}
 /* ---------- keyword colouring / cloze (on demand only) ---------- */
 const KW=[['拣选',1],['弃绝',1],['定旨',1],['美意',1],['基督',2],['宝血',2],['十字架',2],['救赎',2],['恩典',3],['圣灵',3],['重生',3],['呼召',3],['信心',4],['悔改',4],['保守',4],['确信',4],['圣约',5],['之约',5],['律法',5],['福音',5]];
 const cmap=Object.fromEntries(KW),re=new RegExp('('+KW.map(k=>k[0]).join('|')+')','g');

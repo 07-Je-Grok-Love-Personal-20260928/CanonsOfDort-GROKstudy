@@ -2,7 +2,7 @@
 import json, re, os, hashlib, html as H
 from bs4 import BeautifulSoup, NavigableString
 SRC='data/'
-VERSION='v3.0.0'; DATE='2026-11-14'
+VERSION='v3.1.0'; DATE='2026-11-14'
 CCI='https://ccifellowship.org'
 PAGES=[('index.html','🏠','总览'),('history.html','🗺️','历史·地理'),('maps.html','🌍','地图册'),('head1.html','👑','第一项'),('head2.html','✝️','第二项'),('head34.html','🕊️','第三四项'),('head5.html','🛡️','第五项'),('compare.html','⚖️','三项对比'),('texts-dort.html','📜','多特原文'),('texts-creeds.html','📖','普世信经'),('texts-belgic.html','📘','比利时信条'),('texts-heidelberg.html','📗','海德堡'),('memory.html','🧠','记忆训练'),('sources.html','🔗','来源')]
 PALS=[('tulip','郁金香','#e11d48','#7c3aed'),('delft','代尔夫特蓝','#1d4ed8','#38bdf8'),('rembrandt','伦勃朗金','#b45309','#fbbf24'),('polder','圩田绿','#059669','#84cc16'),('ink','水墨朱砂','#b91c1c','#64748b')]
@@ -81,9 +81,11 @@ def bars(items,unit='',maxv=None,cls=''):
     mx=maxv or max(i[1] for i in items)
     out=''.join(f'<div class="bar"><span class="bl">{i[0]}</span><span class="bt"><i style="--w:{i[1]/mx:.4f};--c:{i[2]}"></i></span><b class="bv">{i[1]}{unit}</b>{f"<small class=bn>{i[3]}</small>" if len(i)>3 else ""}</div>' for i in items)
     return f'<div class="bars rv {cls}">{out}</div>'
-# ---------- mermaid prerender (build-time SVG) ----------
+# ---------- mermaid prerender (build-time SVG, served as isolated WebP when available) ----------
 MMC='mm_cache.json'; MMP='mm_pending.json'
+MMMETA='mm_meta.json'; MMDIR='../img/mm/'
 _cache=json.load(open(MMC)) if os.path.exists(MMC) else {}
+_mmmeta=json.load(open(MMMETA)) if os.path.exists(MMMETA) else {}
 def mm(code,cap=''):
     h=hashlib.sha1(code.encode()).hexdigest()[:12]
     c=_cache.get(h)
@@ -92,6 +94,13 @@ def mm(code,cap=''):
         p=json.load(open(MMP)) if os.path.exists(MMP) else {}
         p[h]=code; json.dump(p,open(MMP,'w'),ensure_ascii=False)
         return f'<figure class="mm glass rv"><div class="mm-d">⏳ diagram {h}</div>{capt}</figure>'
+    meta=_mmmeta.get(h)
+    if meta and os.path.exists(MMDIR+h+'-d.webp') and os.path.exists(MMDIR+h+'-l.webp'):
+        w,ht=meta.get('w',800),meta.get('h',200)
+        return (f'<figure class="mm glass rv"><div class="mm-in">'
+                f'<img class="mm-d" src="img/mm/{h}-d.webp" width="{w}" height="{ht}" alt="" decoding="async" loading="lazy">'
+                f'<img class="mm-l" src="img/mm/{h}-l.webp" width="{w}" height="{ht}" alt="" decoding="async" loading="lazy">'
+                f'</div>{capt}</figure>')
     return f'<figure class="mm glass rv"><div class="mm-in"><div class="mm-d">{c["d"]}</div><div class="mm-l">{c["l"]}</div></div>{capt}</figure>'
 LEGEND_INLINE=[('m-core','核心','<strong class="m-core">加粗＋主题色</strong>','一句话主干，必须记住'),
  ('m-key','重点','<mark class="m-key">荧光底色</mark>','关键词、关键定义'),

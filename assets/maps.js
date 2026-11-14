@@ -282,20 +282,35 @@ function bindScenes(){
   }));
 }
 
+function mountLive(el){
+  if(el.querySelector('svg')) return;
+  const tpl=el.querySelector('template.sch-live');
+  if(!tpl) return;
+  el.appendChild(tpl.content.cloneNode(true));
+  el.classList.add('has-live');
+}
+function unmountLive(el){
+  if(!el.querySelector('template.sch-live')) return;
+  const svg=el.querySelector('svg');
+  if(svg){ if(svg.pauseAnimations) svg.pauseAnimations(); svg.remove(); }
+  el.classList.remove('has-live');
+}
 function pauseSchematics(){
-  const arm=el=>{
-    const svg=el.querySelector('svg');
-    if(svg && svg.pauseAnimations) svg.pauseAnimations();
-    el.classList.remove('on'); el.classList.add('off');
-  };
-  $$('.sch').forEach(arm);
+  $$('.sch').forEach(el=>{el.classList.remove('on');el.classList.add('off')});
   const io=new IntersectionObserver(es=>es.forEach(e=>{
-    const on=e.isIntersecting;
-    e.target.classList.toggle('on',on);
-    e.target.classList.toggle('off',!on);
-    const svg=e.target.querySelector('svg');
-    if(svg && svg.pauseAnimations){ on?svg.unpauseAnimations():svg.pauseAnimations() }
-  }),{rootMargin:'80px 0px'});
+    const el=e.target, on=e.isIntersecting;
+    el.classList.toggle('on',on);
+    el.classList.toggle('off',!on);
+    if(on){
+      mountLive(el);
+      const svg=el.querySelector('svg');
+      if(svg && svg.unpauseAnimations) svg.unpauseAnimations();
+    }else{
+      const svg=el.querySelector('svg');
+      if(svg && svg.pauseAnimations) svg.pauseAnimations();
+      unmountLive(el);
+    }
+  }),{rootMargin:'200px 0px'});
   $$('.sch').forEach(el=>io.observe(el));
 }
 
