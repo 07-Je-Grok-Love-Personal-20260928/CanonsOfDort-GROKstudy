@@ -1,4 +1,4 @@
-/* GROKstudy · 多特信经 v4.0.0 — native-scroll first, work deferred to idle */
+/* GROKstudy · 多特信经 v4.1.0 — native-scroll first, work deferred to idle */
 (function(){
 'use strict';
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>Array.from(r.querySelectorAll(s));
@@ -87,8 +87,13 @@ const onScroll=()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{ti
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 tt?.addEventListener('click',()=>window.__lenis?window.__lenis.scrollTo(0):scrollTo({top:0,behavior:reduced?'auto':'smooth'}));
 /* ---------- reveal + counters ---------- */
-const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}}),{rootMargin:'0px 0px -5% 0px'});
+/* Reveal only first screen with a generous pre-margin; once the user scrolls,
+   snap the rest in (opacity transitions mid-scroll were a paint hitch on long pages). */
+const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}}),{rootMargin:'200px 0px 200px 0px'});
 $$('.rv').forEach(el=>rio.observe(el));
+const revealRest=()=>{$$('.rv:not(.in)').forEach(el=>{el.classList.add('in');rio.unobserve(el)});root.classList.add('rv-done');};
+addEventListener('scroll',revealRest,{once:true,passive:true});
+addEventListener('pointerdown',revealRest,{once:true,passive:true});
 const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const el=e.target,n=+el.dataset.count;if(reduced||root.classList.contains('no-motion')){el.textContent=n;return}
  const st=performance.now(),f=t=>{const k=Math.min(1,(t-st)/1100);el.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}));
 $$('[data-count]').forEach(el=>cio.observe(el));

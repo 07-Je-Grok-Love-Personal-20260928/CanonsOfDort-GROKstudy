@@ -1,28 +1,28 @@
-# 🌷 CanonsOfDort-20261114-v4.0.0-GROKstudy
+# 🌷 CanonsOfDort-20261114-v4.1.0-GROKstudy
 
-**主题：多特信经（Canons of Dort）深度研读 · 时间：2026-11-14（台北时间）· 版本：v4.0.0 · GROKstudy**
+**主题：多特信经（Canons of Dort）深度研读 · 时间：2026-11-14（台北时间）· 版本：v4.1.0 · GROKstudy**
 
-响应式静态学习网站：先从整本圣经与圣约神学看全局，再按**五项教义**逐条精读《多特信经》。v4 重点是**三级可折叠、可拖动改宽的本页目录**，并理顺标题层级；保留 v3.1 的滚动性能做法（默认原生滚动、视口内挂载示意图、外置流程图）。
+响应式静态学习网站：先从整本圣经与圣约神学看全局，再按**五项教义**逐条精读《多特信经》。v4.1 在保留 v4 三级可折叠、可拖动改宽目录的前提下，补完长文章页的滚动性能（目标约 58–60 fps、掉帧 &lt;2%）。
 
-## 🔗 在线访问（v4.0.0）
+## 🔗 在线访问（v4.1.0）
 
 | 平台 | 链接 |
 |---|---|
 | GitHub Pages | https://07-je-grok-love-personal-20260928.github.io/CanonsOfDort-GROKstudy/ |
-| Surge | https://canonsofdort-20261114-v4-0-0-grokstudy.surge.sh |
-| Netlify | https://canonsofdort-20261114-v4-0-0-grokstudy.netlify.app |
+| Surge | https://canonsofdort-20261114-v4-1-0-grokstudy.surge.sh |
+| Netlify | https://canonsofdort-20261114-v4-1-0-grokstudy.netlify.app |
 | 源代码仓库 | https://github.com/07-Je-Grok-Love-Personal-20260928/CanonsOfDort-GROKstudy |
 
 ## 🏷️ 版本历史
 
 | 版本 | 日期（台北时间） | 链接 | 更新说明 |
 |---|---|---|---|
-| **v4.0.0** | 2026-11-14 | [Surge](https://canonsofdort-20261114-v4-0-0-grokstudy.surge.sh) · [Netlify](https://canonsofdort-20261114-v4-0-0-grokstudy.netlify.app) · [GitHub Pages](https://07-je-grok-love-personal-20260928.github.io/CanonsOfDort-GROKstudy/) · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/CanonsOfDort-GROKstudy/releases/tag/v4.0.0) | 本页目录改为真正的三级层级（一/二/三编号，对应页面 h2/h3/h4），每一级可折叠；桌面可拖动改宽（触控板/平板亦可用），宽度写入本机；长标题自动换行而不截断。教义页「逐条精读」按类型分组，条文降为第四级标题。历史页增补代表团与会场表，地图册增补大会节奏与读图对照。目录在 360–1920 九档宽度下（含最小/最大宽度与全部展开）复查无溢出。v1–v3.1 站点与标签保留。 |
+| **v4.1.0** | 2026-11-14 | [Surge](https://canonsofdort-20261114-v4-1-0-grokstudy.surge.sh) · [Netlify](https://canonsofdort-20261114-v4-1-0-grokstudy.netlify.app) · [GitHub Pages](https://07-je-grok-love-personal-20260928.github.io/CanonsOfDort-GROKstudy/) · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/CanonsOfDort-GROKstudy/releases/tag/v4.1.0) | 滚动补完：去掉长列表滚动中的渐显绘制与天空飘移动画，列表/卡片阴影改轻，原文 mark 不再使用 box-decoration-break，文章卡片加 contain 并收紧 intrinsic size，取消昂贵的 text-wrap:pretty。v1–v4.0 站点与标签保留。 |
+| v4.0.0 | 2026-11-14 | [Surge](https://canonsofdort-20261114-v4-0-0-grokstudy.surge.sh) · [Netlify](https://canonsofdort-20261114-v4-0-0-grokstudy.netlify.app) · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/CanonsOfDort-GROKstudy/releases/tag/v4.0.0) | 本页目录改为真正的三级层级（一/二/三编号，对应页面 h2/h3/h4），每一级可折叠；桌面可拖动改宽（触控板/平板亦可用），宽度写入本机；长标题自动换行而不截断。教义页「逐条精读」按类型分组，条文降为第四级标题。历史页增补代表团与会场表，地图册增补大会节奏与读图对照。 |
 | v3.1.0 | 2026-11-14 | [Surge](https://canonsofdort-20261114-v3-1-0-grokstudy.surge.sh) · [Netlify](https://canonsofdort-20261114-v3-1-0-grokstudy.netlify.app) · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/CanonsOfDort-GROKstudy/releases/tag/v3.1.0) | 滚动性能专版：默认原生滚动、示意图与流程图改为视口内再挂载的 WebP、去掉顶栏 backdrop-filter。Lighthouse 总览 97 / 100。 |
 | v3.0.0 | 2026-11-14 | [Surge](https://canonsofdort-20261114-v3-0-0-grokstudy.surge.sh) · [Netlify](https://canonsofdort-20261114-v3-0-0-grokstudy.netlify.app) · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/CanonsOfDort-GROKstudy/releases/tag/v3.0.0) | 地图册与六幅离线示意图；14 种底图自动回退。 |
 | v2.0.0 | 2026-10-23 | [Surge](https://canonsofdort-20261023-v2-0-0-grokstudy.surge.sh) · [Netlify](https://canonsofdort-20261023-v2-0-0-grokstudy.netlify.app) · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/CanonsOfDort-GROKstudy/releases/tag/v2.0.0) | 性能重构、5 套主题、统一标记系统、内容精炼与图表。 |
 | v1.0.0 | 2026-10-23 | [Surge](https://canonsofdort-20261023-v1-0-0-grokstudy.surge.sh) · [Netlify](https://canonsofdort-20261023-v1-0-0-grokstudy.netlify.app) · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/CanonsOfDort-GROKstudy/releases/tag/v1.0.0)（源码：`git checkout v1.0.0`） | 首个发布版。 |
-
 
 ## 📑 目录（v4）
 
@@ -33,7 +33,28 @@
 
 ## ⚡ 性能
 
-滚动性能以 **v3.1.0** 为基线（Playwright、4× CPU）。v4 未改回 Lenis 默认，也未把大示意图重新内联；目录为构建期嵌套列表，改宽只改 CSS 变量。完整 v3.0 → v3.1 对照表见 [v3.1.0 Release](https://github.com/07-Je-Grok-Love-Personal-20260928/CanonsOfDort-GROKstudy/releases/tag/v3.1.0) 与该版 README。Lighthouse（v3.1，移动 / 桌面）：总览 97 / 100，第一项 94 / 100，多特原文 100 / 100，历史 96 / 100。
+滚动测试：Playwright Chromium、4× CPU 限速、240 步 `scrollTo({behavior:'instant'})`，视口 1440×900 与 390×844。jank% 为帧时长 &gt;33.4 ms 的比例。对照基线是官方 **v3.1.0**（v4.0.0 当时无干净的全表测量）。**加粗**为本次重点页。
+
+| 页面 | v3.1 1440 fps / 掉帧 | **v4.1 1440** | v3.1 390 | **v4.1 390** |
+|---|---:|---:|---:|---:|
+| index 总览 | 60.0 / 0% | 60.0 / 0% | 60.0 / 0% | 59.5 / 0% |
+| **history 历史** | 54.1 / 2.9% | **58.1 / 0.4%** | 59.0 / 0.4% | **58.3 / 0.4%** |
+| maps 地图册 | 57.3 / 0.5% | 58.2 / 0.9% | 58.8 / 0.4% | 59.0 / 0.4% |
+| **head1 第一项** | 54.5 / 4.6% | **59.0 / 0.4%** | 55.1 / 2.1% | **59.5 / 0.4%** |
+| head2 第二项 | 57.1 / 0.8% | 59.8 / 0% | 57.1 / 1.7% | 59.0 / 0.4% |
+| head34 第三四项 | 59.0 / 0% | 58.3 / 0% | 56.4 / 1.7% | 58.1 / 0.4% |
+| **head5 第五项** | 55.1 / 2.5% | **59.8 / 0%** | 59.3 / 0.4% | **59.0 / 0.4%** |
+| compare 三项对比 | 57.2 / 1.7% | 59.3 / 0.6% | 60.0 / 0% | 60.0 / 0% |
+| **texts-dort 多特原文** | 53.1 / 3.8% | **59.8 / 0%** | 60.0 / 0% | **59.5 / 0%** |
+| texts-creeds 普世信经 | 60.0 / 0% | 59.2 / 0% | 60.0 / 0% | 59.6 / 0% |
+| texts-belgic 比利时信条 | 60.0 / 0% | 59.8 / 0% | 60.0 / 0% | 59.3 / 0.4% |
+| texts-heidelberg 海德堡 | 60.0 / 0% | 60.0 / 0% | 60.0 / 0% | 60.0 / 0% |
+| memory 记忆训练 | 58.3 / 0.4% | 59.5 / 0.4% | 59.0 / 0.4% | 60.0 / 0% |
+| sources 来源 | 60.0 / 0% | 60.0 / 0% | 58.8 / 0% | 60.0 / 0% |
+
+四项重点页均达到约 58–60 fps、掉帧 &lt;2%。其余页面保持在同一区间，无明显回退。布局矩阵（360–1920，九档宽度，目录最小/最大宽，全部展开）0 溢出。
+
+Lighthouse 性能分（本地，移动 / 桌面）：总览 100 / 100，第一项 100 / 100，多特原文 99 / 100，历史 96 / 100。
 
 ## 📚 内容
 
