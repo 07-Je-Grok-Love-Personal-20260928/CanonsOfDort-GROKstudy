@@ -74,7 +74,7 @@ def build_head(hk):
     body+=sec('xr','🧩','互参 · 应用',cr)
     prev=ORDER[idx-1] if idx>0 else None; nxt=ORDER[idx+1] if idx<3 else None
     pg='<nav class="pager">'
-    pg+=f'<a class="glass" href="{HEADS[prev]["slug"]}.html"><small>上一项</small>⬅ {HEADS[prev]["no"]} · {HEADS[prev]["short"]}</a>' if prev else '<a class="glass" href="history.html"><small>上一页</small>⬅ 历史 · 地理</a>'
+    pg+=f'<a class="glass" href="{HEADS[prev]["slug"]}.html"><small>上一项</small>⬅ {HEADS[prev]["no"]} · {HEADS[prev]["short"]}</a>' if prev else '<a class="glass" href="maps.html"><small>上一页</small>⬅ 地图册</a>'
     pg+=f'<a class="glass r" href="{HEADS[nxt]["slug"]}.html"><small>下一项</small>{HEADS[nxt]["no"]} · {HEADS[nxt]["short"]} ➡</a>' if nxt else '<a class="glass r" href="compare.html"><small>下一页</small>三项联合信条对比 ➡</a>'
     body+=pg+'</nav>'
     open(f'../{h["slug"]}.html','w').write(page(h['slug']+'.html',f'{h["no"]} {h["short"]}',body))

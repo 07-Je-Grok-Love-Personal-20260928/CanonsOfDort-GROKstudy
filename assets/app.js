@@ -1,4 +1,4 @@
-/* GROKstudy · 多特信经 v2.0.0 — lean runtime: IntersectionObserver everywhere, rAF-throttled passive listeners, lazy Leaflet/Lenis */
+/* GROKstudy · 多特信经 v3.0.0 — lean runtime: IntersectionObserver everywhere, rAF-throttled passive listeners, lazy Leaflet/Lenis */
 (function(){
 'use strict';
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>Array.from(r.querySelectorAll(s));
@@ -20,8 +20,11 @@ $('#fsUp')?.addEventListener('click',()=>setFs(fs+1));$('#fsDn')?.addEventListen
 $('#motionBtn')?.addEventListener('click',()=>{const off=!root.classList.toggle('no-motion');set('gs-motion',off?'1':'0');if(!off)stopLenis();syncSet()});
 $('#smoothBtn')?.addEventListener('click',()=>{if(window.__lenis){stopLenis();set('gs-smooth','0')}else{set('gs-smooth','1');startLenis()}});
 /* ---------- Lenis smooth scroll (lazy, desktop pointer only, respects reduced motion) ---------- */
-function startLenis(){if(window.__lenis||reduced||root.classList.contains('no-motion'))return syncSet();
- const go=()=>{window.__lenis=new Lenis({lerp:.11,wheelMultiplier:1,smoothWheel:true,anchors:{offset:-70},prevent:n=>!!n.closest&&!!n.closest('[data-lenis-prevent],.pop,.table-wrap,#map')});
+function startLenis(){if(window.__lenis||reduced||root.classList.contains('no-motion'))return /* ---------- pause offscreen decorative motion ---------- */
+if('IntersectionObserver' in window){const aio=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('off',!e.isIntersecting)),{rootMargin:'80px 0px'});
+$$('.sch').forEach(el=>aio.observe(el))}
+syncSet();
+ const go=()=>{window.__lenis=new Lenis({lerp:.11,wheelMultiplier:1,smoothWheel:true,anchors:{offset:-70},prevent:n=>!!n.closest&&!!n.closest('[data-lenis-prevent],.pop,.table-wrap,.imap,.imap-canvas,.leaflet-container,#map')});
   const raf=t=>{if(!window.__lenis)return;window.__lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf);syncSet()};
  if(window.Lenis)return go();const s=document.createElement('script');s.src='vendor/lenis.min.js';s.onload=go;document.head.appendChild(s)}
 function stopLenis(){if(window.__lenis){window.__lenis.destroy();window.__lenis=null}syncSet()}
@@ -83,11 +86,6 @@ document.addEventListener('click',e=>{
  const r=e.target.closest('.recite .rtext');if(r){r.classList.toggle('show');return}
  const k=e.target.closest('.cloze .kp');if(k)k.classList.toggle('show');
 });
-/* ---------- lazy Leaflet map ---------- */
-const mapEl=$('#map');
-if(mapEl&&window.initMap){let loaded=false;const load=()=>{if(loaded)return;loaded=true;const l=document.createElement('link');l.rel='stylesheet';l.href='vendor/leaflet.css';document.head.appendChild(l);
- const s=document.createElement('script');s.src='vendor/leaflet.js';s.onload=()=>window.initMap();document.head.appendChild(s)};
- $('#mapLoad')?.addEventListener('click',load);const mo=new IntersectionObserver(es=>{if(es[0].isIntersecting){mo.disconnect();idle(load)}},{rootMargin:'300px 0px'});mo.observe(mapEl)}
 syncSet();
 requestAnimationFrame(()=>requestAnimationFrame(()=>root.classList.add('ready')));
 })();

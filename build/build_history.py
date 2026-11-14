@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 from common import *
+from schematics import SCENES_SVG
 import json
 b='''<div class="hero big rv"><div class="hero-glow"></div><img class="hero-img" src="img/engraving.jpg" alt="" width="420" height="300" decoding="async">
 <div class="chips"><span class="chip">🇳🇱 低地国家</span><span class="chip">⚔️ 八十年战争</span><span class="chip">🕊️ 十二年停战</span></div>
@@ -61,6 +62,16 @@ ST=[('第一幕','🔥 风暴前夜：信仰与自由的战争（1559–1600）'
 ('第六幕','🌅 余波：信仰传承与宽容（1619–1650）','约两百名抗辩派牧师被免职或流放，奥尔登巴内费尔特被处决，格劳秀斯越狱逃亡。1625年莫里斯去世后，抗辩派逐渐被容忍，在阿姆斯特丹建立教会。另一方面，多特会议留下了《国家译本》圣经、《多特教会规章》和三项联合信条体系，深刻塑造了荷兰、法国、英格兰、苏格兰以及后来北美与世界各地的改革宗教会。')]
 st=''.join(f'<div class="glass card rv"><span class="tag" style="--c:#7c3aed">{a}</span><h3>{t}</h3><p>{d}</p></div>' for a,t,d in ST)
 b+=sec('story','🎬','故事线：六幕剧',f'<div class="grid g3">{st}</div>')
+# compact cards -> full animated schematics live on maps.html (keeps this page light)
+cards=''
+for k in ['provinces','dordrecht','delegates','parties','war','world']:
+    title,_,why=SCENES_SVG[k]
+    short=why.split('。')[0]+'。'
+    cards+=f'<a class="glass card rv ms-card" href="maps.html#ms-{k}"><h3 class="h3c" id="sch-{k}" data-toc="{title}">{title}</h3><p>{mk(short)}</p><span class="tiny">进入地图册 ➜</span></a>'
+b+=sec('schematics','🖼️','六幅示意图：先建立空间记忆',
+    f'<div class="grid g3">{cards}</div>'+call('hook','读图口诀','^^七省骨架 · 会场落点 · 代表汇聚 · 两派裂缝 · 战争窗口 · 后世涟漪^^')+
+    '<p class="center"><a class="btn pri" href="maps.html">🌍 打开地图册：完整示意图（可离线）+ 多源真实地图</a></p>')
+
 # map
 PL=[('多特雷赫特 Dordrecht',51.8133,4.6901,'#059669','🏛️ 多特大会会址（1618–1619），射手公会大厅；信经在大教堂公开宣读。'),
 ('莱顿 Leiden',52.1601,4.4970,'#a78bfa','🎓 莱顿大学：阿米念 vs 戈马鲁斯；1637年国家译本出版。'),
@@ -86,7 +97,19 @@ PL=[('多特雷赫特 Dordrecht',51.8133,4.6901,'#059669','🏛️ 多特大会�
 ('瓦朗谢讷 Valenciennes',50.3579,3.5234,'#f43f5e','🔥 1567年德布利殉道。'),
 ('威斯敏斯特 Westminster',51.4994,-0.1273,'#a78bfa','📙 1643–1649 威斯敏斯特会议。')]
 b+=sec('geo','🗺️','地理位置：从欧洲各地汇聚多特',
-'<div class="glass rv"><div id="map" class="lazymap"><button class="btn" id="mapLoad">🗺️ 加载交互地图</button></div><p class="muted" style="font-size:.85rem">🟢 大会 · 🟣 学术/教会中心 · 🔴 抗辩/逼迫 · 🔵 外国代表来源 · 虚线：外国代表前往多特雷赫特的方向（示意）。地图底图 © OpenStreetMap 贡献者。</p></div>'+
+('<div class="scene-tabs">'
++'<button type="button" data-scene="delegates" class="on">🇪🇺 代表</button>'
++'<button type="button" data-scene="provinces">🇳🇱 七省</button>'
++'<button type="button" data-scene="dordrecht">🏛️ 会场</button>'
++'<button type="button" data-scene="parties">⚔️ 两派</button>'
++'<button type="button" data-scene="war">⚔️ 战争</button>'
++'<button type="button" data-scene="world">🌍 传播</button></div>'
++'<div class="imap glass rv" id="liveMap" data-scene="delegates" data-lenis-prevent>'
++'<div class="imap-bar"><label>🗺️ 底图 <select class="src-sel" aria-label="选择地图底图"></select></label>'
++'<span class="imap-status">等待加载…</span><button class="btn" id="mapLoad" type="button">加载真实地图</button></div>'
++'<div class="imap-canvas" role="application" aria-label="交互地图"></div>'
++'<div class="imap-fallback"><p>⚠️ 所有在线底图均失败，请改看本页示意图（可离线）。</p></div></div>'
++'<p class="tiny muted">🟢 大会 · 🟣 学术/教会 · 🔴 抗辩或逼迫 · 🔵 外国代表。底图失败会自动换源；示意图不依赖网络。详情见 <a href="maps.html">地图册</a>。</p>')+
 table(['代表来源','代表人物（部分）','备注'],[
 ['🇳🇱 荷兰各省','博格曼（主席）、戈马鲁斯、卢贝图斯、亨米乌斯（书记）','各省教会代表 + 大学教授 + 联省议会政治代表'],
 ['🇬🇧 英国','乔治·卡尔顿、约翰·达文南特、约瑟·霍尔（后由古德接替）、撒母耳·沃德；苏格兰的巴尔坎夸尔','英王詹姆士一世派遣；在第二项的表述上持较温和的“普遍充足性”立场'],
@@ -100,7 +123,10 @@ CU=[('⚓','商业共和国','联省共和国以航运与贸易立国，1602年�
 ('🏘️','七省联邦','荷兰、泽兰、乌得勒支、海尔德兰、上艾瑟尔、弗里斯兰、格罗宁根七省各自为政；荷兰省最强。召开“全国大会”本身就是对省权的挑战。'),
 ('🧳','难民教会','南方流亡来的改革宗信徒信仰坚定、记忆着逼迫，是反抗辩派的主力；他们视抗辩派为对殉道者信仰的背离。'),
 ('📚','人文主义与大学','伊拉斯谟的人文主义传统、莱顿大学的学术风气、印刷业的繁荣，使神学争论通过小册子迅速传播到普通市民中。'),
-('⛪','教会与国家','抗辩派倾向由政府主导教会事务（伊拉斯图主义）；反抗辩派主张教会由自己的会议治理——这一张力也体现在《多特教会规章》中。')]
+('⛪','教会与国家','抗辩派倾向由政府主导教会事务（伊拉斯图主义）；反抗辩派主张教会由自己的会议治理——这一张力也体现在《多特教会规章》中。'),
+('🖨️','印刷与小册子','莱顿、阿姆斯特丹的印刷业把神学争论变成市民也能买到的小册子。大会的权威，一部分来自“公开印刷的裁决”本身。'),
+('🔤','国际会议的语言','正式记录多用拉丁文，使英、德、瑞士代表能在同一张桌上辩论。多特不是一场“荷兰地方会议”，而是改革宗世界的共同裁决。'),
+('⛪','会场为什么是公会大厅','射手公会大厅能容纳各国代表团与政治代表；大教堂则承担公开宣读——==议事在厅，宣告在堂==。') ]
 b+=sec('culture','🏙️','文化区域特征：17世纪荷兰黄金时代的前夜','<div class="grid g3">'+''.join(f'<div class="glass card rv"><h3 style="margin-top:0">{i} {t}</h3><p>{d}</p></div>' for i,t,d in CU)+'</div>')
 # people
 PE=[('img/arminius.jpg','雅各·阿米念','Jacobus Arminius，1559/60–1609','莱顿神学教授。主张拣选以预见的信心为条件、恩典可被抗拒。他去世后，跟随者提出《抗辩书》。'),
@@ -112,7 +138,6 @@ PE=[('img/arminius.jpg','雅各·阿米念','Jacobus Arminius，1559/60–1609',
 pe=''.join(f'<div class="glass card rv person">{f"<img src=\"{im}\" alt=\"{n}\" loading=\"lazy\" decoding=\"async\" width=\"78\" height=\"98\">" if im else "<div style=\"width:78px;height:98px;border-radius:12px;display:grid;place-items:center;font-size:2rem;background:var(--glass2);flex:0 0 auto\">👤</div>"}<div><b>{n}</b><div class="muted" style="font-size:.8rem">{e}</div><p style="margin:.3em 0 0">{d}</p></div></div>' for im,n,e,d in PE)
 b+=sec('people','👥','人物群像',f'<div class="grid g3">{pe}</div>')
 b+=sec('gallery','🖼️','历史图像','<div class="grid g3">'+''.join(f'<figure class="glass rv"><img src="{s}" alt="{c}" loading="lazy" decoding="async" width="600" height="420" style="border-radius:12px;width:100%;height:auto"><figcaption>{c}</figcaption></figure>' for s,c in [('img/synod.jpg','多特大会（17世纪版画，公有领域，Wikimedia Commons）'),('img/engraving.jpg','多特大会会场版画（17世纪荷兰，公有领域，Wikimedia Commons）'),('img/grotekerk.jpg','多特雷赫特大教堂 Grote Kerk（Wikimedia Commons，CC BY-SA 3.0 NL）')])+'</div>')
-b+='<nav class="pager"><a class="glass" href="index.html"><small>上一页</small>⬅ 总览</a><a class="glass r" href="head1.html"><small>下一页</small>📜 第一项：拣选与弃绝 ➡</a></nav>'
-js='<script>window.initMap=function(){var e=document.getElementById("map");e.innerHTML="";var P='+json.dumps(PL,ensure_ascii=False)+';var m=L.map("map",{scrollWheelZoom:false}).setView([51.2,5.2],5);L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:"&copy; OpenStreetMap"}).addTo(m);var D=[51.8133,4.6901];P.forEach(function(p){var ic=L.divIcon({className:"",html:"<div style=\\"width:16px;height:16px;border-radius:50%;background:"+p[3]+";border:2px solid #fff;box-shadow:0 0 12px "+p[3]+"\\"></div>",iconSize:[16,16],iconAnchor:[8,8]});L.marker([p[1],p[2]],{icon:ic}).addTo(m).bindPopup("<b>"+p[0]+"</b><br>"+p[4]);if(p[3]=="#38bdf8")L.polyline([[p[1],p[2]],D],{color:"#38bdf8",weight:2,dashArray:"6 6",opacity:.7}).addTo(m)});L.circle(D,{radius:30000,color:"#059669",fillOpacity:.15}).addTo(m);setTimeout(function(){m.invalidateSize()},500);window.addEventListener("resize",function(){m.invalidateSize()},{passive:true})};</script>'
-open('../history.html','w').write(page('history.html','历史·地理·文化',b,extra_js=js,map_=True))
+b+='<nav class="pager"><a class="glass" href="index.html"><small>上一页</small>⬅ 总览</a><a class="glass r" href="maps.html"><small>下一页</small>🌍 地图册 ➡</a></nav>'
+open('../history.html','w').write(page('history.html','历史·地理·文化',b,map_=True))
 print('history ok')
