@@ -43,14 +43,18 @@ def build_head(hk):
     body+=sec('overview','🔭','先看整体：为何写 · 圣经主线 · 圣约',ctx)
     body+=sec('flow','🔀','逻辑流程图',mm(h['flow'],'括号内数字＝本项条目编号'))
     arts=''
+    last_t=None
     for x in arts_src:
         n=int(x['path'].rsplit('/',1)[1]); aid=f'{hk}-a{n}'
         e=ART[hk][n]; ic,tl,tc=TYPES[e['t']]
+        if e['t']!=last_t:
+            last_t=e['t']
+            arts+=f'<h3 class="art-group" id="{hk}-g-{e["t"]}" data-toc="{ic} {tl}">{ic} {tl}</h3>'
         m=re.match(r'(第.+?条)\s*(.*)',x['title']); lab=m.group(1) if m else ''; tt=m.group(2) if m else x['title']
         orig=highlight(clean_html(x['html']),e.get('hl',[]),f'{hk}.{n}')
         err=f'<div class="ax err"><span class="cb">⚠️ 易错</span>{mk(e["x"])}</div>' if e.get('x') else ''
         arts+=f'''<article class="glass art rv" style="--c:{c}" id="{aid}">
-<header class="art-h"><h3 id="{aid}-h" data-toc="{lab} {H.escape(tt)}"><span class="num">{n}</span><span class="at">{H.escape(tt)}<small>{lab} · <i style="--t:{tc}">{ic} {tl}</i></small></span></h3>
+<header class="art-h"><h4 id="{aid}-h" data-toc="{lab} {H.escape(tt)}"><span class="num">{n}</span><span class="at">{H.escape(tt)}<small>{lab} · <i style="--t:{tc}">{ic} {tl}</i></small></span></h4>
 <div class="tools"><button class="tb memBtn" data-id="{aid}" title="标记为已背诵">☆ 已背</button><button class="tb tts" data-target="{aid}-o" title="朗读原文">🔊</button><button class="tb reciteBtn" data-target="{aid}" title="遮盖原文，点击显示">🙈</button></div></header>
 <p class="kline">{mk(e['k'])}</p>
 <div class="orig" id="{aid}-o"><div class="rtext">{orig}</div></div>{refs_html(x['refs'])}

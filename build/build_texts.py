@@ -21,9 +21,18 @@ for hk in ['h1','h2','h34','h5']:
     h=HEADS[hk]; s=byp['/'+h['sec']]
     items=sorted([x for p,x in byp.items() if p.startswith('/'+h['sec']+'/')],key=lambda x:int(x['path'].rsplit('/',1)[1]))
     inner+=f'<h2 class="sec" id="d-{hk}" style="color:{h["color"]}"><span class="ico">{h["icon"]}</span>{H.escape(s["title"])}</h2>'
+    started=False
     for x in items:
         n=x['path'].rsplit('/',1)[1]
-        inner+=f'<div class="item" id="d-{hk}-{n}"><h3 id="d-{hk}-{n}h" data-toc="{H.escape(x["title"])}">{H.escape(x["title"])}</h3><div class="rtext">{highlight(clean_html(x["html"]),ART[hk].get(int(n),{}).get('hl',[]) if x['title']!='错谬反驳' else [],'t'+hk+n)}</div></div>'
+        if x['title']=='错谬反驳':
+            inner+=f'<h3 class="art-group" id="d-{hk}-rejg" data-toc="错谬反驳">错谬反驳</h3>'
+            tag='h4'
+        else:
+            if not started:
+                inner+=f'<h3 class="art-group" id="d-{hk}-arts" data-toc="正面条文">正面条文</h3>'; started=True
+            tag='h4'
+        hl=ART[hk].get(int(n),{}).get('hl',[]) if x['title']!='错谬反驳' else []
+        inner+=f'<div class="item" id="d-{hk}-{n}"><{tag} id="d-{hk}-{n}h" data-toc="{H.escape(x["title"])}">{H.escape(x["title"])}</{tag}><div class="rtext">{highlight(clean_html(x["html"]),hl,"t"+hk+n)}</div></div>'
 b+=toolbar('dortText',True)+legend()+f'<div class="glass clean kwable hl-on" id="dortText">{inner}</div>'
 open('../texts-dort.html','w').write(page('texts-dort.html','多特信经 原文干净版',b))
 # ---------- Creeds ----------

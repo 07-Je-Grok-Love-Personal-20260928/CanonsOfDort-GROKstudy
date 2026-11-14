@@ -1,4 +1,4 @@
-/* GROKstudy · 多特信经 v3.1.0 — native-scroll first, work deferred to idle */
+/* GROKstudy · 多特信经 v4.0.0 — native-scroll first, work deferred to idle */
 (function(){
 'use strict';
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>Array.from(r.querySelectorAll(s));
@@ -32,17 +32,46 @@ function startLenis(){
 function stopLenis(){if(window.__lenis){window.__lenis.destroy();window.__lenis=null}syncSet()}
 /* only start if the user previously enabled it — default is native scroll */
 if(get('gs-smooth','0')==='1'&&matchMedia('(pointer:fine)').matches&&!reduced)addEventListener('load',()=>idle(startLenis));
-/* ---------- TOC + scrollspy (rAF-batched) ---------- */
-const tocList=$('#tocList');let tocLinks=[];
+/* ---------- TOC: nested, collapsible, resizable, scrollspy ---------- */
+const tocList=$('#tocList'), tocEl=$('#toc');
+const tocMin=200, tocMax=()=>Math.max(tocMin+40, Math.min(520, Math.floor(innerWidth*0.7)));
+const applyTocW=w=>{w=Math.round(Math.max(tocMin, Math.min(tocMax(), +w||286)));root.style.setProperty('--tocw',w+'px');set('gs-tocw',w);return w};
+{const saved=+get('gs-tocw',0); if(saved) applyTocW(saved)}
+const handle=$('#tocResize');
+if(handle&&tocEl){
+  let x0=0,w0=286,pid=null;
+  const widthNow=()=>parseFloat(getComputedStyle(root).getPropertyValue('--tocw'))||tocEl.getBoundingClientRect().width;
+  const move=e=>{if(pid===null)return;applyTocW(w0+(e.clientX-x0))};
+  const up=e=>{if(pid===null)return;pid=null;root.classList.remove('toc-drag');try{handle.releasePointerCapture(e.pointerId)}catch(ex){}};
+  handle.addEventListener('pointerdown',e=>{e.preventDefault();pid=e.pointerId;x0=e.clientX;w0=widthNow();root.classList.add('toc-drag');handle.setPointerCapture(e.pointerId)});
+  handle.addEventListener('pointermove',move);
+  handle.addEventListener('pointerup',up);
+  handle.addEventListener('pointercancel',up);
+  handle.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();applyTocW(widthNow()+(e.key==='ArrowRight'?16:-16))}});
+  addEventListener('resize',()=>{const w=widthNow();if(w>tocMax())applyTocW(w)},{passive:true});
+}
+let tocLinks=[];
 if(tocList){
- const hs=$$('a',tocList).map(a=>document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
- tocLinks=$$('a',tocList);const map=new Map();hs.forEach((h,i)=>{const box=h.closest('.art,.item,.tl')||h;map.set(box,i)});
+ tocList.addEventListener('click',e=>{
+  const tw=e.target.closest('.toc-tw');
+  if(tw){e.preventDefault();e.stopPropagation();const li=tw.closest('li');const on=li.classList.toggle('open');tw.setAttribute('aria-expanded',on?'true':'false');return}
+ });
+ const hs=$$('a[href^="#"]',tocList).map(a=>document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+ tocLinks=$$('a[href^="#"]',tocList);const map=new Map();hs.forEach((h,i)=>{const box=h.closest('.art,.item,.tl,.mapscene')||h;map.set(box,i)});
  const vis=new Set();let pend=false,cur=-1;
+ const revealToc=a=>{if(!a)return;let n=a.parentElement;while(n&&n!==tocList){if(n.matches&&n.matches('li')){n.classList.add('open');n.querySelector(':scope > .toc-tw')?.setAttribute('aria-expanded','true')}n=n.parentElement}};
  const spy=new IntersectionObserver(es=>{es.forEach(e=>{const i=map.get(e.target);e.isIntersecting?vis.add(i):vis.delete(i)});if(!pend){pend=true;requestAnimationFrame(()=>{pend=false;if(!vis.size)return;const i=Math.min(...vis);if(i===cur)return;
-  tocLinks[cur]?.classList.remove('active');cur=i;const a=tocLinks[i];a.classList.add('active');if(root.classList.contains('toc-open')){const t=$('#toc'),r=a.offsetTop-t.clientHeight/2;if(Math.abs(t.scrollTop-r)>t.clientHeight/3)t.scrollTo({top:r})}})}},{rootMargin:'-64px 0px -55% 0px'});
+  tocLinks[cur]?.classList.remove('active');cur=i;const a=tocLinks[i];a.classList.add('active');revealToc(a);if(root.classList.contains('toc-open')&&tocEl){const r=a.offsetTop-tocEl.clientHeight/2;if(Math.abs(tocEl.scrollTop-r)>tocEl.clientHeight/3)tocEl.scrollTo({top:r})}})}},{rootMargin:'-64px 0px -55% 0px'});
  map.forEach((_,box)=>spy.observe(box));
- $('#tocFilter')?.addEventListener('input',e=>{const q=e.target.value.trim();$$('li',tocList).forEach(li=>li.style.display=!q||li.textContent.includes(q)?'':'none')});
- $('#toc').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const h=a.getAttribute('href');if(h.startsWith('#')){e.preventDefault();const t=document.getElementById(h.slice(1));if(t){window.__lenis?window.__lenis.scrollTo(t,{offset:-70}):t.scrollIntoView({behavior:reduced?'auto':'smooth'});history.replaceState(null,'',h)}}if(innerWidth<1100)root.classList.remove('toc-open')});
+ $('#tocFilter')?.addEventListener('input',e=>{
+  const q=e.target.value.trim();
+  $$('li',tocList).forEach(li=>{
+    const hit=!q||li.textContent.includes(q);
+    li.style.display=hit?'':'none';
+    if(q&&hit){li.classList.add('open');let p=li.parentElement;while(p&&p!==tocList){if(p.matches&&p.matches('li')){p.style.display='';p.classList.add('open')}p=p.parentElement}}
+  });
+ });
+ tocEl?.addEventListener('click',e=>{const a=e.target.closest('a');if(!a||a.closest('.site'))return;const h=a.getAttribute('href');if(h&&h.startsWith('#')){e.preventDefault();const t=document.getElementById(h.slice(1));if(t){window.__lenis?window.__lenis.scrollTo(t,{offset:-70}):t.scrollIntoView({behavior:reduced?'auto':'smooth'});history.replaceState(null,'',h)}}if(innerWidth<1100)root.classList.remove('toc-open')});
 }
 const wide=()=>innerWidth>=1100;
 $('#tocBtn')?.addEventListener('click',()=>{const o=root.classList.toggle('toc-open');if(wide())set('gs-toc',o?'1':'0')});

@@ -2,7 +2,7 @@
 import json, re, os, hashlib, html as H
 from bs4 import BeautifulSoup, NavigableString
 SRC='data/'
-VERSION='v3.1.0'; DATE='2026-11-14'
+VERSION='v4.0.0'; DATE='2026-11-14'
 CCI='https://ccifellowship.org'
 PAGES=[('index.html','🏠','总览'),('history.html','🗺️','历史·地理'),('maps.html','🌍','地图册'),('head1.html','👑','第一项'),('head2.html','✝️','第二项'),('head34.html','🕊️','第三四项'),('head5.html','🛡️','第五项'),('compare.html','⚖️','三项对比'),('texts-dort.html','📜','多特原文'),('texts-creeds.html','📖','普世信经'),('texts-belgic.html','📘','比利时信条'),('texts-heidelberg.html','📗','海德堡'),('memory.html','🧠','记忆训练'),('sources.html','🔗','来源')]
 PALS=[('tulip','郁金香','#e11d48','#7c3aed'),('delft','代尔夫特蓝','#1d4ed8','#38bdf8'),('rembrandt','伦勃朗金','#b45309','#fbbf24'),('polder','圩田绿','#059669','#84cc16'),('ink','水墨朱砂','#b91c1c','#64748b')]
@@ -115,21 +115,85 @@ def legend_html(full=True):
     il=''.join(f'<li><span class="lg-s">{s}</span><span class="lg-n">{n}</span><span class="lg-d">{d}</span></li>' for _,n,s,d in LEGEND_INLINE)
     bl=''.join(f'<span class="lgb k-{k}">{ic} {lab}</span>' for k,(ic,lab) in KINDS.items() if k!='why')
     return f'<div class="legend-box"><ul class="lg">{il}</ul><div class="lgb-row"><span class="muted">提示框：</span>{bl}</div></div>'
-def toc_html(body):
-    out=[]
-    for m in re.finditer(r'<h([23])\b([^>]*)\bid="([^"]+)"([^>]*)>(.*?)</h\1>',body,re.S):
-        attrs=m.group(2)+m.group(4); dt=re.search(r'data-toc="([^"]*)"',attrs)
-        txt=dt.group(1) if dt else H.escape(re.sub(r'<[^>]+>','',m.group(5)).strip())
-        out.append(f'<li class="l{m.group(1)}"><a href="#{m.group(3)}">{txt}</a></li>')
-    return ''.join(out)
+CN_NUM='零一二三四五六七八九十'
+def cn_num(n):
+    if 1<=n<=10: return CN_NUM[n]
+    if n<20: return '十'+(CN_NUM[n-10] if n>10 else '')
+    if n<=99:
+        a,b=divmod(n,10)
+        return CN_NUM[a]+'十'+(CN_NUM[b] if b else '')
+    return str(n)
+
+def _slug(text, used):
+    base=re.sub(r'\s+','-', re.sub(r'[^\w\u4e00-\u9fff]+','-', text, flags=re.U)).strip('-')[:48] or 'sec'
+    if base[0].isdigit(): base='s-'+base
+    cand=base; i=2
+    while cand in used:
+        cand=f'{base}-{i}'; i+=1
+    used.add(cand); return cand
+
+def build_toc(body):
+    """Assign missing heading ids, stamp 一/二/三 on h2, return (body, nested toc html)."""
+    soup=BeautifulSoup('<div id="__b">'+body+'</div>','lxml')
+    root=soup.find(id='__b') or soup.body
+    used={h.get('id') for h in root.find_all(id=True) if h.get('id')}
+    items=[]
+    h2i=0
+    for h in root.find_all(['h2','h3','h4']):
+        if h.find_parent(class_=['toc','pop','topbar','nav']): continue
+        lv=int(h.name[1])
+        raw=h.get('data-toc') or h.get_text(' ',strip=True)
+        raw=re.sub(r'\s+',' ',raw).strip()
+        tid=h.get('id')
+        if not tid:
+            tid=_slug(h.get('data-toc') or raw, used)
+            h['id']=tid
+        else:
+            used.add(tid)
+        if lv==2:
+            h2i+=1
+            # visual numeral on the section heading (skip if already stamped)
+            if not h.select_one('.sec-n'):
+                badge=soup.new_tag('span'); badge['class']='sec-n'; badge['aria-hidden']='true'; badge.string=cn_num(h2i)
+                h.insert(0, badge)
+        label=h.get('data-toc') or re.sub(r'^\s*[零一二三四五六七八九十百]+、?\s*','', raw)
+        # strip a leading numeral we just added from text extraction
+        label=re.sub(r'^\s*[零一二三四五六七八九十]+、?\s*','', label).strip() or raw
+        items.append((lv, tid, H.escape(label)))
+    def nest(items):
+        roots=[]; cur2=cur3=None
+        for lv,tid,txt in items:
+            node={'lv':lv,'id':tid,'txt':txt,'ch':[]}
+            if lv==2:
+                roots.append(node); cur2=node; cur3=None
+            elif lv==3:
+                (cur2['ch'] if cur2 else roots).append(node); cur3=node
+            else:
+                (cur3 or cur2 or {'ch':roots})['ch'].append(node) if (cur3 or cur2) else roots.append(node)
+                if cur3: pass
+                elif cur2: pass
+        return roots
+    tree=nest(items)
+    def render(nodes, depth=1):
+        out=[]
+        for i,n in enumerate(nodes,1):
+            lab=(f'<span class="toc-n">{cn_num(i)}</span>{n["txt"]}') if depth==1 else n['txt']
+            kids=render(n['ch'], depth+1) if n['ch'] else ''
+            tog=(f'<button class="toc-tw" type="button" aria-expanded="true" title="展开或折叠"></button>' if n['ch'] else '')
+            out.append(f'<li class="tl{depth}{" open" if n["ch"] else ""}">{tog}<a href="#{n["id"]}">{lab}</a>{kids}</li>')
+        tag='ol' if depth==1 else 'ol'
+        return (''.join(out) if depth==1 else f'<ol class="toc-sub">{"".join(out)}</ol>')
+    toc=render(tree,1)
+    return root.decode_contents(), toc
 def page(fname,title,body,extra_js='',map_=False,desc='多特信经深度研读 · GROKstudy'):
+    body,toc=build_toc(body)
     nav=''.join(f'<a href="{f}"><span class="ni">{i}</span>{t}</a>' for f,i,t in PAGES)
     pals=''.join(f'<button class="pal" data-pal="{k}" title="{n}" style="--p1:{a};--p2:{b}"><i></i><span>{n}</span></button>' for k,n,a,b in PALS)
     return f'''<!doctype html><html lang="zh-Hans" data-theme="dark" data-pal="tulip"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{title} · 多特信经 GROKstudy</title><meta name="description" content="{desc}"><meta name="color-scheme" content="dark light">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌷</text></svg>">
-<script>(function(){{var d=document.documentElement,s=localStorage;d.classList.add('js');try{{d.dataset.theme=s.getItem('gs-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');d.dataset.pal=s.getItem('gs-pal')||'tulip';var f=s.getItem('gs-fs');if(f)d.style.setProperty('--fs',f+'px');if(innerWidth>=1100&&s.getItem('gs-toc')!=='0')d.classList.add('toc-open');if(s.getItem('gs-motion')==='0')d.classList.add('no-motion')}}catch(e){{}}}})()</script>
+<script>(function(){{var d=document.documentElement,s=localStorage;d.classList.add('js');try{{d.dataset.theme=s.getItem('gs-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');d.dataset.pal=s.getItem('gs-pal')||'tulip';var f=s.getItem('gs-fs');if(f)d.style.setProperty('--fs',f+'px');if(innerWidth>=1100&&s.getItem('gs-toc')!=='0')d.classList.add('toc-open');var tw=s.getItem('gs-tocw');if(tw)d.style.setProperty('--tocw',tw+'px');if(s.getItem('gs-motion')==='0')d.classList.add('no-motion')}}catch(e){{}}}})()</script>
 <link rel="stylesheet" href="assets/style.css">
 {('<link rel="stylesheet" href="vendor/leaflet.css">\n<link rel="stylesheet" href="assets/maps.css">') if map_ else ''}
 <script src="assets/app.js" defer></script>
@@ -151,7 +215,7 @@ def page(fname,title,body,extra_js='',map_=False,desc='多特信经深度研读 
 <p class="muted tiny">设置自动保存在本机浏览器。</p></div>
 <div class="pop" id="lgPop" hidden><h4>🏷️ 全站标记图例</h4>{legend_html()}<p class="tiny muted">原文区块中的标亮只改变显示效果，文字与 ccifellowship.org 原文逐字一致。</p></div>
 <aside class="toc" id="toc" data-lenis-prevent><div class="toc-h"><b>📑 本页目录</b><button class="ib sm" id="tocClose" title="隐藏目录">✕</button></div>
-<input id="tocFilter" placeholder="🔍 筛选目录…" aria-label="筛选目录"><ol id="tocList">{toc_html(body)}</ol>
+<input id="tocFilter" placeholder="🔍 筛选目录…" aria-label="筛选目录"><ol id="tocList">{toc}</ol><div class="toc-resizer" id="tocResize" role="separator" aria-orientation="vertical" aria-label="拖动调整目录宽度" tabindex="0"></div>
 <div class="toc-h"><b>🧭 全站</b></div><ol class="site">{''.join(f'<li><a href="{f}">{i} {t}</a></li>' for f,i,t in PAGES)}</ol></aside>
 <div class="scrim"></div>
 <main id="main">{body}</main>
