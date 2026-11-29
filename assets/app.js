@@ -1,4 +1,4 @@
-/* GROKstudy · 多特信经 v4.1.0 — native-scroll first, work deferred to idle */
+/* GROKstudy · 多特信经 v5.0.0 — native-scroll first, work deferred to idle */
 (function(){
 'use strict';
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>Array.from(r.querySelectorAll(s));
@@ -7,10 +7,23 @@ const get=(k,d)=>{try{const v=LS.getItem(k);return v===null?d:v}catch(e){return 
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const idle=window.requestIdleCallback||(f=>setTimeout(f,60));
 /* ---------- settings popover ---------- */
-const pops=[['#setBtn','#setPop'],['#lgBtn','#lgPop']];
+const pops=[['#lgBtn','#lgPop']];
 pops.forEach(([b,p])=>{const B=$(b),P=$(p);if(!B||!P)return;B.addEventListener('click',e=>{e.stopPropagation();const open=P.hidden;pops.forEach(([,q])=>{const Q=$(q);if(Q)Q.hidden=true});P.hidden=!open})});
 document.addEventListener('click',e=>{if(!e.target.closest('.pop'))pops.forEach(([,q])=>{const Q=$(q);if(Q)Q.hidden=true})});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){pops.forEach(([,q])=>{const Q=$(q);if(Q)Q.hidden=true});if(innerWidth<1100)root.classList.remove('toc-open')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){pops.forEach(([,q])=>{const Q=$(q);if(Q)Q.hidden=true});const dp=$('#dockPop'),fb=$('#dockFab');if(dp){dp.hidden=true;fb&&fb.setAttribute('aria-expanded','false')}if(innerWidth<1100)root.classList.remove('toc-open')}});
+/* ---------- 2-dot launcher (themes + icon dock) ---------- */
+const fab=$('#dockFab'), dockPop=$('#dockPop');
+fab?.addEventListener('click',e=>{e.stopPropagation();if(!dockPop)return;pops.forEach(([,q])=>{const Q=$(q);if(Q)Q.hidden=true});const open=dockPop.hidden;dockPop.hidden=!open;fab.setAttribute('aria-expanded',open?'true':'false')});
+document.addEventListener('click',e=>{if(!e.target.closest('.dock')){if(dockPop){dockPop.hidden=true;fab&&fab.setAttribute('aria-expanded','false')}}});
+$$('#dockPop [data-nav]').forEach(b=>b.addEventListener('click',()=>{
+  const k=b.dataset.nav;
+  if(k==='back') history.back();
+  else if(k==='fwd') history.forward();
+  else if(k==='top') (window.__lenis?window.__lenis.scrollTo(0):scrollTo({top:0,behavior:reduced?'auto':'smooth'}));
+  else if(k==='bottom'){const y=document.documentElement.scrollHeight;window.__lenis?window.__lenis.scrollTo(y):scrollTo({top:y,behavior:reduced?'auto':'smooth'})}
+  else if(k==='home') location.href='index.html';
+  if(dockPop){dockPop.hidden=true;fab&&fab.setAttribute('aria-expanded','false')}
+}));
 function syncSet(){$$('.pal').forEach(b=>b.classList.toggle('on',b.dataset.pal===root.dataset.pal));$$('[data-mode]').forEach(b=>b.classList.toggle('on',b.dataset.mode===root.dataset.theme));
  $('#smoothBtn')?.classList.toggle('on',!!window.__lenis);$('#motionBtn')?.classList.toggle('on',!root.classList.contains('no-motion'))}
 $$('.pal').forEach(b=>b.addEventListener('click',()=>{root.dataset.pal=b.dataset.pal;set('gs-pal',b.dataset.pal);syncSet();document.dispatchEvent(new Event('gs-theme'))}));
@@ -60,8 +73,18 @@ if(tocList){
  tocLinks=$$('a[href^="#"]',tocList);const map=new Map();hs.forEach((h,i)=>{const box=h.closest('.art,.item,.tl,.mapscene')||h;map.set(box,i)});
  const vis=new Set();let pend=false,cur=-1;
  const revealToc=a=>{if(!a)return;let n=a.parentElement;while(n&&n!==tocList){if(n.matches&&n.matches('li')){n.classList.add('open');n.querySelector(':scope > .toc-tw')?.setAttribute('aria-expanded','true')}n=n.parentElement}};
+ const focusToc=a=>{
+   const topLi=a.closest('#tocList > li'); if(!topLi||!tocList) return;
+   [...tocList.children].forEach(li=>{
+     if(li===topLi){li.classList.add('open');li.querySelector(':scope > .toc-tw')?.setAttribute('aria-expanded','true')}
+     else {li.classList.remove('open');li.querySelector(':scope > .toc-tw')?.setAttribute('aria-expanded','false')}
+   });
+   revealToc(a);
+   if(!$('#tocFilter')?.value && topLi!==tocList.firstElementChild) tocList.insertBefore(topLi, tocList.firstElementChild);
+   if(tocEl) tocEl.scrollTop=0;
+ };
  const spy=new IntersectionObserver(es=>{es.forEach(e=>{const i=map.get(e.target);e.isIntersecting?vis.add(i):vis.delete(i)});if(!pend){pend=true;requestAnimationFrame(()=>{pend=false;if(!vis.size)return;const i=Math.min(...vis);if(i===cur)return;
-  tocLinks[cur]?.classList.remove('active');cur=i;const a=tocLinks[i];a.classList.add('active');revealToc(a);if(root.classList.contains('toc-open')&&tocEl){const r=a.offsetTop-tocEl.clientHeight/2;if(Math.abs(tocEl.scrollTop-r)>tocEl.clientHeight/3)tocEl.scrollTo({top:r})}})}},{rootMargin:'-64px 0px -55% 0px'});
+  tocLinks[cur]?.classList.remove('active');cur=i;const a=tocLinks[i];a.classList.add('active');focusToc(a)})}},{rootMargin:'-64px 0px -55% 0px'});
  map.forEach((_,box)=>spy.observe(box));
  $('#tocFilter')?.addEventListener('input',e=>{
   const q=e.target.value.trim();
@@ -115,7 +138,7 @@ function speak(text,btn){
 /* ---------- keyword colouring / cloze (on demand only) ---------- */
 const KW=[['拣选',1],['弃绝',1],['定旨',1],['美意',1],['基督',2],['宝血',2],['十字架',2],['救赎',2],['恩典',3],['圣灵',3],['重生',3],['呼召',3],['信心',4],['悔改',4],['保守',4],['确信',4],['圣约',5],['之约',5],['律法',5],['福音',5]];
 const cmap=Object.fromEntries(KW),re=new RegExp('('+KW.map(k=>k[0]).join('|')+')','g');
-function wrapKW(el){if(el.dataset.kw)return;el.dataset.kw=1;const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('sup,.kw,script,style,h2,h3,summary,button,.q')?2:1});const ns=[];while(w.nextNode())ns.push(w.currentNode);
+function wrapKW(el){if(el.dataset.kw)return;el.dataset.kw=1;const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('sup,.kw,script,style,h2,h3,summary,button,.q,.ref')?2:1});const ns=[];while(w.nextNode())ns.push(w.currentNode);
  ns.forEach(n=>{re.lastIndex=0;if(!re.test(n.data))return;re.lastIndex=0;const f=document.createDocumentFragment();let last=0;n.data.replace(re,(m,_,i)=>{f.append(n.data.slice(last,i));const s=document.createElement('span');s.className='kw c'+cmap[m];s.textContent=m;f.append(s);last=i+m.length});f.append(n.data.slice(last));n.replaceWith(f)})}
 $$('[data-toggle]').forEach(b=>b.addEventListener('click',()=>{const cls=b.dataset.toggle,t=document.getElementById(b.dataset.target)||$('main');
  if(cls==='kw-on'||cls==='cloze')wrapKW(t);const on=t.classList.toggle(cls);b.classList.toggle('on',on);if(cls==='cloze')$$('.kw',t).forEach(s=>s.classList.toggle('kp',on));$$('.show',t).forEach(x=>x.classList.remove('show'))}));

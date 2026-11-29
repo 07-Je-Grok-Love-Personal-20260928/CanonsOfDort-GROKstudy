@@ -66,8 +66,8 @@ def build_head(hk):
     body+=sec('pitfalls','⚠️','易错点汇总',table(['❌ 常见误解','✅ 信经的回答'],[(f'<span class="m-err">{a}</span>',b) for a,b in h['errs']]))
     rej=[x for x in items if x['title']=='错谬反驳'][0]
     rows=[(f'<b>错谬{CN[i]}</b>',f'<span class="x-no">✗</span> {a}',f'<span class="x-ok">✓</span> {b}') for i,(a,b) in enumerate(REJ[hk])]
-    rj=call('note','如何读这张表','左右两栏为 GROKstudy 的**概括**，便于记忆；正式原文见表格下方，逐字引自 ccifellowship.org。')
-    rj+=table(['编号','抗辩派错谬（概括）','多特驳斥要点（概括）'],rows)
+    head_note=call('note','如何读这张表','左右两栏为 GROKstudy 的**概括**，便于记忆；正式原文见表格下方，逐字引自 ccifellowship.org。')
+    rj=table(['编号','抗辩派错谬（概括）','多特驳斥要点（概括）'],rows)
     rj+=f'''<article class="glass art rv" style="--c:{c}" id="{hk}-rej"><header class="art-h"><h3 id="{hk}-rej-h" data-toc="错谬反驳 · 原文"><span class="num">⚔️</span><span class="at">错谬反驳 · 原文</span></h3><div class="tools"><button class="tb tts" data-target="{hk}-rej-o">🔊</button></div></header>
 <details><summary>展开 / 收起原文（{len(REJ[hk])} 条）</summary><div class="orig" id="{hk}-rej-o">{clean_html(rej['html'])}</div></details></article>'''
     body+=sec('rejection','🛡️','错谬反驳（Rejection of Errors）',rj)
@@ -81,7 +81,7 @@ def build_head(hk):
     pg+=f'<a class="glass" href="{HEADS[prev]["slug"]}.html"><small>上一项</small>⬅ {HEADS[prev]["no"]} · {HEADS[prev]["short"]}</a>' if prev else '<a class="glass" href="maps.html"><small>上一页</small>⬅ 地图册</a>'
     pg+=f'<a class="glass r" href="{HEADS[nxt]["slug"]}.html"><small>下一项</small>{HEADS[nxt]["no"]} · {HEADS[nxt]["short"]} ➡</a>' if nxt else '<a class="glass r" href="compare.html"><small>下一页</small>三项联合信条对比 ➡</a>'
     body+=pg+'</nav>'
-    open(f'../{h["slug"]}.html','w').write(page(h['slug']+'.html',f'{h["no"]} {h["short"]}',body))
+    open(f'../{h["slug"]}.html','w').write(page(h['slug']+'.html',f'{h["no"]} {h["short"]}',body,notes=[head_note]))
 for hk in ORDER: build_head(hk)
 if MISSING: print('!! highlight phrases not found:',MISSING)
 print('heads ok')

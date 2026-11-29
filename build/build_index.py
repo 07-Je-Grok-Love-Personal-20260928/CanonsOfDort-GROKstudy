@@ -41,7 +41,7 @@ SP=[['人的状态','未受损，可自行行善','受伤，需恩典辅助','�
 ['基督之死','榜样','为众人，靠圣礼施行','为所有人','为所有人，使救恩成为可能','<b>价值无限，果效特定</b>（II.3,8）'],
 ['恩典与意志','意志自足','合作（神人协同）','恩典可被抗拒','恩典可被抗拒','<b>有效恩典</b>更新意志（III/IV.11,16）'],
 ['能否失落','—','可失落，可藉补赎恢复','真信徒可能失落','真信徒可能失落','<b>三一神保守</b>（V.8）']]
-b+=sec('spectrum','🌈','多角度：救恩论光谱（简化对照）',table(['问题','伯拉纠（5世纪）','半伯拉纠 / 中世纪主流','路德宗（协同信条1577）','抗辩派（1610）','✅ 多特信经（1619）'],SP,cls='spec')+call('note','说明','此表为教学用的简化概括，各传统内部仍有细微差别；用来看清多特在“恩典的主权”这一点上站在哪里。'))
+b+=sec('spectrum','🌈','多角度：救恩论光谱（简化对照）',table(['问题','伯拉纠（5世纪）','半伯拉纠 / 中世纪主流','路德宗（协同信条1577）','抗辩派（1610）','✅ 多特信经（1619）'],SP,cls='spec'))
 # TULIP
 b+=sec('tulip','🌷','TULIP 与抗辩派五点对照',
 '<div class="tulip-row rv">'+''.join(f'<div class="petal" style="--c:{c}"><div class="L">{l}</div><b>{zh}</b><small>{en}</small><em>{w}</em></div>' for l,zh,en,c,w in [('T','全然败坏','Total Depravity','#7c3aed','III/IV'),('U','无条件拣选','Unconditional Election','#e11d48','I'),('L','特定救赎','Limited/Definite Atonement','#d97706','II'),('I','有效恩典','Irresistible/Efficacious Grace','#a855f7','III/IV'),('P','圣徒蒙保守','Perseverance','#059669','V')])+'</div>'+
@@ -93,7 +93,6 @@ mis=[('预定论使人宿命、消极','确信蒙拣选使人更谦卑、更爱�
 ('圣徒蒙保守，就可以随便犯罪','真信徒也可能大跌倒并付上沉重代价（V.4-5），确据反而是敬虔的动力（V.12-13）。'),
 ('神是罪的创始者','信经明确否认：不信的原因与罪责在人（I.5,15；II.6；III/IV.9）。')]
 b+=sec('myths','🚫','常见误解与澄清',table(['❌ 常见误解','✅ 信经的回答'],[(f'<span class="m-err">{a}</span>',c) for a,c in mis]))
-b+=call('note','关于“结语”','多特信经拉丁文/英文版在第五项之后有一段“结语”（Conclusion），驳斥对改革宗教导的种种诬告，并劝勉以敬虔谦卑的方式谈论这些教义。ccifellowship.org 与《敬拜手册》中文版**未收录**该段，本站因此不引用其“原文”，只作此概要说明。')
 b+='<nav class="pager"><a class="glass" href="history.html"><small>下一步</small>🗺️ 历史 · 故事线 · 地图 ➡</a><a class="glass r" href="head1.html"><small>或直接</small>📜 开始逐条精读 ➡</a></nav>'
-open('../index.html','w').write(page('index.html','总览',b))
+open('../index.html','w').write(page('index.html','总览',b,notes=[call('note','光谱说明','此表为教学用的简化概括，各传统内部仍有细微差别；用来看清多特在“恩典的主权”这一点上站在哪里。'),call('note','关于“结语”','多特信经拉丁文/英文版在第五项之后有一段“结语”（Conclusion），驳斥对改革宗教导的种种诬告，并劝勉以敬虔谦卑的方式谈论这些教义。ccifellowship.org 与《敬拜手册》中文版**未收录**该段，本站因此不引用其“原文”，只作此概要说明。')]))
 print('index ok')

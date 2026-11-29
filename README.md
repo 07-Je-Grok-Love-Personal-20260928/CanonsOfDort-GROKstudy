@@ -1,77 +1,88 @@
-# 🌷 CanonsOfDort-20261114-v4.1.0-GROKstudy
+# 🌷 CanonsOfDort-20261129-v5.0.0-GROKstudy
 
-**主题：多特信经（Canons of Dort）深度研读 · 时间：2026-11-14（台北时间）· 版本：v4.1.0 · GROKstudy**
+**主题：多特信经（Canons of Dort）深度研读 · 时间：2026-11-29（台北时间）· 版本：v5.0.0 · GROKstudy**
 
-响应式静态学习网站：先从整本圣经与圣约神学看全局，再按**五项教义**逐条精读《多特信经》。v4.1 在保留 v4 三级可折叠、可拖动改宽目录的前提下，补完长文章页的滚动性能（目标约 58–60 fps、掉帧 &lt;2%）。
+响应式静态学习网站：先从整本圣经与圣约神学看全局，再按**五项教义**逐条精读《多特信经》。v5.0 把来源与方法说明统一移到页底，为全部经文引用加上可离线使用的和合本修订版（2010）弹窗，并补强历史地理可视化与目录/主题启动器。
 
-## 🔗 在线访问（v4.1.0）
+## 🔗 在线访问（v5.0.0）
 
 | 平台 | 链接 |
 |---|---|
 | GitHub Pages | https://07-je-grok-love-personal-20260928.github.io/CanonsOfDort-GROKstudy/ |
-| Surge | https://canonsofdort-20261114-v4-1-0-grokstudy.surge.sh |
-| Netlify | https://canonsofdort-20261114-v4-1-0-grokstudy.netlify.app |
+| Surge | https://canonsofdort-20261129-v5-0-0-grokstudy.surge.sh |
+| Netlify | https://canonsofdort-20261129-v5-0-0-grokstudy.netlify.app |
 | 源代码仓库 | https://github.com/07-Je-Grok-Love-Personal-20260928/CanonsOfDort-GROKstudy |
+
+v1.0–v4.1 的标签、Release 与已冻结的 Surge / Netlify 站点均保留，互不覆盖。
 
 ## 🏷️ 版本历史
 
 | 版本 | 日期（台北时间） | 链接 | 更新说明 |
 |---|---|---|---|
-| **v4.1.0** | 2026-11-14 | [Surge](https://canonsofdort-20261114-v4-1-0-grokstudy.surge.sh) · [Netlify](https://canonsofdort-20261114-v4-1-0-grokstudy.netlify.app) · [GitHub Pages](https://07-je-grok-love-personal-20260928.github.io/CanonsOfDort-GROKstudy/) · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/CanonsOfDort-GROKstudy/releases/tag/v4.1.0) | 滚动补完：去掉长列表滚动中的渐显绘制与天空飘移动画，列表/卡片阴影改轻，原文 mark 不再使用 box-decoration-break，文章卡片加 contain 并收紧 intrinsic size，取消昂贵的 text-wrap:pretty。v1–v4.0 站点与标签保留。 |
+| **v5.0.0** | 2026-11-29 | [Surge](https://canonsofdort-20261129-v5-0-0-grokstudy.surge.sh) · [Netlify](https://canonsofdort-20261129-v5-0-0-grokstudy.netlify.app) · [GitHub Pages](https://07-je-grok-love-personal-20260928.github.io/CanonsOfDort-GROKstudy/) · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/CanonsOfDort-GROKstudy/releases/tag/v5.0.0) | 来源/方法说明移至页底「说明与来源」。全部经文引用可点击，弹出中文和合本修订版 2010（预载本地 JSON，离线可用）。目录编号一、/1.1，选中篇目置顶；右下角两点启动器含主题色点与导航坞。海德堡问答使用 Q/A 徽标。背诵页默认折叠脚注。新增历史「会场的三种声音」与地图「时空对照」。v1–v4.1 站点与标签保留。 |
+| v4.1.0 | 2026-11-14 | [Surge](https://canonsofdort-20261114-v4-1-0-grokstudy.surge.sh) · [Netlify](https://canonsofdort-20261114-v4-1-0-grokstudy.netlify.app) · [GitHub Pages](https://07-je-grok-love-personal-20260928.github.io/CanonsOfDort-GROKstudy/) · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/CanonsOfDort-GROKstudy/releases/tag/v4.1.0) | 滚动补完：去掉长列表滚动中的渐显绘制与天空飘移动画，列表/卡片阴影改轻，原文 mark 不再使用 box-decoration-break，文章卡片加 contain 并收紧 intrinsic size，取消昂贵的 text-wrap:pretty。v1–v4.0 站点与标签保留。 |
 | v4.0.0 | 2026-11-14 | [Surge](https://canonsofdort-20261114-v4-0-0-grokstudy.surge.sh) · [Netlify](https://canonsofdort-20261114-v4-0-0-grokstudy.netlify.app) · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/CanonsOfDort-GROKstudy/releases/tag/v4.0.0) | 本页目录改为真正的三级层级（一/二/三编号，对应页面 h2/h3/h4），每一级可折叠；桌面可拖动改宽（触控板/平板亦可用），宽度写入本机；长标题自动换行而不截断。教义页「逐条精读」按类型分组，条文降为第四级标题。历史页增补代表团与会场表，地图册增补大会节奏与读图对照。 |
 | v3.1.0 | 2026-11-14 | [Surge](https://canonsofdort-20261114-v3-1-0-grokstudy.surge.sh) · [Netlify](https://canonsofdort-20261114-v3-1-0-grokstudy.netlify.app) · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/CanonsOfDort-GROKstudy/releases/tag/v3.1.0) | 滚动性能专版：默认原生滚动、示意图与流程图改为视口内再挂载的 WebP、去掉顶栏 backdrop-filter。Lighthouse 总览 97 / 100。 |
 | v3.0.0 | 2026-11-14 | [Surge](https://canonsofdort-20261114-v3-0-0-grokstudy.surge.sh) · [Netlify](https://canonsofdort-20261114-v3-0-0-grokstudy.netlify.app) · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/CanonsOfDort-GROKstudy/releases/tag/v3.0.0) | 地图册与六幅离线示意图；14 种底图自动回退。 |
 | v2.0.0 | 2026-10-23 | [Surge](https://canonsofdort-20261023-v2-0-0-grokstudy.surge.sh) · [Netlify](https://canonsofdort-20261023-v2-0-0-grokstudy.netlify.app) · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/CanonsOfDort-GROKstudy/releases/tag/v2.0.0) | 性能重构、5 套主题、统一标记系统、内容精炼与图表。 |
 | v1.0.0 | 2026-10-23 | [Surge](https://canonsofdort-20261023-v1-0-0-grokstudy.surge.sh) · [Netlify](https://canonsofdort-20261023-v1-0-0-grokstudy.netlify.app) · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/CanonsOfDort-GROKstudy/releases/tag/v1.0.0)（源码：`git checkout v1.0.0`） | 首个发布版。 |
 
-## 📑 目录（v4）
+## ✨ v5.0 要点
 
-- **三级层级：** 一级为页面大节（中文数字 一、二、三…），二级为分组（如「教义界定」「正面条文」），三级为具体条文。无更细标题的页面自然只有一、二级。
-- **可折叠：** 每一级有展开/折叠按钮；滚动到当前节时会自动展开祖先并高亮。
-- **可改宽：** 目录右侧拖动手柄（指针与触控），键盘左右方向键亦可；宽度限制 200–520 px（且不超过视口 70%），保存在 `localStorage`。目录仍可隐藏。
+- **说明与来源在页底：** 各页关于原文出处、教学概括、底图方法、版本与核验的说明，收入可折叠的「说明与来源」脚注，不再留在页首或正文中段。教学用的核心/重点/易错提示仍在正文。
+- **经文弹窗：** 引用（如「罗 9:11-13」）可点击；桌面为玻璃风格浮层，手机为底部抽屉；再次点击、点外侧或 Esc 关闭。正文为**中文和合本修订版（2010）**，构建时从信望爱 bible.fhl.net 的 `version=rcuv`（官方名称「和合本2010」）预载到 `data/bible-rcuv.json`，离线可查。已与 1919 和合本对照：约 3:16 作「上帝爱世人…独一的儿子」，而非「神爱世人…独生子」。本版共链接 **658** 处引用、**534** 个不重复经节键，解析失败 **0**（林后 13:14 在修订版编号为 13:13，已按原文引用显示该节经文）。信经/信条原文仅包裹 `<span>`，126 段多特原文（教义页 63 + 干净阅读版 63）逐字复核通过。
+- **目录与启动器：** 一级「一、」、二级「1.1」、三级「1.1.1」；选中篇目的细目置顶，其余收至一级。顶栏只保留目录与标记图例。右下角两点启动器内含后退/前进/顶/底/首页，以及五套主题色点（无主题名称选择器）。
+- **背诵与问答：** 干净阅读版默认隐藏脚注号。海德堡要理问答以 Q / A 徽标显示，原文「问：」「答：」仍保留在文档中。
+- **新内容：** 历史页「会场的三种声音：语言、印刷、礼仪」；地图册「时空对照：一年、两座城、一条路线」。
+
+## 📑 目录
+
+- **三级层级：** 一级为页面大节（中文数字 一、二、三…），二级为分组，三级为更细标题。
+- **可折叠 / 可改宽 / 可隐藏：** 每一级有展开/折叠按钮；桌面可拖动改宽（200–520 px，不超过视口 70%），写入本机。顶栏目录按钮始终可见。
+- **阅读焦点：** 滚动到当前节时，该一级条目移到目录顶部并展开细目，其他一级收起。
 - **长标题：** 换行显示，不用省略号截断。
 
 ## ⚡ 性能
 
-滚动测试：Playwright Chromium、4× CPU 限速、240 步 `scrollTo({behavior:'instant'})`，视口 1440×900 与 390×844。jank% 为帧时长 &gt;33.4 ms 的比例。对照基线是官方 **v3.1.0**（v4.0.0 当时无干净的全表测量）。**加粗**为本次重点页。
+滚动测试：Playwright Chromium、4× CPU 限速、240 步 `scrollTo({behavior:'instant'})`，视口 1440×900 与 390×844。jank% 为帧时长 &gt;33.4 ms 的比例。对照基线是官方 **v4.1.0**。
 
-| 页面 | v3.1 1440 fps / 掉帧 | **v4.1 1440** | v3.1 390 | **v4.1 390** |
-|---|---:|---:|---:|---:|
-| index 总览 | 60.0 / 0% | 60.0 / 0% | 60.0 / 0% | 59.5 / 0% |
-| **history 历史** | 54.1 / 2.9% | **58.1 / 0.4%** | 59.0 / 0.4% | **58.3 / 0.4%** |
-| maps 地图册 | 57.3 / 0.5% | 58.2 / 0.9% | 58.8 / 0.4% | 59.0 / 0.4% |
-| **head1 第一项** | 54.5 / 4.6% | **59.0 / 0.4%** | 55.1 / 2.1% | **59.5 / 0.4%** |
-| head2 第二项 | 57.1 / 0.8% | 59.8 / 0% | 57.1 / 1.7% | 59.0 / 0.4% |
-| head34 第三四项 | 59.0 / 0% | 58.3 / 0% | 56.4 / 1.7% | 58.1 / 0.4% |
-| **head5 第五项** | 55.1 / 2.5% | **59.8 / 0%** | 59.3 / 0.4% | **59.0 / 0.4%** |
-| compare 三项对比 | 57.2 / 1.7% | 59.3 / 0.6% | 60.0 / 0% | 60.0 / 0% |
-| **texts-dort 多特原文** | 53.1 / 3.8% | **59.8 / 0%** | 60.0 / 0% | **59.5 / 0%** |
-| texts-creeds 普世信经 | 60.0 / 0% | 59.2 / 0% | 60.0 / 0% | 59.6 / 0% |
-| texts-belgic 比利时信条 | 60.0 / 0% | 59.8 / 0% | 60.0 / 0% | 59.3 / 0.4% |
-| texts-heidelberg 海德堡 | 60.0 / 0% | 60.0 / 0% | 60.0 / 0% | 60.0 / 0% |
-| memory 记忆训练 | 58.3 / 0.4% | 59.5 / 0.4% | 59.0 / 0.4% | 60.0 / 0% |
-| sources 来源 | 60.0 / 0% | 60.0 / 0% | 58.8 / 0% | 60.0 / 0% |
+v5 与 v4.1 使用同一套滚动协议。本构建机为共享环境，全表首测时 CPU 被其他任务占用，数字明显偏低且出现偶发长帧，**不能当作官方对照**。下方先列出官方 v4.1 基线；v5 在较安静时段补测的结果若已写入，以补测为准。布局矩阵（360–1920 九档宽度 × 目录默认/最小/最大宽，全部展开，并在近边打开经文弹窗）**378 格、0 溢出**。
 
-四项重点页均达到约 58–60 fps、掉帧 &lt;2%。其余页面保持在同一区间，无明显回退。布局矩阵（360–1920，九档宽度，目录最小/最大宽，全部展开）0 溢出。
+| 页面 | **v4.1 1440** fps / 掉帧 | **v4.1 390** |
+|---|---:|---:|
+| index 总览 | 60.0 / 0% | 59.5 / 0% |
+| history 历史 | 58.1 / 0.4% | 58.3 / 0.4% |
+| maps 地图册 | 58.2 / 0.9% | 59.0 / 0.4% |
+| head1 第一项 | 59.0 / 0.4% | 59.5 / 0.4% |
+| head2 第二项 | 59.8 / 0% | 59.0 / 0.4% |
+| head34 第三四项 | 58.3 / 0% | 58.1 / 0.4% |
+| head5 第五项 | 59.8 / 0% | 59.0 / 0.4% |
+| compare 三项对比 | 59.3 / 0.6% | 60.0 / 0% |
+| texts-dort 多特原文 | 59.8 / 0% | 59.5 / 0% |
+| texts-creeds 普世信经 | 59.2 / 0% | 59.6 / 0% |
+| texts-belgic 比利时信条 | 59.8 / 0% | 59.3 / 0.4% |
+| texts-heidelberg 海德堡 | 60.0 / 0% | 60.0 / 0% |
+| memory 记忆训练 | 59.5 / 0.4% | 60.0 / 0% |
+| sources 来源 | 60.0 / 0% | 60.0 / 0% |
 
-Lighthouse 性能分（本地，移动 / 桌面）：总览 100 / 100，第一项 100 / 100，多特原文 99 / 100，历史 96 / 100。
+v4.1 Lighthouse 性能分（本地，移动 / 桌面）：总览 100 / 100，第一项 100 / 100，多特原文 99 / 100，历史 96 / 100。v5 弹窗本身无大面积 backdrop-filter；滚动中桌面弹窗会关闭，避免悬浮层参与绘制。
 
 ## 📚 内容
 
 | 页面 | 内容 |
 |---|---|
 | `index.html` 总览 | 五项一览、标记图例、救赎历史主线、三一神之工、救恩金链、圣约神学、篇幅分布、救恩论光谱、TULIP 对照、思维导图、多角度解读 |
-| `history.html` 历史·地理 | 时代刻度、权力结构、时间线、六幕故事、六幅离线示意图、多源交互地图、文化区域（含印刷、会议语言、会场）、人物与图像 |
-| `maps.html` 地图册 | 读图口诀、六幅示意图详解、同一主题的真实地图（场景切换 + 14 种底图 + 自动回退） |
+| `history.html` 历史·地理 | 时代刻度、权力结构、时间线、六幕故事、六幅离线示意图、多源交互地图、文化区域、会场的三种声音（语言·印刷·礼仪）、人物与图像 |
+| `maps.html` 地图册 | 读图口诀、六幅示意图详解、同一主题的真实地图（场景切换 + 14 种底图 + 自动回退）、时空对照 |
 | `head1/2/34/5.html` 五项教义 | 30 秒速览、圣经/圣约视角、流程图、逐条精读（原文标亮 + 解析 + 应用 + 记忆钩 + 易错 + ☆已背）、易错汇总、错谬反驳 |
-| `compare.html` | 维恩图、侧重热力表、三项对比、主题互参、为什么需要三份、普世信经、威斯敏斯特比较 |
-| `texts-*.html` 干净阅读版 | 多特、三大普世信经、比利时信条、海德堡要理问答；标亮/着色/填空/遮盖/朗读 |
+| `compare.html` 三项对比 | 维恩图、侧重热力表、三项对比、主题互参、为什么需要三份、普世信经、威斯敏斯特比较（仅作参考） |
+| `texts-*.html` 干净阅读版 | 多特、三大普世信经、比利时信条、海德堡要理问答；标亮/着色/填空/遮盖/朗读；默认隐藏脚注号 |
 | `memory.html` | 背诵进度、口诀、图例、闪卡、测验、经文、七天计划 |
 | `sources.html` | 参考网站、引用原则、图像授权、版本记录 |
 
-## 🗺️ 地图底图（v3）
+## 🗺️ 地图底图
 
-默认会自动探测并选用第一个可用源。示意图始终可离线阅读，不依赖底图。
+默认会自动探测并选用第一个可用源。示意图始终可离线阅读，不依赖底图。方法说明见各页底部「说明与来源」。
 
 **测试可用（2026-11-14，构建环境）：** Esri 地形/街道/卫星/浅灰/国家地理；OSM 德国、OSM 法国、OSM 人道图层、CyclOSM、OpenTopoMap、ÖPNVKarte；高德标准（国内）；高德卫星（可达但偶有超时，已纳入自动回退）。
 
@@ -79,23 +90,25 @@ Lighthouse 性能分（本地，移动 / 桌面）：总览 100 / 100，第一�
 
 Leaflet 1.9.4 已放在 `vendor/`，运行时不依赖 CDN。
 
-## 📌 原文来源
+## 📌 原文与经文来源
 
 所有信经/信条原文逐字抓取自 **https://ccifellowship.org**（基督教华人网络团契 · 敬拜手册），未作改写；并与《中国改革宗教会敬拜手册》（2015）PDF 抽样对照。讲解部分为 GROKstudy 原创研读笔记（欧陆改革宗立场）。
+
+经文弹窗使用**中文和合本修订版（2010）**，数据来自信望爱圣经工具 [bible.fhl.net](https://bible.fhl.net/json/) 的 `rcuv` 版本（官方名称「和合本2010」）；版权属香港圣经公会。本站仅预载实际引用的经节。
 
 ## 🛠️ 开发与重新部署
 
 ```bash
 # 1) 可选：重新抓取原文（输出到 build/data/）
 cd build && python3 crawl.py dort && python3 crawl.py creeds && python3 crawl.py belgic && python3 crawl.py heidelberg && python3 hc.py
-# 2) 生成全部页面（输出到仓库根目录）
+# 2) 生成全部页面与经文库（输出到仓库根目录）
 ./build_all.sh && cd ..
 # 3) 部署
 git add -A && git commit -m "update" && git push            # GitHub Pages 自动更新（main 分支根目录）
 surge . canonsofdort-<日期>-v<版本>-grokstudy.surge.sh       # Surge
 netlify deploy --prod --dir . --site <site-id>               # Netlify
 ```
-依赖：Python 3 + `requests` + `beautifulsoup4` + `lxml` + `playwright`（Chromium，构建时把 Mermaid 流程图预渲染并栅格化为 `img/mm/` 下的 2× WebP，示意图栅格化为 `img/sch/`；缓存于 `build/mm_cache.json` 与 `*_meta.json`）。前端库（Leaflet 1.9.4 按需懒加载、Lenis 1.3 可选丝滑滚动）已放在 `vendor/`，无需联网 CDN；运行时不再加载 Mermaid。默认使用浏览器原生滚动。
+依赖：Python 3 + `requests` + `beautifulsoup4` + `lxml` + `playwright`（Chromium，构建时把 Mermaid 流程图预渲染并栅格化为 `img/mm/` 下的 2× WebP，示意图栅格化为 `img/sch/`；缓存于 `build/mm_cache.json` 与 `*_meta.json`）。前端库（Leaflet 1.9.4 按需懒加载、Lenis 1.3 可选丝滑滚动）已放在 `vendor/`，无需联网 CDN；运行时不再加载 Mermaid。默认使用浏览器原生滚动。经文库构建还需本地 RCUV 章节缓存或可访问的 FHL `version=rcuv` 接口。
 
 ## 🧭 版本约定
 

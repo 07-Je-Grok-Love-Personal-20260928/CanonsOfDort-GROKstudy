@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 import json, re, os, hashlib, html as H
 from bs4 import BeautifulSoup, NavigableString
+from bible import linkify_html
 SRC='data/'
-VERSION='v4.1.0'; DATE='2026-11-14'
+VERSION='v5.0.0'; DATE='2026-11-29'
 CCI='https://ccifellowship.org'
 PAGES=[('index.html','🏠','总览'),('history.html','🗺️','历史·地理'),('maps.html','🌍','地图册'),('head1.html','👑','第一项'),('head2.html','✝️','第二项'),('head34.html','🕊️','第三四项'),('head5.html','🛡️','第五项'),('compare.html','⚖️','三项对比'),('texts-dort.html','📜','多特原文'),('texts-creeds.html','📖','普世信经'),('texts-belgic.html','📘','比利时信条'),('texts-heidelberg.html','📗','海德堡'),('memory.html','🧠','记忆训练'),('sources.html','🔗','来源')]
 PALS=[('tulip','郁金香','#e11d48','#7c3aed'),('delft','代尔夫特蓝','#1d4ed8','#38bdf8'),('rembrandt','伦勃朗金','#b45309','#fbbf24'),('polder','圩田绿','#059669','#84cc16'),('ink','水墨朱砂','#b91c1c','#64748b')]
@@ -138,7 +139,7 @@ def build_toc(body):
     root=soup.find(id='__b') or soup.body
     used={h.get('id') for h in root.find_all(id=True) if h.get('id')}
     items=[]
-    h2i=0
+    h2i=h3i=h4i=0
     for h in root.find_all(['h2','h3','h4']):
         if h.find_parent(class_=['toc','pop','topbar','nav']): continue
         lv=int(h.name[1])
@@ -151,10 +152,19 @@ def build_toc(body):
         else:
             used.add(tid)
         if lv==2:
-            h2i+=1
-            # visual numeral on the section heading (skip if already stamped)
+            h2i+=1; h3i=0
             if not h.select_one('.sec-n'):
-                badge=soup.new_tag('span'); badge['class']='sec-n'; badge['aria-hidden']='true'; badge.string=cn_num(h2i)
+                badge=soup.new_tag('span'); badge['class']='sec-n'; badge['aria-hidden']='true'; badge.string=cn_num(h2i)+'、'
+                h.insert(0, badge)
+        elif lv==3:
+            h3i+=1; h4i=0
+            if not h.select_one('.sec-n'):
+                badge=soup.new_tag('span'); badge['class']='sec-n sub'; badge['aria-hidden']='true'; badge.string=f'{h2i}.{h3i}'
+                h.insert(0, badge)
+        elif lv==4:
+            h4i+=1
+            if not h.select_one('.sec-n'):
+                badge=soup.new_tag('span'); badge['class']='sec-n sub'; badge['aria-hidden']='true'; badge.string=f'{h2i}.{h3i}.{h4i}'
                 h.insert(0, badge)
         label=h.get('data-toc') or re.sub(r'^\s*[零一二三四五六七八九十百]+、?\s*','', raw)
         # strip a leading numeral we just added from text extraction
@@ -174,21 +184,35 @@ def build_toc(body):
                 elif cur2: pass
         return roots
     tree=nest(items)
-    def render(nodes, depth=1):
+    def render(nodes, depth=1, prefix=''):
         out=[]
         for i,n in enumerate(nodes,1):
-            lab=(f'<span class="toc-n">{cn_num(i)}</span>{n["txt"]}') if depth==1 else n['txt']
-            kids=render(n['ch'], depth+1) if n['ch'] else ''
+            if depth==1:
+                lab=f'<span class="toc-n">{cn_num(i)}、</span>{n["txt"]}'; pfx=str(i)
+            else:
+                pfx=f'{prefix}.{i}'; lab=f'<span class="toc-n">{pfx}</span>{n["txt"]}'
+            kids=render(n['ch'], depth+1, pfx) if n['ch'] else ''
             tog=(f'<button class="toc-tw" type="button" aria-expanded="true" title="展开或折叠"></button>' if n['ch'] else '')
-            out.append(f'<li class="tl{depth}{" open" if n["ch"] else ""}">{tog}<a href="#{n["id"]}">{lab}</a>{kids}</li>')
-        tag='ol' if depth==1 else 'ol'
+            out.append(f'<li class="tl{depth}{" open" if n["ch"] else ""}" data-ord="{pfx}">{tog}<a href="#{n["id"]}">{lab}</a>{kids}</li>')
         return (''.join(out) if depth==1 else f'<ol class="toc-sub">{"".join(out)}</ol>')
     toc=render(tree,1)
     return root.decode_contents(), toc
-def page(fname,title,body,extra_js='',map_=False,desc='多特信经深度研读 · GROKstudy'):
+def sources_footer(notes=None, open_default=False):
+    bits=[
+        f'<p>本页为 <b>CanonsOfDort-{DATE}-{VERSION}-GROKstudy</b>。信经/信条原文一律逐字引自 <a href="{CCI}" target="_blank" rel="noopener">ccifellowship.org</a>《敬拜手册》，未作改写；讲解、图表与历史叙述为 GROKstudy 原创研读笔记，立场为欧陆改革宗正统（三项联合信条）。</p>',
+        '<p>点击经文引用弹出的正文取自<strong>中文和合本修订版（2010）</strong>。数据来自信望爱圣经工具 <a href="https://bible.fhl.net/json/" target="_blank" rel="noopener">bible.fhl.net</a> 的 <code>rcuv</code> 版本（官方名称「和合本2010」），并与 1919 和合本对照核验（例如约 3:16 作「上帝爱世人…独一的儿子」，而非「神爱世人…独生子」）。本站仅预载实际引用的经节，供离线对照；版权属香港圣经公会。</p>',
+    ]
+    for n in (notes or []):
+        if n: bits.append(f'<div class="src-item">{n}</div>')
+    op=' open' if open_default else ''
+    return f'<details class="src-foot" id="src-foot"{op}><summary>说明与来源</summary><div class="src-foot-body">{"".join(bits)}</div></details>'
+
+def page(fname,title,body,extra_js='',map_=False,desc='多特信经深度研读 · GROKstudy',notes=None,src_open=False):
     body,toc=build_toc(body)
+    body=linkify_html(body)
+    body=body+sources_footer(notes, src_open)
     nav=''.join(f'<a href="{f}"><span class="ni">{i}</span>{t}</a>' for f,i,t in PAGES)
-    pals=''.join(f'<button class="pal" data-pal="{k}" title="{n}" style="--p1:{a};--p2:{b}"><i></i><span>{n}</span></button>' for k,n,a,b in PALS)
+    pals=''.join(f'<button class="pal" data-pal="{k}" title="{n}" style="--p1:{a};--p2:{b}" aria-label="{n}"><i></i></button>' for k,n,a,b in PALS)
     return f'''<!doctype html><html lang="zh-Hans" data-theme="dark" data-pal="tulip"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{title} · 多特信经 GROKstudy</title><meta name="description" content="{desc}"><meta name="color-scheme" content="dark light">
@@ -197,6 +221,7 @@ def page(fname,title,body,extra_js='',map_=False,desc='多特信经深度研读 
 <link rel="stylesheet" href="assets/style.css">
 {('<link rel="stylesheet" href="vendor/leaflet.css">\n<link rel="stylesheet" href="assets/maps.css">') if map_ else ''}
 <script src="assets/app.js" defer></script>
+<script src="assets/bible.js" defer></script>
 {('<script src="assets/maps.js" defer></script>') if map_ else ''}
 </head><body>
 <div class="sky" aria-hidden="true"><i></i><i></i></div>
@@ -205,21 +230,35 @@ def page(fname,title,body,extra_js='',map_=False,desc='多特信经深度研读 
  <a class="brand" href="index.html"><span class="logo">🌷</span><b>多特信经</b><small>GROKstudy</small></a>
  <nav class="nav">{nav}</nav>
  <button class="ib" id="lgBtn" title="标记图例" aria-label="标记图例">🏷️</button>
- <button class="ib" id="setBtn" title="主题与阅读设置" aria-label="主题">🎨</button>
 </header>
 <div class="progress"><i></i></div>
-<div class="pop" id="setPop" hidden><h4>🎨 主题配色</h4><div class="pals">{pals}</div>
-<h4>🌓 明暗</h4><div class="seg"><button data-mode="light">☀️ 亮色</button><button data-mode="dark">🌙 暗色</button></div>
-<h4>🔠 字号</h4><div class="seg"><button id="fsDn">A−</button><button id="fsRe">默认</button><button id="fsUp">A+</button></div>
-<h4>✨ 动效</h4><div class="seg"><button id="smoothBtn">🌊 丝滑滚动</button><button id="motionBtn">🎞️ 动画</button></div>
-<p class="muted tiny">设置自动保存在本机浏览器。</p></div>
 <div class="pop" id="lgPop" hidden><h4>🏷️ 全站标记图例</h4>{legend_html()}<p class="tiny muted">原文区块中的标亮只改变显示效果，文字与 ccifellowship.org 原文逐字一致。</p></div>
 <aside class="toc" id="toc" data-lenis-prevent><div class="toc-h"><b>📑 本页目录</b><button class="ib sm" id="tocClose" title="隐藏目录">✕</button></div>
 <input id="tocFilter" placeholder="🔍 筛选目录…" aria-label="筛选目录"><ol id="tocList">{toc}</ol><div class="toc-resizer" id="tocResize" role="separator" aria-orientation="vertical" aria-label="拖动调整目录宽度" tabindex="0"></div>
 <div class="toc-h"><b>🧭 全站</b></div><ol class="site">{''.join(f'<li><a href="{f}">{i} {t}</a></li>' for f,i,t in PAGES)}</ol></aside>
 <div class="scrim"></div>
 <main id="main">{body}</main>
-<footer><div>🌷 <b>CanonsOfDort-{DATE}-{VERSION}-GROKstudy</b> · 信经/信条原文一律逐字引自 <a href="{CCI}" target="_blank" rel="noopener">ccifellowship.org</a>（敬拜手册）；讲解为 GROKstudy 原创研读笔记，立场：欧陆改革宗正统（三项联合信条）。</div></footer>
+<footer><div>🌷 <b>CanonsOfDort-{DATE}-{VERSION}-GROKstudy</b> · <a href="#src-foot">说明与来源</a></div></footer>
 <button class="ib totop" title="回到顶部" aria-label="回到顶部">⬆</button>
+<div class="dock" id="dock">
+  <button type="button" class="dock-fab" id="dockFab" aria-label="导航与主题" aria-expanded="false"><i></i><i></i></button>
+  <div class="dock-pop" id="dockPop" hidden>
+    <div class="dock-row" role="toolbar" aria-label="页面导航">
+      <button type="button" data-nav="back" title="后退" aria-label="后退">◀</button>
+      <button type="button" data-nav="fwd" title="前进" aria-label="前进">▶</button>
+      <button type="button" data-nav="top" title="到顶部" aria-label="到顶部">⬆</button>
+      <button type="button" data-nav="bottom" title="到底部" aria-label="到底部">⬇</button>
+      <button type="button" data-nav="home" title="首页" aria-label="首页">⌂</button>
+    </div>
+    <div class="pals">{pals}</div>
+    <div class="seg dock-modes"><button data-mode="light" title="亮色" aria-label="亮色">☀️</button><button data-mode="dark" title="暗色" aria-label="暗色">🌙</button></div>
+    <div class="seg"><button id="fsDn" title="减小字号">A−</button><button id="fsRe" title="默认字号">A</button><button id="fsUp" title="增大字号">A+</button></div>
+    <div class="seg"><button id="smoothBtn" title="丝滑滚动">🌊</button><button id="motionBtn" title="动画">🎞️</button></div>
+  </div>
+</div>
+<div id="refPop" class="ref-pop" hidden role="dialog" aria-modal="false" aria-label="经文">
+  <div class="ref-pop-h"><b id="refPopLab"></b><small>和合本修订版 2010</small><button type="button" class="ib sm" id="refPopX" aria-label="关闭">✕</button></div>
+  <div class="ref-pop-b" id="refPopBody"></div>
+</div>
 {extra_js}
 </body></html>'''

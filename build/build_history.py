@@ -148,8 +148,18 @@ PE=[('img/arminius.jpg','雅各·阿米念','Jacobus Arminius，1559/60–1609',
 (None,'约翰内斯·博格曼','Johannes Bogerman，1576–1637','弗里斯兰牧师，多特大会主席；后参与国家译本旧约翻译。'),
 (None,'西门·埃皮斯科皮乌斯','Simon Episcopius，1583–1643','抗辩派代表团领袖，后成为抗辩派神学院院长。')]
 pe=''.join(f'<div class="glass card rv person">{f"<img src=\"{im}\" alt=\"{n}\" loading=\"lazy\" decoding=\"async\" width=\"78\" height=\"98\">" if im else "<div style=\"width:78px;height:98px;border-radius:12px;display:grid;place-items:center;font-size:2rem;background:var(--glass2);flex:0 0 auto\">👤</div>"}<div><b>{n}</b><div class="muted" style="font-size:.8rem">{e}</div><p style="margin:.3em 0 0">{d}</p></div></div>' for im,n,e,d in PE)
+
+b+=sec('langpress','🔤','会场的三种声音：语言、印刷、礼仪',
+  table(['层面','现场如何运作','为何要紧'],[
+    ['语言','正式记录与辩论多用拉丁文；牧养与宣读面向荷兰会众。','一国会议能成为改革宗世界的共同裁决，首先因为有共同的学术语言。'],
+    ['印刷','莱顿与阿姆斯特丹的印刷所把辩论变成市民可买的小册子；信经随后被公开刊行。','权威不只来自投票，也来自==可被核对的白纸黑字==。'],
+    ['礼仪','议事在射手公会大厅，公开宣读在大教堂（1619-05-06）。','厅是各国代表的工作台，堂是向教会宣告的地方。'],
+    ['译本','大会决议另译《国家译本》，1637 年出版。','把多特的神学判定，放到百姓能读的圣经里长期生效。'],
+  ])+call('core','记住这一句','多特的力量在于：==用共同的语言辩论，用公开的印刷裁决，用教堂的宣读交给教会==。')
+)
+
 b+=sec('people','👥','人物群像',f'<div class="grid g3">{pe}</div>')
 b+=sec('gallery','🖼️','历史图像','<div class="grid g3">'+''.join(f'<figure class="glass rv"><img src="{s}" alt="{c}" loading="lazy" decoding="async" width="600" height="420" style="border-radius:12px;width:100%;height:auto"><figcaption>{c}</figcaption></figure>' for s,c in [('img/synod.jpg','多特大会（17世纪版画，公有领域，Wikimedia Commons）'),('img/engraving.jpg','多特大会会场版画（17世纪荷兰，公有领域，Wikimedia Commons）'),('img/grotekerk.jpg','多特雷赫特大教堂 Grote Kerk（Wikimedia Commons，CC BY-SA 3.0 NL）')])+'</div>')
 b+='<nav class="pager"><a class="glass" href="index.html"><small>上一页</small>⬅ 总览</a><a class="glass r" href="maps.html"><small>下一页</small>🌍 地图册 ➡</a></nav>'
-open('../history.html','w').write(page('history.html','历史·地理·文化',b,map_=True))
+open('../history.html','w').write(page('history.html','历史·地理·文化',b,map_=True,notes=[call('note','图像来源','本页人物与会场图像取自 Wikimedia Commons 公有领域或标注的授权（见图注）。示意图为教学示意，不是测量图。')]))
 print('history ok')
