@@ -5,15 +5,18 @@ const $=(s,r=document)=>r.querySelector(s);
 const pop=$('#refPop'), lab=$('#refPopLab'), body=$('#refPopBody'), closeBtn=$('#refPopX');
 if(!pop) return;
 let data=null, openEl=null, loadP=null, scrollY0=0, ignoreScrollUntil=0;
+const stem=(location.pathname.split('/').pop()||'index.html').replace(/\.html?$/,'')||'index';
+function fetchJSON(u){return fetch(u).then(r=>r.ok?r.json():Promise.reject())}
 function load(){
   if(data) return Promise.resolve(data);
   if(loadP) return loadP;
-  loadP=fetch('data/bible-rcuv.json').then(r=>r.ok?r.json():Promise.reject()).then(d=>{data=d;return d})
+  // per-page file first (only this page's verses); full file is the fallback
+  loadP=fetchJSON('data/bible/'+stem+'.json').catch(()=>fetchJSON('data/bible-rcuv.json')).then(d=>{data=d;return d})
     .catch(()=>{data={verses:{},meta:{}};return data});
   return loadP;
 }
-if(document.readyState==='complete') setTimeout(()=>{const idle=window.requestIdleCallback||(f=>setTimeout(f,200));idle(()=>load())},0);
-else addEventListener('load',()=>{const idle=window.requestIdleCallback||(f=>setTimeout(f,200));idle(()=>load())},{once:true});
+// Lazy: nothing is fetched while the page loads. A hover/touch/focus on a reference starts the download.
+['pointerover','touchstart','focusin'].forEach(ev=>document.addEventListener(ev,e=>{if(!data&&!loadP&&e.target.closest&&e.target.closest('.ref'))load()},{passive:true,capture:true}));
 
 function renderKeys(keys){
   const v=(data&&data.verses)||{};
@@ -53,17 +56,17 @@ function open(el){
   openEl=el; el.classList.add('on'); el.setAttribute('aria-expanded','true');
   const keys=(el.getAttribute('data-ref')||'').split(',').filter(Boolean);
   lab.textContent=el.getAttribute('data-lab')||el.textContent.trim();
-  body.innerHTML='<p class="muted">载入经文…</p>';
-  pop.hidden=false;
   scrollY0=window.scrollY||0;
   ignoreScrollUntil=performance.now()+400;
-  place(el);
-  load().then(()=>{
-    if(openEl!==el) return;
+  // Show the popover only once its text is ready, so a bottom sheet never grows (no layout shift).
+  let shown=false;
+  const show=()=>{
+    if(openEl!==el||shown) return; shown=true;
     body.innerHTML=renderKeys(keys);
-    place(el);
-    pop.classList.add('in');
-  });
+    pop.hidden=false; place(el); pop.classList.add('in');
+  };
+  const slow=setTimeout(()=>{ if(openEl===el&&!shown){body.innerHTML='<p class="muted">载入经文…</p>';pop.hidden=false;place(el)} },500);
+  load().then(()=>{clearTimeout(slow); if(openEl!==el) return; shown=false; show()});
 }
 document.addEventListener('click',e=>{
   const x=e.target.closest('#refPopX'); if(x){e.preventDefault();close();return;}

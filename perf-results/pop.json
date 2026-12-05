@@ -1,0 +1,454 @@
+{
+ "1440:index.html": {
+  "tbt": 321,
+  "longtasks": 1,
+  "dom": 861,
+  "cls": 0,
+  "fps": 60.0,
+  "p95ms": 16.7,
+  "jank%": 0.0,
+  "maxms": 16.8,
+  "tbt_after": 321,
+  "cls_after": 0,
+  "load": [
+   "0.87",
+   "1.35",
+   "2.26"
+  ]
+ },
+ "1440:history.html": {
+  "tbt": 231,
+  "longtasks": 1,
+  "dom": 839,
+  "cls": 0,
+  "fps": null,
+  "tbt_after": 270,
+  "cls_after": 0,
+  "load": [
+   "1.17",
+   "1.40",
+   "2.26"
+  ]
+ },
+ "1440:maps.html": {
+  "tbt": 109,
+  "longtasks": 1,
+  "dom": 518,
+  "cls": 0,
+  "fps": null,
+  "tbt_after": 128,
+  "cls_after": 0,
+  "load": [
+   "1.07",
+   "1.37",
+   "2.25"
+  ]
+ },
+ "1440:head1.html": {
+  "tbt": 193,
+  "longtasks": 1,
+  "dom": 1600,
+  "cls": 0,
+  "fps": 60.0,
+  "p95ms": 16.7,
+  "jank%": 0.0,
+  "maxms": 16.8,
+  "tbt_after": 193,
+  "cls_after": 0,
+  "load": [
+   "1.06",
+   "1.36",
+   "2.24"
+  ]
+ },
+ "1440:head2.html": {
+  "tbt": 170,
+  "longtasks": 1,
+  "dom": 1093,
+  "cls": 0,
+  "fps": 60.0,
+  "p95ms": 16.7,
+  "jank%": 0.0,
+  "maxms": 16.8,
+  "tbt_after": 170,
+  "cls_after": 0,
+  "load": [
+   "0.91",
+   "1.31",
+   "2.21"
+  ]
+ },
+ "1440:head34.html": {
+  "tbt": 211,
+  "longtasks": 1,
+  "dom": 1601,
+  "cls": 0,
+  "fps": 60.0,
+  "p95ms": 16.8,
+  "jank%": 0.0,
+  "maxms": 16.8,
+  "tbt_after": 211,
+  "cls_after": 0,
+  "load": [
+   "0.99",
+   "1.31",
+   "2.20"
+  ]
+ },
+ "1440:head5.html": {
+  "tbt": 160,
+  "longtasks": 1,
+  "dom": 1483,
+  "cls": 0,
+  "fps": 60.0,
+  "p95ms": 16.8,
+  "jank%": 0.0,
+  "maxms": 16.8,
+  "tbt_after": 160,
+  "cls_after": 0,
+  "load": [
+   "0.93",
+   "1.28",
+   "2.17"
+  ]
+ },
+ "1440:compare.html": {
+  "tbt": 141,
+  "longtasks": 1,
+  "dom": 800,
+  "cls": 0,
+  "fps": 59.5,
+  "p95ms": 16.7,
+  "jank%": 0.4,
+  "maxms": 50,
+  "tbt_after": 141,
+  "cls_after": 0,
+  "load": [
+   "0.94",
+   "1.27",
+   "2.16"
+  ]
+ },
+ "1440:texts-dort.html": {
+  "tbt": 154,
+  "longtasks": 1,
+  "dom": 1385,
+  "cls": 0,
+  "fps": 60.0,
+  "p95ms": 16.8,
+  "jank%": 0.0,
+  "maxms": 16.8,
+  "tbt_after": 154,
+  "cls_after": 0,
+  "load": [
+   "0.87",
+   "1.25",
+   "2.14"
+  ]
+ },
+ "1440:texts-creeds.html": {
+  "tbt": 61,
+  "longtasks": 1,
+  "dom": 297,
+  "cls": 0,
+  "fps": null,
+  "tbt_after": 61,
+  "cls_after": 0,
+  "load": [
+   "0.98",
+   "1.25",
+   "2.13"
+  ]
+ },
+ "1440:texts-belgic.html": {
+  "tbt": 121,
+  "longtasks": 1,
+  "dom": 976,
+  "cls": 0,
+  "fps": 60.0,
+  "p95ms": 16.8,
+  "jank%": 0.0,
+  "maxms": 16.8,
+  "tbt_after": 121,
+  "cls_after": 0,
+  "load": [
+   "0.98",
+   "1.25",
+   "2.12"
+  ]
+ },
+ "1440:texts-heidelberg.html": {
+  "tbt": 146,
+  "longtasks": 1,
+  "dom": 1960,
+  "cls": 0,
+  "fps": 60.0,
+  "p95ms": 16.7,
+  "jank%": 0.0,
+  "maxms": 16.8,
+  "tbt_after": 146,
+  "cls_after": 0,
+  "load": [
+   "0.91",
+   "1.22",
+   "2.10"
+  ]
+ },
+ "1440:memory.html": {
+  "tbt": 135,
+  "longtasks": 1,
+  "dom": 711,
+  "cls": 0,
+  "fps": 59.8,
+  "p95ms": 16.8,
+  "jank%": 0.0,
+  "maxms": 33.3,
+  "tbt_after": 135,
+  "cls_after": 0,
+  "load": [
+   "0.93",
+   "1.21",
+   "2.09"
+  ]
+ },
+ "1440:sources.html": {
+  "tbt": 79,
+  "longtasks": 2,
+  "dom": 461,
+  "cls": 0,
+  "fps": null,
+  "tbt_after": 79,
+  "cls_after": 0,
+  "load": [
+   "1.02",
+   "1.22",
+   "2.08"
+  ]
+ },
+ "390:index.html": {
+  "tbt": 157,
+  "longtasks": 1,
+  "dom": 861,
+  "cls": 0,
+  "fps": 60.0,
+  "p95ms": 16.8,
+  "jank%": 0.0,
+  "maxms": 16.8,
+  "tbt_after": 157,
+  "cls_after": 0,
+  "load": [
+   "0.93",
+   "1.20",
+   "2.07"
+  ]
+ },
+ "390:history.html": {
+  "tbt": 193,
+  "longtasks": 1,
+  "dom": 839,
+  "cls": 0,
+  "fps": null,
+  "tbt_after": 219,
+  "cls_after": 0,
+  "load": [
+   "0.95",
+   "1.19",
+   "2.05"
+  ]
+ },
+ "390:maps.html": {
+  "tbt": 97,
+  "longtasks": 1,
+  "dom": 518,
+  "cls": 0,
+  "fps": null,
+  "tbt_after": 120,
+  "cls_after": 0,
+  "load": [
+   "0.95",
+   "1.18",
+   "2.04"
+  ]
+ },
+ "390:head1.html": {
+  "tbt": 117,
+  "longtasks": 1,
+  "dom": 1600,
+  "cls": 0,
+  "fps": 60.0,
+  "p95ms": 16.8,
+  "jank%": 0.0,
+  "maxms": 16.8,
+  "tbt_after": 117,
+  "cls_after": 0,
+  "load": [
+   "1.26",
+   "1.25",
+   "2.05"
+  ]
+ },
+ "390:head2.html": {
+  "tbt": 119,
+  "longtasks": 1,
+  "dom": 1093,
+  "cls": 0,
+  "fps": 60.0,
+  "p95ms": 16.7,
+  "jank%": 0.0,
+  "maxms": 16.8,
+  "tbt_after": 119,
+  "cls_after": 0,
+  "load": [
+   "1.05",
+   "1.20",
+   "2.03"
+  ]
+ },
+ "390:head34.html": {
+  "tbt": 73,
+  "longtasks": 1,
+  "dom": 1601,
+  "cls": 0,
+  "fps": 59.5,
+  "p95ms": 16.8,
+  "jank%": 0.4,
+  "maxms": 50,
+  "tbt_after": 73,
+  "cls_after": 0,
+  "load": [
+   "1.20",
+   "1.23",
+   "2.03"
+  ]
+ },
+ "390:head5.html": {
+  "tbt": 125,
+  "longtasks": 1,
+  "dom": 1483,
+  "cls": 0,
+  "fps": 59.7,
+  "p95ms": 16.8,
+  "jank%": 0.0,
+  "maxms": 33.3,
+  "tbt_after": 125,
+  "cls_after": 0,
+  "load": [
+   "1.08",
+   "1.20",
+   "2.01"
+  ]
+ },
+ "390:compare.html": {
+  "tbt": 145,
+  "longtasks": 1,
+  "dom": 800,
+  "cls": 0,
+  "fps": 60.0,
+  "p95ms": 16.8,
+  "jank%": 0.0,
+  "maxms": 16.8,
+  "tbt_after": 145,
+  "cls_after": 0,
+  "load": [
+   "0.91",
+   "1.16",
+   "1.98"
+  ]
+ },
+ "390:texts-dort.html": {
+  "tbt": 165,
+  "longtasks": 1,
+  "dom": 1385,
+  "cls": 0,
+  "fps": 60.0,
+  "p95ms": 16.7,
+  "jank%": 0.0,
+  "maxms": 16.8,
+  "tbt_after": 165,
+  "cls_after": 0,
+  "load": [
+   "1.09",
+   "1.19",
+   "1.98"
+  ]
+ },
+ "390:texts-creeds.html": {
+  "tbt": 59,
+  "longtasks": 1,
+  "dom": 297,
+  "cls": 0,
+  "fps": null,
+  "tbt_after": 59,
+  "cls_after": 0,
+  "load": [
+   "0.93",
+   "1.14",
+   "1.95"
+  ]
+ },
+ "390:texts-belgic.html": {
+  "tbt": 127,
+  "longtasks": 1,
+  "dom": 976,
+  "cls": 0,
+  "fps": 60.0,
+  "p95ms": 16.8,
+  "jank%": 0.0,
+  "maxms": 16.8,
+  "tbt_after": 127,
+  "cls_after": 0,
+  "load": [
+   "0.85",
+   "1.12",
+   "1.94"
+  ]
+ },
+ "390:texts-heidelberg.html": {
+  "tbt": 141,
+  "longtasks": 1,
+  "dom": 1960,
+  "cls": 0,
+  "fps": 60.0,
+  "p95ms": 16.7,
+  "jank%": 0.0,
+  "maxms": 16.8,
+  "tbt_after": 141,
+  "cls_after": 0,
+  "load": [
+   "1.17",
+   "1.18",
+   "1.95"
+  ]
+ },
+ "390:memory.html": {
+  "tbt": 115,
+  "longtasks": 1,
+  "dom": 711,
+  "cls": 0,
+  "fps": 59.8,
+  "p95ms": 16.8,
+  "jank%": 0.0,
+  "maxms": 33.4,
+  "tbt_after": 115,
+  "cls_after": 0,
+  "load": [
+   "1.06",
+   "1.16",
+   "1.93"
+  ]
+ },
+ "390:sources.html": {
+  "tbt": 73,
+  "longtasks": 1,
+  "dom": 461,
+  "cls": 0,
+  "fps": null,
+  "tbt_after": 73,
+  "cls_after": 0,
+  "load": [
+   "0.98",
+   "1.14",
+   "1.92"
+  ]
+ }
+}

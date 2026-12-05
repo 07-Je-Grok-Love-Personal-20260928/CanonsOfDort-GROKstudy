@@ -1,0 +1,478 @@
+{
+ "1440:index.html": {
+  "tbt": 0,
+  "longtasks": 0,
+  "dom": 861,
+  "cls": 0,
+  "fps": 59.7,
+  "p95ms": 16.7,
+  "jank%": 0.0,
+  "maxms": 33.3,
+  "tbt_after": 0,
+  "cls_after": 0.103,
+  "load": [
+   "2.31",
+   "1.74",
+   "2.88"
+  ]
+ },
+ "1440:history.html": {
+  "tbt": 67,
+  "longtasks": 1,
+  "dom": 846,
+  "cls": 0,
+  "fps": 58.8,
+  "p95ms": 16.8,
+  "jank%": 0.4,
+  "maxms": 100,
+  "tbt_after": 130,
+  "cls_after": 0.204,
+  "load": [
+   "2.18",
+   "1.73",
+   "2.87"
+  ]
+ },
+ "1440:maps.html": {
+  "tbt": 87,
+  "longtasks": 1,
+  "dom": 525,
+  "cls": 0,
+  "fps": 59.5,
+  "p95ms": 16.8,
+  "jank%": 0.4,
+  "maxms": 49.9,
+  "tbt_after": 91,
+  "cls_after": 0.058,
+  "load": [
+   "2.65",
+   "1.84",
+   "2.90"
+  ]
+ },
+ "1440:head1.html": {
+  "tbt": 0,
+  "longtasks": 0,
+  "dom": 1600,
+  "cls": 0,
+  "fps": 60.0,
+  "p95ms": 16.7,
+  "jank%": 0.0,
+  "maxms": 16.8,
+  "tbt_after": 0,
+  "cls_after": 0.28,
+  "load": [
+   "3.09",
+   "1.96",
+   "2.92"
+  ]
+ },
+ "1440:head2.html": {
+  "tbt": 200,
+  "longtasks": 2,
+  "dom": 1093,
+  "cls": 0,
+  "fps": 60.0,
+  "p95ms": 16.8,
+  "jank%": 0.0,
+  "maxms": 16.8,
+  "tbt_after": 200,
+  "cls_after": 0.159,
+  "load": [
+   "2.92",
+   "1.94",
+   "2.91"
+  ]
+ },
+ "1440:head34.html": {
+  "tbt": 132,
+  "longtasks": 1,
+  "dom": 1601,
+  "cls": 0,
+  "fps": 60.0,
+  "p95ms": 16.8,
+  "jank%": 0.0,
+  "maxms": 16.8,
+  "tbt_after": 132,
+  "cls_after": 0.315,
+  "load": [
+   "3.41",
+   "2.08",
+   "2.95"
+  ]
+ },
+ "1440:head5.html": {
+  "tbt": 174,
+  "longtasks": 1,
+  "dom": 1483,
+  "cls": 0,
+  "fps": 59.5,
+  "p95ms": 16.8,
+  "jank%": 0.4,
+  "maxms": 50.1,
+  "tbt_after": 174,
+  "cls_after": 0.296,
+  "load": [
+   "3.38",
+   "2.09",
+   "2.95"
+  ]
+ },
+ "1440:compare.html": {
+  "tbt": 151,
+  "longtasks": 1,
+  "dom": 800,
+  "cls": 0,
+  "fps": 60.0,
+  "p95ms": 16.8,
+  "jank%": 0.0,
+  "maxms": 16.8,
+  "tbt_after": 151,
+  "cls_after": 0.093,
+  "load": [
+   "3.23",
+   "2.11",
+   "2.94"
+  ]
+ },
+ "1440:texts-dort.html": {
+  "tbt": 164,
+  "longtasks": 1,
+  "dom": 1385,
+  "cls": 0.114,
+  "fps": 60.0,
+  "p95ms": 16.8,
+  "jank%": 0.0,
+  "maxms": 16.8,
+  "tbt_after": 164,
+  "cls_after": 0.386,
+  "load": [
+   "3.29",
+   "2.14",
+   "2.95"
+  ]
+ },
+ "1440:texts-creeds.html": {
+  "tbt": 56,
+  "longtasks": 1,
+  "dom": 304,
+  "cls": 0,
+  "fps": 60.0,
+  "p95ms": 16.8,
+  "jank%": 0.0,
+  "maxms": 16.8,
+  "tbt_after": 56,
+  "cls_after": 0.001,
+  "load": [
+   "2.94",
+   "2.10",
+   "2.93"
+  ]
+ },
+ "1440:texts-belgic.html": {
+  "tbt": 134,
+  "longtasks": 1,
+  "dom": 976,
+  "cls": 0,
+  "fps": 60.0,
+  "p95ms": 16.7,
+  "jank%": 0.0,
+  "maxms": 16.8,
+  "tbt_after": 134,
+  "cls_after": 0,
+  "load": [
+   "2.78",
+   "2.08",
+   "2.92"
+  ]
+ },
+ "1440:texts-heidelberg.html": {
+  "tbt": 163,
+  "longtasks": 1,
+  "dom": 1960,
+  "cls": 0,
+  "fps": 60.0,
+  "p95ms": 16.7,
+  "jank%": 0.0,
+  "maxms": 16.8,
+  "tbt_after": 163,
+  "cls_after": 0.054,
+  "load": [
+   "2.96",
+   "2.13",
+   "2.93"
+  ]
+ },
+ "1440:memory.html": {
+  "tbt": 167,
+  "longtasks": 1,
+  "dom": 711,
+  "cls": 0.034,
+  "fps": 60.0,
+  "p95ms": 16.7,
+  "jank%": 0.0,
+  "maxms": 16.8,
+  "tbt_after": 167,
+  "cls_after": 0.115,
+  "load": [
+   "2.89",
+   "2.14",
+   "2.92"
+  ]
+ },
+ "1440:sources.html": {
+  "tbt": 0,
+  "longtasks": 0,
+  "dom": 460,
+  "cls": 0,
+  "fps": 60.0,
+  "p95ms": 16.8,
+  "jank%": 0.0,
+  "maxms": 16.8,
+  "tbt_after": 0,
+  "cls_after": 0.001,
+  "load": [
+   "2.83",
+   "2.15",
+   "2.92"
+  ]
+ },
+ "390:index.html": {
+  "tbt": 173,
+  "longtasks": 1,
+  "dom": 861,
+  "cls": 0,
+  "fps": 60.0,
+  "p95ms": 16.8,
+  "jank%": 0.0,
+  "maxms": 16.8,
+  "tbt_after": 173,
+  "cls_after": 0,
+  "load": [
+   "2.76",
+   "2.15",
+   "2.91"
+  ]
+ },
+ "390:history.html": {
+  "tbt": 164,
+  "longtasks": 1,
+  "dom": 846,
+  "cls": 0,
+  "fps": 59.3,
+  "p95ms": 16.7,
+  "jank%": 0.4,
+  "maxms": 66.6,
+  "tbt_after": 181,
+  "cls_after": 0,
+  "load": [
+   "2.54",
+   "2.12",
+   "2.90"
+  ]
+ },
+ "390:maps.html": {
+  "tbt": 97,
+  "longtasks": 1,
+  "dom": 525,
+  "cls": 0,
+  "fps": 58.1,
+  "p95ms": 16.7,
+  "jank%": 0.8,
+  "maxms": 100.1,
+  "tbt_after": 179,
+  "cls_after": 0,
+  "load": [
+   "2.47",
+   "2.11",
+   "2.89"
+  ]
+ },
+ "390:head1.html": {
+  "tbt": 146,
+  "longtasks": 1,
+  "dom": 1600,
+  "cls": 0,
+  "fps": 59.0,
+  "p95ms": 16.8,
+  "jank%": 0.0,
+  "maxms": 33.4,
+  "tbt_after": 146,
+  "cls_after": 0,
+  "load": [
+   "2.35",
+   "2.09",
+   "2.88"
+  ]
+ },
+ "390:head2.html": {
+  "tbt": 131,
+  "longtasks": 1,
+  "dom": 1093,
+  "cls": 0,
+  "fps": 57.6,
+  "p95ms": 16.7,
+  "jank%": 1.3,
+  "maxms": 83.4,
+  "tbt_after": 131,
+  "cls_after": 0,
+  "load": [
+   "2.14",
+   "2.06",
+   "2.86"
+  ]
+ },
+ "390:head34.html": {
+  "tbt": 120,
+  "longtasks": 1,
+  "dom": 1601,
+  "cls": 0,
+  "fps": 59.5,
+  "p95ms": 16.7,
+  "jank%": 0.0,
+  "maxms": 33.4,
+  "tbt_after": 120,
+  "cls_after": 0,
+  "load": [
+   "2.21",
+   "2.07",
+   "2.86"
+  ]
+ },
+ "390:head5.html": {
+  "tbt": 176,
+  "longtasks": 1,
+  "dom": 1483,
+  "cls": 0,
+  "fps": 59.8,
+  "p95ms": 16.8,
+  "jank%": 0.0,
+  "maxms": 33.3,
+  "tbt_after": 176,
+  "cls_after": 0,
+  "load": [
+   "2.55",
+   "2.15",
+   "2.87"
+  ]
+ },
+ "390:compare.html": {
+  "tbt": 144,
+  "longtasks": 1,
+  "dom": 800,
+  "cls": 0,
+  "fps": 60.0,
+  "p95ms": 16.8,
+  "jank%": 0.0,
+  "maxms": 16.8,
+  "tbt_after": 144,
+  "cls_after": 0,
+  "load": [
+   "2.78",
+   "2.21",
+   "2.89"
+  ]
+ },
+ "390:texts-dort.html": {
+  "tbt": 150,
+  "longtasks": 1,
+  "dom": 1385,
+  "cls": 0,
+  "fps": 58.5,
+  "p95ms": 16.8,
+  "jank%": 0.8,
+  "maxms": 66.8,
+  "tbt_after": 150,
+  "cls_after": 0,
+  "load": [
+   "2.96",
+   "2.26",
+   "2.90"
+  ]
+ },
+ "390:texts-creeds.html": {
+  "tbt": 52,
+  "longtasks": 1,
+  "dom": 304,
+  "cls": 0,
+  "fps": 60.0,
+  "p95ms": 16.8,
+  "jank%": 0.0,
+  "maxms": 16.8,
+  "tbt_after": 52,
+  "cls_after": 0,
+  "load": [
+   "2.66",
+   "2.22",
+   "2.88"
+  ]
+ },
+ "390:texts-belgic.html": {
+  "tbt": 144,
+  "longtasks": 1,
+  "dom": 976,
+  "cls": 0,
+  "fps": 60.0,
+  "p95ms": 16.8,
+  "jank%": 0.0,
+  "maxms": 16.8,
+  "tbt_after": 144,
+  "cls_after": 0,
+  "load": [
+   "3.33",
+   "2.36",
+   "2.92"
+  ]
+ },
+ "390:texts-heidelberg.html": {
+  "tbt": 149,
+  "longtasks": 1,
+  "dom": 1960,
+  "cls": 0,
+  "fps": 60.0,
+  "p95ms": 16.7,
+  "jank%": 0.0,
+  "maxms": 16.8,
+  "tbt_after": 149,
+  "cls_after": 0,
+  "load": [
+   "3.04",
+   "2.33",
+   "2.91"
+  ]
+ },
+ "390:memory.html": {
+  "tbt": 136,
+  "longtasks": 1,
+  "dom": 711,
+  "cls": 0,
+  "fps": 60.0,
+  "p95ms": 16.8,
+  "jank%": 0.0,
+  "maxms": 16.8,
+  "tbt_after": 136,
+  "cls_after": 0,
+  "load": [
+   "3.03",
+   "2.35",
+   "2.91"
+  ]
+ },
+ "390:sources.html": {
+  "tbt": 83,
+  "longtasks": 1,
+  "dom": 460,
+  "cls": 0,
+  "fps": 60.0,
+  "p95ms": 16.7,
+  "jank%": 0.0,
+  "maxms": 16.8,
+  "tbt_after": 83,
+  "cls_after": 0,
+  "load": [
+   "2.79",
+   "2.32",
+   "2.89"
+  ]
+ }
+}

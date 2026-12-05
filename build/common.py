@@ -3,7 +3,7 @@ import json, re, os, hashlib, html as H
 from bs4 import BeautifulSoup, NavigableString
 from bible import linkify_html
 SRC='data/'
-VERSION='v5.0.0'; DATE='2026-11-29'
+VERSION='v5.0.1'; DATE='2026-12-05'
 CCI='https://ccifellowship.org'
 PAGES=[('index.html','🏠','总览'),('history.html','🗺️','历史·地理'),('maps.html','🌍','地图册'),('head1.html','👑','第一项'),('head2.html','✝️','第二项'),('head34.html','🕊️','第三四项'),('head5.html','🛡️','第五项'),('compare.html','⚖️','三项对比'),('texts-dort.html','📜','多特原文'),('texts-creeds.html','📖','普世信经'),('texts-belgic.html','📘','比利时信条'),('texts-heidelberg.html','📗','海德堡'),('memory.html','🧠','记忆训练'),('sources.html','🔗','来源')]
 PALS=[('tulip','郁金香','#e11d48','#7c3aed'),('delft','代尔夫特蓝','#1d4ed8','#38bdf8'),('rembrandt','伦勃朗金','#b45309','#fbbf24'),('polder','圩田绿','#059669','#84cc16'),('ink','水墨朱砂','#b91c1c','#64748b')]
@@ -211,6 +211,12 @@ def page(fname,title,body,extra_js='',map_=False,desc='多特信经深度研读 
     body,toc=build_toc(body)
     body=linkify_html(body)
     body=body+sources_footer(notes, src_open)
+    has_refs='data-ref=' in body
+    REFPOP='''<div id="refPop" class="ref-pop" hidden role="dialog" aria-modal="false" aria-label="经文">
+  <div class="ref-pop-h"><b id="refPopLab"></b><small>和合本修订版 2010</small><button type="button" class="ib sm" id="refPopX" aria-label="关闭">✕</button></div>
+  <div class="ref-pop-b" id="refPopBody"></div>
+</div>''' if has_refs else ''
+    BIBLE_JS='<script src="assets/bible.js" defer></script>' if has_refs else ''
     nav=''.join(f'<a href="{f}"><span class="ni">{i}</span>{t}</a>' for f,i,t in PAGES)
     pals=''.join(f'<button class="pal" data-pal="{k}" title="{n}" style="--p1:{a};--p2:{b}" aria-label="{n}"><i></i></button>' for k,n,a,b in PALS)
     return f'''<!doctype html><html lang="zh-Hans" data-theme="dark" data-pal="tulip"><head><meta charset="utf-8">
@@ -221,7 +227,7 @@ def page(fname,title,body,extra_js='',map_=False,desc='多特信经深度研读 
 <link rel="stylesheet" href="assets/style.css">
 {('<link rel="stylesheet" href="vendor/leaflet.css">\n<link rel="stylesheet" href="assets/maps.css">') if map_ else ''}
 <script src="assets/app.js" defer></script>
-<script src="assets/bible.js" defer></script>
+{BIBLE_JS}
 {('<script src="assets/maps.js" defer></script>') if map_ else ''}
 </head><body>
 <div class="sky" aria-hidden="true"><i></i><i></i></div>
@@ -256,9 +262,6 @@ def page(fname,title,body,extra_js='',map_=False,desc='多特信经深度研读 
     <div class="seg"><button id="smoothBtn" title="丝滑滚动">🌊</button><button id="motionBtn" title="动画">🎞️</button></div>
   </div>
 </div>
-<div id="refPop" class="ref-pop" hidden role="dialog" aria-modal="false" aria-label="经文">
-  <div class="ref-pop-h"><b id="refPopLab"></b><small>和合本修订版 2010</small><button type="button" class="ib sm" id="refPopX" aria-label="关闭">✕</button></div>
-  <div class="ref-pop-b" id="refPopBody"></div>
-</div>
+{REFPOP}
 {extra_js}
 </body></html>'''

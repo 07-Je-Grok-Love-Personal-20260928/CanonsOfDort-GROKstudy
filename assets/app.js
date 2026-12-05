@@ -73,7 +73,8 @@ if(tocList){
  tocLinks=$$('a[href^="#"]',tocList);const map=new Map();hs.forEach((h,i)=>{const box=h.closest('.art,.item,.tl,.mapscene')||h;map.set(box,i)});
  const vis=new Set();let pend=false,cur=-1;
  const revealToc=a=>{if(!a)return;let n=a.parentElement;while(n&&n!==tocList){if(n.matches&&n.matches('li')){n.classList.add('open');n.querySelector(':scope > .toc-tw')?.setAttribute('aria-expanded','true')}n=n.parentElement}};
- const focusToc=a=>{
+ let swapping=false,queued=null;
+ const applyFocus=a=>{
    const topLi=a.closest('#tocList > li'); if(!topLi||!tocList) return;
    [...tocList.children].forEach(li=>{
      if(li===topLi){li.classList.add('open');li.querySelector(':scope > .toc-tw')?.setAttribute('aria-expanded','true')}
@@ -82,6 +83,20 @@ if(tocList){
    revealToc(a);
    if(!$('#tocFilter')?.value && topLi!==tocList.firstElementChild) tocList.insertBefore(topLi, tocList.firstElementChild);
    if(tocEl) tocEl.scrollTop=0;
+ };
+ // The TOC is rebuilt while hidden (visibility) so the reorder is not a layout shift, then faded back in.
+ const focusToc=a=>{
+   if(!a||!tocList) return;
+   const topLi=a.closest('#tocList > li');
+   if(!topLi) return;
+   if(!tocEl||tocEl.getBoundingClientRect().right<=1){applyFocus(a);return}
+   if(swapping){queued=a;return}
+   swapping=true;
+   tocEl.classList.add('toc-swap');
+   requestAnimationFrame(()=>requestAnimationFrame(()=>{
+     applyFocus(queued||a);queued=null;
+     requestAnimationFrame(()=>{tocEl.classList.remove('toc-swap');tocEl.classList.remove('toc-in');void tocEl.offsetWidth;tocEl.classList.add('toc-in');swapping=false});
+   }));
  };
  const spy=new IntersectionObserver(es=>{es.forEach(e=>{const i=map.get(e.target);e.isIntersecting?vis.add(i):vis.delete(i)});if(!pend){pend=true;requestAnimationFrame(()=>{pend=false;if(!vis.size)return;const i=Math.min(...vis);if(i===cur)return;
   tocLinks[cur]?.classList.remove('active');cur=i;const a=tocLinks[i];a.classList.add('active');focusToc(a)})}},{rootMargin:'-64px 0px -55% 0px'});

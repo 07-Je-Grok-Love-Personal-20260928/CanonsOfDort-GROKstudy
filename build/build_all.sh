@@ -17,3 +17,4 @@ else
 fi
 # Prefetch cited RCUV 2010 verses into data/bible-rcuv.json
 python3 -c "from bible import collect_from_tree, write_json; keys=list(dict.fromkeys(collect_from_tree())); out=write_json(keys); print('bible-rcuv', out['meta'], 'failed', out['failed'])"
+python3 -c "from bible import write_per_page; print(write_per_page())"

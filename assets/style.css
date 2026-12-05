@@ -327,3 +327,6 @@ a.ms-card{color:var(--fg);display:block;transition:transform .25s var(--ease)}a.
   .totop{right:14px;bottom:70px}
 }
 h2.sec .sec-n.sub,h3 .sec-n,h4 .sec-n{font-size:.72em;min-width:2em;background:color-mix(in srgb,var(--a2,var(--a1)) 14%,transparent)}
+
+.toc.toc-swap>*{visibility:hidden}.toc.toc-in>*{animation:tocIn .18s ease-out}@keyframes tocIn{from{opacity:.25}to{opacity:1}}
+.no-motion .toc.toc-in>*{animation:none}

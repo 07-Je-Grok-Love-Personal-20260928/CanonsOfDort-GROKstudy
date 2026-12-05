@@ -1,0 +1,14 @@
+16:38:40 LH start load=0.49 1.59 2.68 3/835 2304126
+mobile index.html 100 FCP 1.2 s LCP 1.4 s TBT 0 ms CLS 0 SI 1.2 s
+desktop index.html 100 FCP 0.3 s LCP 0.4 s TBT 0 ms CLS 0 SI 0.3 s
+mobile head1.html 99 FCP 1.5 s LCP 1.7 s TBT 100 ms CLS 0 SI 1.5 s
+desktop head1.html 100 FCP 0.4 s LCP 0.5 s TBT 0 ms CLS 0 SI 0.4 s
+mobile head34.html 98 FCP 1.5 s LCP 1.7 s TBT 120 ms CLS 0 SI 1.5 s
+desktop head34.html 100 FCP 0.4 s LCP 0.5 s TBT 0 ms CLS 0 SI 0.4 s
+mobile texts-dort.html 99 FCP 1.7 s LCP 1.8 s TBT 70 ms CLS 0 SI 1.7 s
+desktop texts-dort.html 100 FCP 0.4 s LCP 0.4 s TBT 0 ms CLS 0 SI 0.4 s
+mobile texts-heidelberg.html 100 FCP 1.4 s LCP 1.7 s TBT 0 ms CLS 0 SI 1.4 s
+desktop texts-heidelberg.html 100 FCP 0.4 s LCP 0.4 s TBT 0 ms CLS 0 SI 0.4 s
+mobile history.html 93 FCP 1.8 s LCP 3.0 s TBT 100 ms CLS 0 SI 1.8 s
+desktop history.html 100 FCP 0.4 s LCP 0.7 s TBT 30 ms CLS 0 SI 0.4 s
+16:40:48 LH done load=1.45 1.63 2.55 2/835 2309542

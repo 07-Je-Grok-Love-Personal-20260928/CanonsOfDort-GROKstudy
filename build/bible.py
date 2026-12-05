@@ -334,3 +334,24 @@ def write_json(keys=None, path=None):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(out, ensure_ascii=False, separators=(',',':')))
     return out
+
+
+def write_per_page(root_dir=None, out_dir=None):
+    """data/bible/<page>.json holds only the verses that page cites (small, lazy-loaded)."""
+    root_dir=Path(root_dir or ROOT); out_dir=Path(out_dir or (ROOT/'data'/'bible'))
+    out_dir.mkdir(parents=True, exist_ok=True)
+    sizes={}
+    for p in sorted(root_dir.glob('*.html')):
+        soup=BeautifulSoup(p.read_text(),'lxml')
+        keys=[]
+        for el in soup.select('.ref[data-ref]'):
+            keys.extend(el['data-ref'].split(','))
+        keys=list(dict.fromkeys(keys))
+        f=out_dir/(p.stem+'.json')
+        if not keys:
+            if f.exists(): f.unlink()
+            continue
+        verses, failed, vname, ver = fetch_keys(keys)
+        f.write_text(json.dumps({'meta':{'name':'中文和合本修订版（2010）','v_name':vname or '和合本2010','n_fail':len(failed)},'verses':verses,'failed':failed}, ensure_ascii=False, separators=(',',':')))
+        sizes[p.name]=(len(keys), f.stat().st_size, failed)
+    return sizes

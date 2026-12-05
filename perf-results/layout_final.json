@@ -1,0 +1,166 @@
+{
+ "issues": [],
+ "ui": {
+  "1440:index.html": {
+   "tocBadges": [
+    "一、",
+    "二、",
+    "三、"
+   ],
+   "nToc1": 10,
+   "hasDock": true,
+   "hasSetBtn": false,
+   "hasTocBtn": true,
+   "pals": [
+    "tulip",
+    "delft",
+    "rembrandt",
+    "polder",
+    "ink"
+   ],
+   "palNames": [],
+   "q": 0,
+   "a": 0,
+   "recHideOn": false,
+   "srcFoot": true,
+   "midNotes": [],
+   "dockOpens": true
+  },
+  "390:texts-dort.html": {
+   "tocBadges": [
+    "一、",
+    "二、",
+    "三、"
+   ],
+   "nToc1": 5,
+   "hasDock": true,
+   "hasSetBtn": false,
+   "hasTocBtn": true,
+   "pals": [
+    "tulip",
+    "delft",
+    "rembrandt",
+    "polder",
+    "ink"
+   ],
+   "palNames": [],
+   "q": 0,
+   "a": 0,
+   "recHideOn": true,
+   "srcFoot": true,
+   "midNotes": [],
+   "dockOpens": true
+  },
+  "390:texts-heidelberg.html": {
+   "tocBadges": [
+    "一、",
+    "二、",
+    "三、"
+   ],
+   "nToc1": 3,
+   "hasDock": true,
+   "hasSetBtn": false,
+   "hasTocBtn": true,
+   "pals": [
+    "tulip",
+    "delft",
+    "rembrandt",
+    "polder",
+    "ink"
+   ],
+   "palNames": [],
+   "q": 129,
+   "a": 129,
+   "recHideOn": true,
+   "srcFoot": true,
+   "midNotes": [],
+   "dockOpens": true
+  },
+  "1440:head1.html": {
+   "tocBadges": [
+    "一、",
+    "二、",
+    "三、"
+   ],
+   "nToc1": 7,
+   "hasDock": true,
+   "hasSetBtn": false,
+   "hasTocBtn": true,
+   "pals": [
+    "tulip",
+    "delft",
+    "rembrandt",
+    "polder",
+    "ink"
+   ],
+   "palNames": [],
+   "q": 0,
+   "a": 0,
+   "recHideOn": false,
+   "srcFoot": true,
+   "midNotes": [],
+   "dockOpens": true
+  }
+ },
+ "pops": [
+  {
+   "page": "index.html",
+   "vw": 1440,
+   "edge": "tl",
+   "ok": false,
+   "lab": "罗8:30",
+   "ref": "罗8:30",
+   "text": "",
+   "sheet": false,
+   "n": 17
+  },
+  {
+   "page": "texts-dort.html",
+   "vw": 390,
+   "edge": "tl",
+   "ok": false,
+   "lab": "罗3:19",
+   "ref": "罗3:19",
+   "text": "",
+   "sheet": false,
+   "n": 82
+  },
+  {
+   "page": "texts-heidelberg.html",
+   "vw": 390,
+   "edge": "tl",
+   "ok": false,
+   "lab": "加3:10",
+   "ref": "加3:10",
+   "text": "",
+   "sheet": false,
+   "n": 7
+  },
+  {
+   "page": "head1.html",
+   "vw": 1440,
+   "edge": "tl",
+   "ok": false,
+   "lab": "罗11:6",
+   "ref": "罗11:6",
+   "text": "",
+   "sheet": false,
+   "n": 132
+  }
+ ],
+ "shots": [
+  "dock_index.html_1440",
+  "dock_head1.html_1440",
+  "edge_head1_1440_tl.png",
+  "edge_head1_1440_br.png",
+  "edge_head1_390_tl.png",
+  "edge_texts-dort_390_br.png",
+  "edge_texts-heidelberg_360_tl.png",
+  "edge_head5_1920_br.png"
+ ],
+ "summary": {
+  "cells": 378,
+  "cells_with_issues": 0,
+  "issue_records": 0
+ }
+}

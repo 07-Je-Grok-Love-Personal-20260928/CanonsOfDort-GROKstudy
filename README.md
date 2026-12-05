@@ -1,25 +1,26 @@
-# 🌷 CanonsOfDort-20261129-v5.0.0-GROKstudy
+# 🌷 CanonsOfDort-20261205-v5.0.1-GROKstudy
 
-**主题：多特信经（Canons of Dort）深度研读 · 时间：2026-11-29（台北时间）· 版本：v5.0.0 · GROKstudy**
+**主题：多特信经（Canons of Dort）深度研读 · 时间：2026-12-05（台北时间）· 版本：v5.0.1 · GROKstudy**
 
-响应式静态学习网站：先从整本圣经与圣约神学看全局，再按**五项教义**逐条精读《多特信经》。v5.0 把来源与方法说明统一移到页底，为全部经文引用加上可离线使用的和合本修订版（2010）弹窗，并补强历史地理可视化与目录/主题启动器。
+响应式静态学习网站（v5.0.1 为 v5.0 的性能补丁版）：先从整本圣经与圣约神学看全局，再按**五项教义**逐条精读《多特信经》。v5.0 把来源与方法说明统一移到页底，为全部经文引用加上可离线使用的和合本修订版（2010）弹窗，并补强历史地理可视化与目录/主题启动器。
 
-## 🔗 在线访问（v5.0.0）
+## 🔗 在线访问（v5.0.1）
 
 | 平台 | 链接 |
 |---|---|
 | GitHub Pages | https://07-je-grok-love-personal-20260928.github.io/CanonsOfDort-GROKstudy/ |
-| Surge | https://canonsofdort-20261129-v5-0-0-grokstudy.surge.sh |
-| Netlify | https://canonsofdort-20261129-v5-0-0-grokstudy.netlify.app |
+| Surge | https://canonsofdort-20261205-v5-0-1-grokstudy.surge.sh |
+| Netlify | https://canonsofdort-20261205-v5-0-1-grokstudy.netlify.app |
 | 源代码仓库 | https://github.com/07-Je-Grok-Love-Personal-20260928/CanonsOfDort-GROKstudy |
 
-v1.0–v4.1 的标签、Release 与已冻结的 Surge / Netlify 站点均保留，互不覆盖。
+v1.0–v5.0.0 的标签、Release 与已冻结的 Surge / Netlify 站点均保留，互不覆盖。
 
 ## 🏷️ 版本历史
 
 | 版本 | 日期（台北时间） | 链接 | 更新说明 |
 |---|---|---|---|
-| **v5.0.0** | 2026-11-29 | [Surge](https://canonsofdort-20261129-v5-0-0-grokstudy.surge.sh) · [Netlify](https://canonsofdort-20261129-v5-0-0-grokstudy.netlify.app) · [GitHub Pages](https://07-je-grok-love-personal-20260928.github.io/CanonsOfDort-GROKstudy/) · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/CanonsOfDort-GROKstudy/releases/tag/v5.0.0) | 来源/方法说明移至页底「说明与来源」。全部经文引用可点击，弹出中文和合本修订版 2010（预载本地 JSON，离线可用）。目录编号一、/1.1，选中篇目置顶；右下角两点启动器含主题色点与导航坞。海德堡问答使用 Q/A 徽标。背诵页默认折叠脚注。新增历史「会场的三种声音」与地图「时空对照」。v1–v4.1 站点与标签保留。 |
+| **v5.0.1** | 2026-12-05 | [Surge](https://canonsofdort-20261205-v5-0-1-grokstudy.surge.sh) · [Netlify](https://canonsofdort-20261205-v5-0-1-grokstudy.netlify.app) · [GitHub Pages](https://07-je-grok-love-personal-20260928.github.io/CanonsOfDort-GROKstudy/) · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/CanonsOfDort-GROKstudy/releases/tag/v5.0.1) | 性能补丁：空闲机复测发现 v5.0.0 在桌面滚动时因“目录选中篇目置顶”产生累计布局位移（CLS 0.05–0.39，v4.1 为 0）。改为目录在隐藏状态下重排、再淡入，CLS 回到 0；无经文引用的页面不再预载经文库。滚动、全部展开、经文弹窗三种场景在 1440 与 390 下均约 58–60 fps。v1–v5.0.0 站点与标签保留。 |
+| v5.0.0 | 2026-11-29 | [Surge](https://canonsofdort-20261129-v5-0-0-grokstudy.surge.sh) · [Netlify](https://canonsofdort-20261129-v5-0-0-grokstudy.netlify.app) · [GitHub Pages](https://07-je-grok-love-personal-20260928.github.io/CanonsOfDort-GROKstudy/) · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/CanonsOfDort-GROKstudy/releases/tag/v5.0.0) | 来源/方法说明移至页底「说明与来源」。全部经文引用可点击，弹出中文和合本修订版 2010（预载本地 JSON，离线可用）。目录编号一、/1.1，选中篇目置顶；右下角两点启动器含主题色点与导航坞。海德堡问答使用 Q/A 徽标。背诵页默认折叠脚注。新增历史「会场的三种声音」与地图「时空对照」。v1–v4.1 站点与标签保留。 |
 | v4.1.0 | 2026-11-14 | [Surge](https://canonsofdort-20261114-v4-1-0-grokstudy.surge.sh) · [Netlify](https://canonsofdort-20261114-v4-1-0-grokstudy.netlify.app) · [GitHub Pages](https://07-je-grok-love-personal-20260928.github.io/CanonsOfDort-GROKstudy/) · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/CanonsOfDort-GROKstudy/releases/tag/v4.1.0) | 滚动补完：去掉长列表滚动中的渐显绘制与天空飘移动画，列表/卡片阴影改轻，原文 mark 不再使用 box-decoration-break，文章卡片加 contain 并收紧 intrinsic size，取消昂贵的 text-wrap:pretty。v1–v4.0 站点与标签保留。 |
 | v4.0.0 | 2026-11-14 | [Surge](https://canonsofdort-20261114-v4-0-0-grokstudy.surge.sh) · [Netlify](https://canonsofdort-20261114-v4-0-0-grokstudy.netlify.app) · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/CanonsOfDort-GROKstudy/releases/tag/v4.0.0) | 本页目录改为真正的三级层级（一/二/三编号，对应页面 h2/h3/h4），每一级可折叠；桌面可拖动改宽（触控板/平板亦可用），宽度写入本机；长标题自动换行而不截断。教义页「逐条精读」按类型分组，条文降为第四级标题。历史页增补代表团与会场表，地图册增补大会节奏与读图对照。 |
 | v3.1.0 | 2026-11-14 | [Surge](https://canonsofdort-20261114-v3-1-0-grokstudy.surge.sh) · [Netlify](https://canonsofdort-20261114-v3-1-0-grokstudy.netlify.app) · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/CanonsOfDort-GROKstudy/releases/tag/v3.1.0) | 滚动性能专版：默认原生滚动、示意图与流程图改为视口内再挂载的 WebP、去掉顶栏 backdrop-filter。Lighthouse 总览 97 / 100。 |
@@ -44,28 +45,55 @@ v1.0–v4.1 的标签、Release 与已冻结的 Surge / Netlify 站点均保留�
 
 ## ⚡ 性能
 
-滚动测试：Playwright Chromium、4× CPU 限速、240 步 `scrollTo({behavior:'instant'})`，视口 1440×900 与 390×844。jank% 为帧时长 &gt;33.4 ms 的比例。对照基线是官方 **v4.1.0**。
+滚动测试：Playwright Chromium、**4× CPU 限速**、240 步 `scrollTo({behavior:'instant'})`；v5.0.1 另测“全部展开 `<details>`”与“连续打开/关闭 40 次经文弹窗”。jank% 为帧时长 >33.4 ms 的比例。**测量时机器空闲**：负载均值 0.3–1.7（8 核），见下表来源文件 `perf-results/` 各 JSON 的 `load` 字段。
 
-v5 与 v4.1 使用同一套滚动协议。本构建机为共享环境，全表首测时 CPU 被其他任务占用，数字明显偏低且出现偶发长帧，**不能当作官方对照**。下方先列出官方 v4.1 基线；v5 在较安静时段补测的结果若已写入，以补测为准。布局矩阵（360–1920 九档宽度 × 目录默认/最小/最大宽，全部展开，并在近边打开经文弹窗）**378 格、0 溢出**。
+**v5.0.0 → v5.0.1 的问题与修复**
 
-| 页面 | **v4.1 1440** fps / 掉帧 | **v4.1 390** |
-|---|---:|---:|
-| index 总览 | 60.0 / 0% | 59.5 / 0% |
-| history 历史 | 58.1 / 0.4% | 58.3 / 0.4% |
-| maps 地图册 | 58.2 / 0.9% | 59.0 / 0.4% |
-| head1 第一项 | 59.0 / 0.4% | 59.5 / 0.4% |
-| head2 第二项 | 59.8 / 0% | 59.0 / 0.4% |
-| head34 第三四项 | 58.3 / 0% | 58.1 / 0.4% |
-| head5 第五项 | 59.8 / 0% | 59.0 / 0.4% |
-| compare 三项对比 | 59.3 / 0.6% | 60.0 / 0% |
-| texts-dort 多特原文 | 59.8 / 0% | 59.5 / 0% |
-| texts-creeds 普世信经 | 59.2 / 0% | 59.6 / 0% |
-| texts-belgic 比利时信条 | 59.8 / 0% | 59.3 / 0.4% |
-| texts-heidelberg 海德堡 | 60.0 / 0% | 60.0 / 0% |
-| memory 记忆训练 | 59.5 / 0.4% | 60.0 / 0% |
-| sources 来源 | 60.0 / 0% | 60.0 / 0% |
+- v5.0.0 桌面端滚动出现累计布局位移（CLS 0.05–0.39，v4.1 为 0）：来源是“当前篇目移到目录顶部”的 DOM 重排。v5.0.1 在目录隐藏（`visibility:hidden`）时重排，再淡入，CLS 回到 0。
+- 经文库改为每页一个小 JSON（`data/bible/<页面>.json`，1.5–68 KB），**仅在悬停/触摸/聚焦某处引用时才下载**；无引用的页面不再加载 `bible.js` 与弹窗。完整库 `data/bible-rcuv.json` 保留作后备。此前 172 KB 的空闲预载使手机 Lighthouse 的 LCP 由 1.3 s 拖到 2.7 s（评分 96），改后恢复 98–100。
+- 手机底部抽屉：先加载文字再显示，避免抽屉由 181 px 长到 600 px 的位移（CLS 0.36 → 0）。
 
-v4.1 Lighthouse 性能分（本地，移动 / 桌面）：总览 100 / 100，第一项 100 / 100，多特原文 99 / 100，历史 96 / 100。v5 弹窗本身无大面积 backdrop-filter；滚动中桌面弹窗会关闭，避免悬浮层参与绘制。
+**1440px**（fps / 掉帧 / CLS）
+
+| 页面 | v4.1 | v5.0.0 | **v5.0.1 滚动** | v5.0.1 全部展开 | v5.0.1 经文弹窗 |
+|---|---:|---:|---:|---:|---:|
+| index 总览 | 60.0/0.0%/C0 | 59.7/0.0%/C0.103 | **60.0/0.0%/C0** | 60.0/0.0%/C0 | 60.0/0.0%/C0 |
+| history 历史 | 58.1/0.4%/C0 | 58.8/0.4%/C0.204 | **59.0/0.4%/C0** | 59.0/0.4%/C0 | — |
+| maps 地图册 | 58.2/0.9%/C0 | 59.5/0.4%/C0.058 | **59.3/0.4%/C0** | 59.0/0.4%/C0 | — |
+| head1 第一项 | 59.0/0.4%/C0 | 60.0/0.0%/C0.28 | **60.0/0.0%/C0** | 59.5/0.4%/C0 | 60.0/0.0%/C0 |
+| head2 第二项 | 59.8/0.0%/C0 | 60.0/0.0%/C0.159 | **60.0/0.0%/C0** | 59.8/0.4%/C0 | 60.0/0.0%/C0 |
+| head34 第三四项 | 58.3/0.0%/C0 | 60.0/0.0%/C0.315 | **60.0/0.0%/C0** | 59.0/0.4%/C0 | 60.0/0.0%/C0 |
+| head5 第五项 | 59.8/0.0%/C0 | 59.5/0.4%/C0.296 | **60.0/0.0%/C0** | 59.8/0.0%/C0 | 60.0/0.0%/C0 |
+| compare 三项对比 | 59.3/0.6%/C0 | 60.0/0.0%/C0.093 | **60.0/0.0%/C0** | 60.0/0.0%/C0 | 59.5/0.4%/C0 |
+| texts-dort 多特原文 | 59.8/0.0%/C0 | 60.0/0.0%/C0.386 | **60.0/0.0%/C0** | 60.0/0.0%/C0 | 60.0/0.0%/C0 |
+| texts-creeds 普世信经 | 59.2/0.0%/C0 | 60.0/0.0%/C0.001 | **59.2/1.3%/C0** | 60.0/0.0%/C0.016 | — |
+| texts-belgic 比利时信条 | 59.8/0.0%/C0 | 60.0/0.0%/C0 | **60.0/0.0%/C0** | 59.8/0.0%/C0 | 60.0/0.0%/C0 |
+| texts-heidelberg 海德堡 | 60.0/0.0%/C0 | 60.0/0.0%/C0.054 | **60.0/0.0%/C0** | 60.0/0.0%/C0 | 60.0/0.0%/C0 |
+| memory 记忆训练 | 59.5/0.4%/C0 | 60.0/0.0%/C0.115 | **59.8/0.0%/C0** | 60.0/0.0%/C0 | 59.8/0.0%/C0 |
+| sources 来源 | 60.0/0.0%/C0 | 60.0/0.0%/C0.001 | **60.0/0.0%/C0** | 60.0/0.0%/C0 | — |
+
+**390px**（fps / 掉帧 / CLS）
+
+| 页面 | v4.1 | v5.0.0 | **v5.0.1 滚动** | v5.0.1 全部展开 | v5.0.1 经文弹窗 |
+|---|---:|---:|---:|---:|---:|
+| index 总览 | 59.5/0.0%/C0 | 60.0/0.0%/C0 | **60.0/0.0%/C0** | 60.0/0.0%/C0 | 60.0/0.0%/C0 |
+| history 历史 | 58.3/0.4%/C0 | 59.3/0.4%/C0 | **59.3/0.4%/C0** | 59.3/0.4%/C0 | — |
+| maps 地图册 | 59.0/0.4%/C0 | 58.1/0.8%/C0 | **59.0/0.4%/C0** | 59.3/0.4%/C0 | — |
+| head1 第一项 | 59.5/0.4%/C0 | 59.0/0.0%/C0 | **59.8/0.0%/C0** | 59.8/0.0%/C0 | 60.0/0.0%/C0 |
+| head2 第二项 | 59.0/0.4%/C0 | 57.6/1.3%/C0 | **59.8/0.0%/C0** | 59.8/0.0%/C0 | 60.0/0.0%/C0 |
+| head34 第三四项 | 58.1/0.4%/C0 | 59.5/0.0%/C0 | **59.8/0.4%/C0** | 59.8/0.0%/C0 | 59.5/0.4%/C0 |
+| head5 第五项 | 59.0/0.4%/C0 | 59.8/0.0%/C0 | **59.3/0.4%/C0** | 59.8/0.0%/C0 | 59.7/0.0%/C0 |
+| compare 三项对比 | 60.0/0.0%/C0 | 60.0/0.0%/C0 | **60.0/0.0%/C0** | 60.0/0.0%/C0 | 60.0/0.0%/C0 |
+| texts-dort 多特原文 | 59.5/0.0%/C0 | 58.5/0.8%/C0 | **60.0/0.0%/C0** | 59.8/0.0%/C0 | 60.0/0.0%/C0 |
+| texts-creeds 普世信经 | 59.6/0.0%/C0 | 60.0/0.0%/C0 | **60.0/0.0%/C0** | 60.0/0.0%/C0.04 | — |
+| texts-belgic 比利时信条 | 59.3/0.4%/C0 | 60.0/0.0%/C0 | **60.0/0.0%/C0** | 60.0/0.0%/C0 | 60.0/0.0%/C0 |
+| texts-heidelberg 海德堡 | 60.0/0.0%/C0 | 60.0/0.0%/C0 | **60.0/0.0%/C0** | 60.0/0.0%/C0 | 60.0/0.0%/C0 |
+| memory 记忆训练 | 60.0/0.0%/C0 | 60.0/0.0%/C0 | **60.0/0.0%/C0** | 60.0/0.0%/C0 | 59.8/0.0%/C0 |
+| sources 来源 | 60.0/0.0%/C0 | 60.0/0.0%/C0 | **60.0/0.0%/C0** | 60.0/0.0%/C0 | — |
+
+没有页面低于 58 fps；最低为滚动 59.0（1440 history）、全部展开 59.0、弹窗 59.5。“全部展开”里 texts-creeds 的 CLS 0.016–0.04 来自测试脚本主动展开 `<details>`，不是滚动位移。
+
+Lighthouse 性能分（本地，移动 / 桌面）：总览 100 / 100，第一项 99 / 100，第三四项 98 / 100，多特原文 99 / 100，海德堡 100 / 100，历史 93 / 100（v4.1：96 / 100，其首屏大图与地图样式较重，LCP 3.0 s）；所有页面 CLS 0。
 
 ## 📚 内容
 
