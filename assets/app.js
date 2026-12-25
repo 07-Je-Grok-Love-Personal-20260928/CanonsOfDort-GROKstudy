@@ -164,5 +164,113 @@ document.addEventListener('click',e=>{
  const k=e.target.closest('.cloze .kp');if(k)k.classList.toggle('show');
 });
 syncSet();
+/* ---------- v5.1.0: Topbar horizontal scroll cue ---------- */
+const navWrap=$('.nav-wrap'),navEl=navWrap&&$('.nav',navWrap),navPrev=navWrap&&$('.nav-arr.prev',navWrap),navNext=navWrap&&$('.nav-arr.next',navWrap);
+function updNav(){
+  if(!navEl)return;
+  const max=navEl.scrollWidth-navEl.clientWidth;
+  const hasL=navEl.scrollLeft>4,hasR=max-navEl.scrollLeft>4;
+  navWrap.classList.toggle('ov-l',hasL);navWrap.classList.toggle('ov-r',hasR);
+  if(navPrev)navPrev.hidden=!hasL;if(navNext)navNext.hidden=!hasR;
+}
+if(navEl){
+  navPrev?.addEventListener('click',()=>navEl.scrollBy({left:-220,behavior:'smooth'}));
+  navNext?.addEventListener('click',()=>navEl.scrollBy({left:220,behavior:'smooth'}));
+  navEl.addEventListener('scroll',updNav,{passive:true});
+  window.addEventListener('resize',updNav,{passive:true});
+  const onA=$('.on',navEl);if(onA)onA.scrollIntoView({inline:'nearest',block:'nearest'});
+  requestAnimationFrame(updNav);
+}
+
+/* ---------- v5.1.0: Switchable 5-mode Icon Memory Maps ---------- */
+$$('.mmap').forEach(mp=>{
+  const tabs=$$('.mm-tab',mp),cats=$$('.mm-cat',mp),tiles=$$('.mm-tile',mp),revBtn=$('.mm-cov-all',mp);
+  tabs.forEach(tb=>tb.addEventListener('click',()=>{
+    const m=tb.dataset.mmMode;mp.dataset.mode=m;
+    tabs.forEach(x=>{const on=x===tb;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on?'true':'false')});
+    if(m!=='cat')tiles.forEach(t=>t.classList.remove('dim'));
+  }));
+  cats.forEach(cb=>cb.addEventListener('click',()=>{
+    const c=cb.dataset.mmCat||'';cats.forEach(x=>x.classList.toggle('on',x===cb));
+    tiles.forEach(t=>t.classList.toggle('dim',!!c&&t.dataset.cat!==c));
+  }));
+  tiles.forEach(t=>t.addEventListener('click',e=>{
+    if(mp.dataset.mode==='cover'&&!t.classList.contains('rev')){e.preventDefault();t.classList.add('rev')}
+  }));
+  revBtn?.addEventListener('click',()=>{
+    const allRev=tiles.every(t=>t.classList.contains('rev'));
+    tiles.forEach(t=>t.classList.toggle('rev',!allRev));
+    revBtn.textContent=allRev?'👁 全部显示':'🙈 全部遮盖';
+  });
+});
+
+/* ---------- v5.1.0: Diagram Tap-to-Zoom Lightbox ---------- */
+const lb=$('#lb'),lbImg=$('#lbImg'),lbTitle=$('#lbTitle');let lbScale=1;
+function openLb(img,title){
+  if(!lb||!lbImg)return;
+  lbScale=1;lbImg.src=img.currentSrc||img.src;lbImg.alt=img.alt||'';lbImg.style.transform='scale(1)';
+  if(lbTitle)lbTitle.textContent=title||img.alt||'示意图放大查看';
+  lb.hidden=false;document.body.style.overflow='hidden';
+}
+function closeLb(){if(!lb)return;lb.hidden=true;document.body.style.overflow=''}
+$$('.mm[data-zoom] .mm-in img').forEach(img=>{
+  img.addEventListener('click',()=>{
+    const cap=img.closest('.mm')?.querySelector('figcaption')?.textContent||'示意图';
+    openLb(img,cap);
+  });
+});
+$('#lbIn')?.addEventListener('click',()=>{lbScale=Math.min(3,+(lbScale+0.35).toFixed(2));lbImg.style.transform='scale('+lbScale+')'});
+$('#lbOut')?.addEventListener('click',()=>{lbScale=Math.max(0.5,+(lbScale-0.35).toFixed(2));lbImg.style.transform='scale('+lbScale+')'});
+$('#lbReset')?.addEventListener('click',()=>{lbScale=1;lbImg.style.transform='scale(1)'});
+$('#lbClose')?.addEventListener('click',closeLb);
+lb?.addEventListener('click',e=>{if(e.target===lb||e.target.id==='lbStage')closeLb()});
+
+/* ---------- v5.1.0: Site-wide Search Modal (lazy-loaded index) ---------- */
+const srchM=$('#srchModal'),srchIn=$('#srchIn'),srchRes=$('#srchRes'),srchMeta=$('#srchMeta');
+let srchData=null,srchLoading=false;
+async function loadSrch(){
+  if(srchData||srchLoading)return;
+  srchLoading=true;if(srchMeta)srchMeta.textContent='正在加载全站索引…';
+  try{const r=await fetch('data/search-index.json');srchData=await r.json();if(srchMeta)srchMeta.textContent='共索引 '+srchData.length+' 条内容，输入关键词即刻检索'}
+  catch(e){if(srchMeta)srchMeta.textContent='索引加载失败，请刷新重试'}
+  srchLoading=false;if(srchIn&&srchIn.value.trim())runSrch(srchIn.value);
+}
+function escH(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function hi(txt,qs){
+  let h=escH(txt);
+  qs.forEach(q=>{if(!q)return;const r=new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi');h=h.replace(r,'<mark>$1</mark>')});
+  return h;
+}
+function runSrch(raw){
+  if(!srchRes||!srchMeta)return;
+  const q=raw.trim();
+  if(!q){srchRes.innerHTML='';srchMeta.textContent=srchData?('共索引 '+srchData.length+' 条内容，输入关键词即刻检索'):'输入关键词检索全站';return}
+  if(!srchData){loadSrch();return}
+  const qs=q.toLowerCase().split(/\s+/).filter(Boolean);
+  const hits=[];
+  for(const it of srchData){
+    const hay=(it.t+' '+it.b+' '+it.c).toLowerCase();
+    if(qs.every(w=>hay.includes(w))){
+      const score=(it.t.toLowerCase().includes(qs[0])?3:0)+((it.u||'').startsWith('glossary.html')?1:0);
+      hits.push({it,score});
+    }
+  }
+  hits.sort((a,b)=>b.score-a.score);
+  const top=hits.slice(0,40);
+  srchMeta.textContent='找到 '+hits.length+' 条匹配'+(hits.length>40?'（显示前 40 条）':'');
+  srchRes.innerHTML=top.map(({it})=>`<a class="srch-item" href="${it.u}"><div class="srch-it-h"><span class="badge">${escH(it.c)}</span><span>${hi(it.t,qs)}</span></div>${it.b?`<div class="srch-it-b">${hi(it.b.slice(0,140),qs)}</div>`:''}</a>`).join('')||'<p class="muted" style="padding:12px">未找到匹配内容，请换个关键词试试。</p>';
+}
+function openSrch(){if(!srchM)return;srchM.hidden=false;loadSrch();setTimeout(()=>srchIn?.focus(),30)}
+function closeSrch(){if(!srchM)return;srchM.hidden=true}
+$('#srchBtn')?.addEventListener('click',openSrch);
+$('#srchClose')?.addEventListener('click',closeSrch);
+srchM?.addEventListener('click',e=>{if(e.target===srchM)closeSrch()});
+srchIn?.addEventListener('input',e=>runSrch(e.target.value));
+document.addEventListener('keydown',e=>{
+  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openSrch()}
+  else if(e.key==='/'&&!/INPUT|TEXTAREA/.test(document.activeElement?.tagName||'')){e.preventDefault();openSrch()}
+  else if(e.key==='Escape'){closeSrch();closeLb()}
+});
+
 requestAnimationFrame(()=>requestAnimationFrame(()=>root.classList.add('ready')));
 })();

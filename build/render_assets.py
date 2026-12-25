@@ -132,7 +132,7 @@ def render_schematics(page, origin):
 def main():
     origin = sys.argv[1] if len(sys.argv) > 1 else 'http://127.0.0.1:8103'
     with sync_playwright() as p:
-        browser = p.chromium.launch()
+        browser = p.chromium.launch(executable_path="/usr/bin/google-chrome" if os.path.exists("/usr/bin/google-chrome") else None)
         ctx = browser.new_context(viewport={'width': 1600, 'height': 2000},
                                   device_scale_factor=2,
                                   reduced_motion='reduce')

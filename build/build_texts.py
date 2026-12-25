@@ -55,7 +55,10 @@ open('../texts-creeds.html','w').write(page('texts-creeds.html','三大普世信
 bc=load('belgic')
 b=f'<div class="hero rv"><div class="hero-glow"></div><h1>📘 比利时信条 · 干净阅读版</h1><p class="sub">德布利（Guido de Brès）1561 · 共37条 —— 三项联合信条之一。</p></div>'
 b+=sec('bintro','📝','原站导言',f'<div class="glass clean rv">{clean_html(bc[0]["html"])}</div>')
-inner=''.join(f'<div class="item" id="bc{i}"><h3 id="bc{i}h" data-toc="{H.escape(x["title"])}">{H.escape(x["title"])}</h3><div class="rtext">{clean_html(x["html"])}</div></div>' for i,x in enumerate(bc[1:],1))
+def _short_toc(t):
+    t = t.strip()
+    return (t[:13]+'…') if len(t)>14 else t
+inner=''.join(f'<div class="item" id="bc{i}"><h3 id="bc{i}h" data-toc="{H.escape(_short_toc(x["title"]))}">{H.escape(x["title"])}</h3><div class="rtext">{clean_html(x["html"])}</div></div>' for i,x in enumerate(bc[1:],1))
 b+=toolbar('bcText')+f'<div class="glass clean kwable hide-sup" id="bcText">{inner}</div>'
 open('../texts-belgic.html','w').write(page('texts-belgic.html','比利时信条 原文干净版',b,notes=[note,legend()]))
 # ---------- Heidelberg ----------

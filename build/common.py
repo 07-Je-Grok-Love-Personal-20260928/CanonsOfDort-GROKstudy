@@ -3,9 +3,9 @@ import json, re, os, hashlib, html as H
 from bs4 import BeautifulSoup, NavigableString
 from bible import linkify_html
 SRC='data/'
-VERSION='v5.0.1'; DATE='2026-12-05'
+VERSION='v5.1.0'; DATE='2026-12-25'
 CCI='https://ccifellowship.org'
-PAGES=[('index.html','🏠','总览'),('history.html','🗺️','历史·地理'),('maps.html','🌍','地图册'),('head1.html','👑','第一项'),('head2.html','✝️','第二项'),('head34.html','🕊️','第三四项'),('head5.html','🛡️','第五项'),('compare.html','⚖️','三项对比'),('texts-dort.html','📜','多特原文'),('texts-creeds.html','📖','普世信经'),('texts-belgic.html','📘','比利时信条'),('texts-heidelberg.html','📗','海德堡'),('memory.html','🧠','记忆训练'),('sources.html','🔗','来源')]
+PAGES=[('index.html','🏠','总览'),('history.html','🗺️','历史·地理'),('maps.html','🌍','地图册'),('head1.html','👑','第一项'),('head2.html','✝️','第二项'),('head34.html','🕊️','第三四项'),('head5.html','🛡️','第五项'),('compare.html','⚖️','三项对比'),('texts-dort.html','📜','多特原文'),('texts-creeds.html','📖','普世信经'),('texts-belgic.html','📘','比利时信条'),('texts-heidelberg.html','📗','海德堡'),('memory.html','🧠','记忆训练'),('glossary.html','📚','术语表'),('sources.html','🔗','来源')]
 PALS=[('tulip','郁金香','#e11d48','#7c3aed'),('delft','代尔夫特蓝','#1d4ed8','#38bdf8'),('rembrandt','伦勃朗金','#b45309','#fbbf24'),('polder','圩田绿','#059669','#84cc16'),('ink','水墨朱砂','#b91c1c','#64748b')]
 def load(k): return json.load(open(SRC+f'src_{k}.json'))
 def clean_html(h):
@@ -98,10 +98,12 @@ def mm(code,cap=''):
     meta=_mmmeta.get(h)
     if meta and os.path.exists(MMDIR+h+'-d.webp') and os.path.exists(MMDIR+h+'-l.webp'):
         w,ht=meta.get('w',800),meta.get('h',200)
-        return (f'<figure class="mm glass rv"><div class="mm-in">'
-                f'<img class="mm-d" src="img/mm/{h}-d.webp" width="{w}" height="{ht}" alt="" decoding="async" loading="lazy">'
-                f'<img class="mm-l" src="img/mm/{h}-l.webp" width="{w}" height="{ht}" alt="" decoding="async" loading="lazy">'
-                f'</div>{capt}</figure>')
+        wide = ' data-wide="1"' if (ht > 0 and w / ht >= 2.1) else ''
+        cue = '<div class="mm-cue tiny muted">↔ 左右滑动 · 点击放大</div>' if wide else '<div class="mm-cue tiny muted">🔍 点击放大</div>'
+        return (f'<figure class="mm glass rv"{wide} data-zoom="1"><div class="mm-in">'
+                f'<img class="mm-d" src="img/mm/{h}-d.webp" width="{w}" height="{ht}" alt="{H.escape(cap)}" decoding="async" loading="lazy">'
+                f'<img class="mm-l" src="img/mm/{h}-l.webp" width="{w}" height="{ht}" alt="{H.escape(cap)}" decoding="async" loading="lazy">'
+                f'</div>{cue}{capt}</figure>')
     return f'<figure class="mm glass rv"><div class="mm-in"><div class="mm-d">{c["d"]}</div><div class="mm-l">{c["l"]}</div></div>{capt}</figure>'
 LEGEND_INLINE=[('m-core','核心','<strong class="m-core">加粗＋主题色</strong>','一句话主干，必须记住'),
  ('m-key','重点','<mark class="m-key">荧光底色</mark>','关键词、关键定义'),
@@ -166,9 +168,9 @@ def build_toc(body):
             if not h.select_one('.sec-n'):
                 badge=soup.new_tag('span'); badge['class']='sec-n sub'; badge['aria-hidden']='true'; badge.string=f'{h2i}.{h3i}.{h4i}'
                 h.insert(0, badge)
-        label=h.get('data-toc') or re.sub(r'^\s*[零一二三四五六七八九十百]+、?\s*','', raw)
+        label=h.get('data-toc') or re.sub(r'^\s*[零一二三四五六七八九十百]+、\s*','', raw)
         # strip a leading numeral we just added from text extraction
-        label=re.sub(r'^\s*[零一二三四五六七八九十]+、?\s*','', label).strip() or raw
+        label=re.sub(r'^\s*[零一二三四五六七八九十]+、\s*','', label).strip() or raw
         items.append((lv, tid, H.escape(label)))
     def nest(items):
         roots=[]; cur2=cur3=None
@@ -234,7 +236,8 @@ def page(fname,title,body,extra_js='',map_=False,desc='多特信经深度研读 
 <header class="topbar">
  <button class="ib" id="tocBtn" title="目录 显示/隐藏" aria-label="目录">☰</button>
  <a class="brand" href="index.html"><span class="logo">🌷</span><b>多特信经</b><small>GROKstudy</small></a>
- <nav class="nav">{nav}</nav>
+ <div class="nav-wrap"><button class="nav-arr prev" type="button" aria-label="向左滚动导航" hidden>‹</button><nav class="nav">{nav}</nav><button class="nav-arr next" type="button" aria-label="向右滚动导航" hidden>›</button></div>
+ <button class="ib" id="srchBtn" title="全站搜索 ( / )" aria-label="全站搜索">🔍</button>
  <button class="ib" id="lgBtn" title="标记图例" aria-label="标记图例">🏷️</button>
 </header>
 <div class="progress"><i></i></div>
@@ -263,5 +266,16 @@ def page(fname,title,body,extra_js='',map_=False,desc='多特信经深度研读 
   </div>
 </div>
 {REFPOP}
+<div class="srch-modal" id="srchModal" hidden role="dialog" aria-modal="true" aria-label="全站搜索">
+  <div class="srch-box glass">
+    <div class="srch-h"><input id="srchIn" type="search" placeholder="🔍 搜索条文、术语、历史、对比、信经…" autocomplete="off" aria-label="搜索关键词"><button type="button" class="ib sm" id="srchClose" aria-label="关闭搜索">✕</button></div>
+    <div class="srch-meta tiny muted" id="srchMeta">输入关键词即可全站检索（按 Esc 关闭）</div>
+    <div class="srch-res" id="srchRes"></div>
+  </div>
+</div>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="放大查看图表">
+  <div class="lb-bar"><span id="lbCap" class="tiny"></span><div class="lb-btns"><button type="button" class="tb" id="lbOut" aria-label="缩小">−</button><button type="button" class="tb" id="lbRe" aria-label="重置">1:1</button><button type="button" class="tb" id="lbIn" aria-label="放大">＋</button><button type="button" class="tb" id="lbX" aria-label="关闭">✕</button></div></div>
+  <div class="lb-stage" id="lbStage"><img id="lbImg" alt=""></div>
+</div>
 {extra_js}
 </body></html>'''

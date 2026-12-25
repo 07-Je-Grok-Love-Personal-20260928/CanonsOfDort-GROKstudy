@@ -14,7 +14,7 @@ CFG={
 async def main():
   if not todo: print('mermaid: nothing to render'); return
   async with async_playwright() as p:
-    b=await p.chromium.launch(); pg=await b.new_page(viewport={'width':1400,'height':900})
+    b=await p.chromium.launch(executable_path="/usr/bin/google-chrome" if os.path.exists("/usr/bin/google-chrome") else None); pg=await b.new_page(viewport={'width':1400,'height':900})
     await pg.set_content('<html><body style="font-family:'+FONT.replace('"',"'")+'"><div id="x"></div></body></html>')
     await pg.add_script_tag(path='../vendor/mermaid.min.js')
     for k,code in todo.items():

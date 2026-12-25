@@ -1,25 +1,26 @@
-# 🌷 CanonsOfDort-20261205-v5.0.1-GROKstudy
+# 🌷 CanonsOfDort-20261225-v5.1.0-GROKstudy
 
-**主题：多特信经（Canons of Dort）深度研读 · 时间：2026-12-05（台北时间）· 版本：v5.0.1 · GROKstudy**
+**主题：多特信经（Canons of Dort）深度研读 · 时间：2026-12-25（UTC+8）· 版本：v5.1.0 · GROKstudy**
 
 响应式静态学习网站（v5.0.1 为 v5.0 的性能补丁版）：先从整本圣经与圣约神学看全局，再按**五项教义**逐条精读《多特信经》。v5.0 把来源与方法说明统一移到页底，为全部经文引用加上可离线使用的和合本修订版（2010）弹窗，并补强历史地理可视化与目录/主题启动器。
 
-## 🔗 在线访问（v5.0.1）
+## 🔗 在线访问（v5.1.0）
 
 | 平台 | 链接 |
 |---|---|
 | GitHub Pages | https://07-je-grok-love-personal-20260928.github.io/CanonsOfDort-GROKstudy/ |
-| Surge | https://canonsofdort-20261205-v5-0-1-grokstudy.surge.sh |
-| Netlify | https://canonsofdort-20261205-v5-0-1-grokstudy.netlify.app |
+| Surge | https://canonsofdort-20261225-v5-1-0-grokstudy.surge.sh |
+| Netlify | https://canonsofdort-20261225-v5-1-0-grokstudy.netlify.app |
 | 源代码仓库 | https://github.com/07-Je-Grok-Love-Personal-20260928/CanonsOfDort-GROKstudy |
 
-v1.0–v5.0.0 的标签、Release 与已冻结的 Surge / Netlify 站点均保留，互不覆盖。
+v1.0–v5.0.1 的标签、Release 与已冻结的 Surge / Netlify 站点均保留，互不覆盖。
 
 ## 🏷️ 版本历史
 
-| 版本 | 日期（台北时间） | 链接 | 更新说明 |
+| 版本 | 日期（UTC+8） | 链接 | 更新说明 |
 |---|---|---|---|
-| **v5.0.1** | 2026-12-05 | [Surge](https://canonsofdort-20261205-v5-0-1-grokstudy.surge.sh) · [Netlify](https://canonsofdort-20261205-v5-0-1-grokstudy.netlify.app) · [GitHub Pages](https://07-je-grok-love-personal-20260928.github.io/CanonsOfDort-GROKstudy/) · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/CanonsOfDort-GROKstudy/releases/tag/v5.0.1) | 性能补丁：空闲机复测发现 v5.0.0 在桌面滚动时因“目录选中篇目置顶”产生累计布局位移（CLS 0.05–0.39，v4.1 为 0）。改为目录在隐藏状态下重排、再淡入，CLS 回到 0；无经文引用的页面不再预载经文库。滚动、全部展开、经文弹窗三种场景在 1440 与 390 下均约 58–60 fps。v1–v5.0.0 站点与标签保留。 |
+| **v5.1.0** | 2026-12-25 | [Surge](https://canonsofdort-20261225-v5-1-0-grokstudy.surge.sh) · [Netlify](https://canonsofdort-20261225-v5-1-0-grokstudy.netlify.app) · [GitHub Pages](https://07-je-grok-love-personal-20260928.github.io/CanonsOfDort-GROKstudy/) · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/CanonsOfDort-GROKstudy/releases/tag/v5.1.0) | 全面优化版（21 项高/中/低优先级建议全部落地）：8 大模块新增可切换五模式图标记忆图；34 条错谬反驳全部补齐驳斥逻辑、对应正面条文直达链接与牧养提示；新增 1610《抗辩书》五点全译文对照、抗辩派会场反应与 1619–当代传承时间线、格劳秀斯与乌滕博加特人物卡；新增全站懒加载搜索（415 条索引）与 25 词条核心术语表（`glossary.html`）；三项对比新增 6 组 CCI 逐字原文对照；记忆页升级 5 分组 35 题测验+错题回顾、4 周研读计划与小组带领提纲；重构第五项横排流程图（1858×582）、修复手机宽图可读性与点击放大、修复目录「三」字截断与海德堡手机 Q 徽标孤行、新增历史页六幅示意图缩略图、顶栏滚动箭头与手机水平时代刻度条。 |
+| v5.0.1 | 2026-12-05 | [Surge](https://canonsofdort-20261205-v5-0-1-grokstudy.surge.sh) · [Netlify](https://canonsofdort-20261205-v5-0-1-grokstudy.netlify.app) · [GitHub Pages](https://07-je-grok-love-personal-20260928.github.io/CanonsOfDort-GROKstudy/) · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/CanonsOfDort-GROKstudy/releases/tag/v5.0.1) | 性能补丁：空闲机复测发现 v5.0.0 在桌面滚动时因“目录选中篇目置顶”产生累计布局位移（CLS 0.05–0.39，v4.1 为 0）。改为目录在隐藏状态下重排、再淡入，CLS 回到 0；无经文引用的页面不再预载经文库。滚动、全部展开、经文弹窗三种场景在 1440 与 390 下均约 58–60 fps。v1–v5.0.0 站点与标签保留。 |
 | v5.0.0 | 2026-11-29 | [Surge](https://canonsofdort-20261129-v5-0-0-grokstudy.surge.sh) · [Netlify](https://canonsofdort-20261129-v5-0-0-grokstudy.netlify.app) · [GitHub Pages](https://07-je-grok-love-personal-20260928.github.io/CanonsOfDort-GROKstudy/) · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/CanonsOfDort-GROKstudy/releases/tag/v5.0.0) | 来源/方法说明移至页底「说明与来源」。全部经文引用可点击，弹出中文和合本修订版 2010（预载本地 JSON，离线可用）。目录编号一、/1.1，选中篇目置顶；右下角两点启动器含主题色点与导航坞。海德堡问答使用 Q/A 徽标。背诵页默认折叠脚注。新增历史「会场的三种声音」与地图「时空对照」。v1–v4.1 站点与标签保留。 |
 | v4.1.0 | 2026-11-14 | [Surge](https://canonsofdort-20261114-v4-1-0-grokstudy.surge.sh) · [Netlify](https://canonsofdort-20261114-v4-1-0-grokstudy.netlify.app) · [GitHub Pages](https://07-je-grok-love-personal-20260928.github.io/CanonsOfDort-GROKstudy/) · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/CanonsOfDort-GROKstudy/releases/tag/v4.1.0) | 滚动补完：去掉长列表滚动中的渐显绘制与天空飘移动画，列表/卡片阴影改轻，原文 mark 不再使用 box-decoration-break，文章卡片加 contain 并收紧 intrinsic size，取消昂贵的 text-wrap:pretty。v1–v4.0 站点与标签保留。 |
 | v4.0.0 | 2026-11-14 | [Surge](https://canonsofdort-20261114-v4-0-0-grokstudy.surge.sh) · [Netlify](https://canonsofdort-20261114-v4-0-0-grokstudy.netlify.app) · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/CanonsOfDort-GROKstudy/releases/tag/v4.0.0) | 本页目录改为真正的三级层级（一/二/三编号，对应页面 h2/h3/h4），每一级可折叠；桌面可拖动改宽（触控板/平板亦可用），宽度写入本机；长标题自动换行而不截断。教义页「逐条精读」按类型分组，条文降为第四级标题。历史页增补代表团与会场表，地图册增补大会节奏与读图对照。 |
