@@ -269,8 +269,47 @@ srchIn?.addEventListener('input',e=>runSrch(e.target.value));
 document.addEventListener('keydown',e=>{
   if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openSrch()}
   else if(e.key==='/'&&!/INPUT|TEXTAREA/.test(document.activeElement?.tagName||'')){e.preventDefault();openSrch()}
-  else if(e.key==='Escape'){closeSrch();closeLb()}
+  else if(e.key==='Escape'){closeSrch();closeLb();closeNg()}
 });
+
+/* ---------- v6.0.0: Grouped Topbar Dropdowns ---------- */
+const ngs=$$('.ng');
+function closeNg(except){
+  ngs.forEach(g=>{if(g!==except&&g.classList.contains('open')){g.classList.remove('open');$('.ngb',g)?.setAttribute('aria-expanded','false')}});
+}
+function openNg(g){
+  closeNg(g);
+  const b=$('.ngb',g),d=$('.ndd',g);
+  if(b&&d){
+    const r=b.getBoundingClientRect(),w=Math.min(340,innerWidth*.94);
+    d.style.setProperty('--ddx',Math.max(8,Math.min(r.left,innerWidth-w-8))+'px');
+  }
+  g.classList.add('open');
+  b?.setAttribute('aria-expanded','true');
+}
+ngs.forEach(g=>{
+  const b=$('.ngb',g);
+  b?.addEventListener('click',e=>{e.stopPropagation();g.classList.contains('open')?closeNg():openNg(g)});
+});
+document.addEventListener('click',e=>{if(!e.target.closest('.ng'))closeNg()});
+window.addEventListener('resize',()=>closeNg(),{passive:true});
+
+/* ---------- v6.0.0: TOC Level Expand/Collapse (1级 / 2级 / 3级 / 全部) ---------- */
+const lvBtns=$$('.toclv button');
+function setTocLv(lv,save){
+  $$('#tocList li').forEach(li=>{
+    if(!li.querySelector(':scope > .toc-sub'))return;
+    const isL1=li.classList.contains('tl1'),isL2=li.classList.contains('tl2');
+    const open=lv>=9||(lv===3&&(isL1||isL2))||(lv===2&&isL1);
+    li.classList.toggle('open',open);
+    const tw=li.querySelector(':scope > .toc-tw');
+    if(tw)tw.setAttribute('aria-expanded',open?'true':'false');
+  });
+  lvBtns.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.lv===lv)));
+  if(save)try{localStorage.setItem('gs-toclv',String(lv))}catch(e){}
+}
+lvBtns.forEach(b=>b.addEventListener('click',()=>setTocLv(+b.dataset.lv,true)));
+try{const savedLv=+localStorage.getItem('gs-toclv');if(savedLv)setTocLv(savedLv,false)}catch(e){}
 
 requestAnimationFrame(()=>requestAnimationFrame(()=>root.classList.add('ready')));
 })();

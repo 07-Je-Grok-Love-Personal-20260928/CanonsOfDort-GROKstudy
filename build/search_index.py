@@ -13,7 +13,7 @@ PAGES = [
     ('head2.html', '第二项'),
     ('head34.html', '第三四项'),
     ('head5.html', '第五项'),
-    ('compare.html', '三项对比'),
+    ('topics.html','专题研读'),('compare.html', '三项对比'),
     ('texts-dort.html', '多特原文'),
     ('texts-creeds.html', '普世信经'),
     ('texts-belgic.html', '比利时信条'),

@@ -3,9 +3,39 @@ import json, re, os, hashlib, html as H
 from bs4 import BeautifulSoup, NavigableString
 from bible import linkify_html
 SRC='data/'
-VERSION='v5.1.0'; DATE='2026-12-25'
+VERSION='v6.0.0'; DATE='2026-12-26'
 CCI='https://ccifellowship.org'
-PAGES=[('index.html','🏠','总览'),('history.html','🗺️','历史·地理'),('maps.html','🌍','地图册'),('head1.html','👑','第一项'),('head2.html','✝️','第二项'),('head34.html','🕊️','第三四项'),('head5.html','🛡️','第五项'),('compare.html','⚖️','三项对比'),('texts-dort.html','📜','多特原文'),('texts-creeds.html','📖','普世信经'),('texts-belgic.html','📘','比利时信条'),('texts-heidelberg.html','📗','海德堡'),('memory.html','🧠','记忆训练'),('glossary.html','📚','术语表'),('sources.html','🔗','来源')]
+NAV_GROUPS=[
+ ('①','🌷','多特信经',[
+  ('1.1','index.html','🌷','多特信经','五项教义总览 · 圣约骨架 · 抗辩对照'),
+ ]),
+ ('②','🏛️','历史地理',[
+  ('2.1','history.html','🏛️','历史·地理','六幕剧 · 抗辩危机 · 传承时间线'),
+  ('2.2','maps.html','🌍','地图册','交互地图 · 六幅离线示意图'),
+ ]),
+ ('③','📖','五项教义',[
+  ('3.1','head1.html','👑','第一项 · 无条件拣选','18 条正面教义 + 9 条错谬反驳'),
+  ('3.2','head2.html','✝️','第二项 · 特定救赎','9 条正面教义 + 7 条错谬反驳'),
+  ('3.3','head34.html','🕊️','第三四项 · 败坏与恩典','17 条正面教义 + 9 条错谬反驳'),
+  ('3.4','head5.html','🛡️','第五项 · 圣徒蒙保守','15 条正面教义 + 9 条错谬反驳'),
+ ]),
+ ('④','🔎','专题对比',[
+  ('4.1','topics.html','🔎','多特专题研读','普世呼召 · 圣约儿女 · 牧养确据'),
+  ('4.2','compare.html','⚖️','三项联合信条对比','比利时 · 海德堡 · 多特逐字并排'),
+ ]),
+ ('⑤','📜','认信原文',[
+  ('5.1','texts-dort.html','📜','多特信经原文','CCI 逐字干净阅读版'),
+  ('5.2','texts-creeds.html','📖','三大普世信经','使徒 · 尼西亚 · 亚他那修'),
+  ('5.3','texts-belgic.html','📘','比利时信条','1561 · 37 条逐字原文'),
+  ('5.4','texts-heidelberg.html','📗','海德堡要理问答','1563 · 129 问逐字原文'),
+ ]),
+ ('⑥','🧠','研读工具',[
+  ('6.1','memory.html','🧠','记忆训练','五模式地图 · 35 题测验 · 研读计划'),
+  ('6.2','glossary.html','📚','术语表','25 条核心术语 · 拉丁/荷兰/英文'),
+  ('6.3','sources.html','📑','来源与版本','出处核验 · 版本历史'),
+ ]),
+]
+PAGES=[(f,ic,t) for _,_,_,items in NAV_GROUPS for _,f,ic,t,_ in items]
 PALS=[('tulip','郁金香','#e11d48','#7c3aed'),('delft','代尔夫特蓝','#1d4ed8','#38bdf8'),('rembrandt','伦勃朗金','#b45309','#fbbf24'),('polder','圩田绿','#059669','#84cc16'),('ink','水墨朱砂','#b91c1c','#64748b')]
 def load(k): return json.load(open(SRC+f'src_{k}.json'))
 def clean_html(h):
@@ -219,7 +249,23 @@ def page(fname,title,body,extra_js='',map_=False,desc='多特信经深度研读 
   <div class="ref-pop-b" id="refPopBody"></div>
 </div>''' if has_refs else ''
     BIBLE_JS='<script src="assets/bible.js" defer></script>' if has_refs else ''
-    nav=''.join(f'<a href="{f}"><span class="ni">{i}</span>{t}</a>' for f,i,t in PAGES)
+    nav_parts=[]
+    crumb_html=''
+    for gn,gi,gt,items in NAV_GROUPS:
+        g_on=any(f==fname for _,f,_,_,_ in items)
+        links=[]
+        for pn,f,ic,t,sub in items:
+            on=' class="on"' if f==fname else ''
+            links.append(f'<a{on} href="{f}"><span class="pn">{pn}</span><span>{ic} {t}</span><small>{sub}</small></a>')
+            if f==fname:
+                crumb_html=f'<nav class="crumb" aria-label="当前位置"><a href="index.html">🌷 多特信经</a><i>›</i><span>{gn} {gi} {gt}</span><i>›</i><span class="cur">{pn} {ic} {t}</span></nav>'
+        nav_parts.append(f'<div class="ng{" on" if g_on else ""}"><button type="button" class="ngb" aria-expanded="false" aria-haspopup="true"><span class="gn">{gn}</span><span class="gi">{gi}</span><span>{gt}</span><i>▾</i></button><div class="ndd" role="menu"><b class="ndh">{gn} {gi} {gt}</b>{"".join(links)}</div></div>')
+    nav=''.join(nav_parts)
+    toc_pages_parts=[]
+    for gn,gi,gt,items in NAV_GROUPS:
+        pl=''.join(f'<a{" class=on" if f==fname else ""} href="{f}"><span class="pn">{pn}</span><span>{ic} {t}</span></a>' for pn,f,ic,t,_ in items)
+        toc_pages_parts.append(f'<div class="tpg"><b class="tpgh">{gn} {gi} {gt}</b>{pl}</div>')
+    toc_pages=''.join(toc_pages_parts)
     pals=''.join(f'<button class="pal" data-pal="{k}" title="{n}" style="--p1:{a};--p2:{b}" aria-label="{n}"><i></i></button>' for k,n,a,b in PALS)
     return f'''<!doctype html><html lang="zh-Hans" data-theme="dark" data-pal="tulip"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -235,18 +281,19 @@ def page(fname,title,body,extra_js='',map_=False,desc='多特信经深度研读 
 <div class="sky" aria-hidden="true"><i></i><i></i></div>
 <header class="topbar">
  <button class="ib" id="tocBtn" title="目录 显示/隐藏" aria-label="目录">☰</button>
- <a class="brand" href="index.html"><span class="logo">🌷</span><b>多特信经</b><small>GROKstudy</small></a>
- <div class="nav-wrap"><button class="nav-arr prev" type="button" aria-label="向左滚动导航" hidden>‹</button><nav class="nav">{nav}</nav><button class="nav-arr next" type="button" aria-label="向右滚动导航" hidden>›</button></div>
+ <a class="brand" href="index.html"><span class="logo">🌷</span><b>多特信经</b><small>GROKstudy {VERSION}</small></a>
+ <nav class="nav" aria-label="全站分组导航">{nav}</nav>
  <button class="ib" id="srchBtn" title="全站搜索 ( / )" aria-label="全站搜索">🔍</button>
  <button class="ib" id="lgBtn" title="标记图例" aria-label="标记图例">🏷️</button>
 </header>
 <div class="progress"><i></i></div>
 <div class="pop" id="lgPop" hidden><h4>🏷️ 全站标记图例</h4>{legend_html()}<p class="tiny muted">原文区块中的标亮只改变显示效果，文字与 ccifellowship.org 原文逐字一致。</p></div>
 <aside class="toc" id="toc" data-lenis-prevent><div class="toc-h"><b>📑 本页目录</b><button class="ib sm" id="tocClose" title="隐藏目录">✕</button></div>
+<div class="toclv" role="group" aria-label="目录展开层级"><span>展开到</span><button type="button" data-lv="1" aria-pressed="false" title="只看一级">1级</button><button type="button" data-lv="2" aria-pressed="false" title="展开到二级">2级</button><button type="button" data-lv="3" aria-pressed="false" title="展开到三级">3级</button><button type="button" data-lv="9" aria-pressed="false" title="全部展开">全部</button></div>
 <input id="tocFilter" placeholder="🔍 筛选目录…" aria-label="筛选目录"><ol id="tocList">{toc}</ol><div class="toc-resizer" id="tocResize" role="separator" aria-orientation="vertical" aria-label="拖动调整目录宽度" tabindex="0"></div>
-<div class="toc-h"><b>🧭 全站</b></div><ol class="site">{''.join(f'<li><a href="{f}">{i} {t}</a></li>' for f,i,t in PAGES)}</ol></aside>
+<div class="tocpages"><div class="toc-h"><b>🧭 全站导航</b></div>{toc_pages}</div></aside>
 <div class="scrim"></div>
-<main id="main">{body}</main>
+<main id="main">{crumb_html}{body}</main>
 <footer><div>🌷 <b>CanonsOfDort-{DATE}-{VERSION}-GROKstudy</b> · <a href="#src-foot">说明与来源</a></div></footer>
 <button class="ib totop" title="回到顶部" aria-label="回到顶部">⬆</button>
 <div class="dock" id="dock">
@@ -274,7 +321,7 @@ def page(fname,title,body,extra_js='',map_=False,desc='多特信经深度研读 
   </div>
 </div>
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="放大查看图表">
-  <div class="lb-bar"><span id="lbCap" class="tiny"></span><div class="lb-btns"><button type="button" class="tb" id="lbOut" aria-label="缩小">−</button><button type="button" class="tb" id="lbRe" aria-label="重置">1:1</button><button type="button" class="tb" id="lbIn" aria-label="放大">＋</button><button type="button" class="tb" id="lbX" aria-label="关闭">✕</button></div></div>
+  <div class="lb-bar"><span id="lbTitle" class="tiny"></span><div class="lb-btns"><button type="button" class="tb" id="lbOut" aria-label="缩小">−</button><button type="button" class="tb" id="lbReset" aria-label="重置">1:1</button><button type="button" class="tb" id="lbIn" aria-label="放大">＋</button><button type="button" class="tb" id="lbClose" aria-label="关闭">✕</button></div></div>
   <div class="lb-stage" id="lbStage"><img id="lbImg" alt=""></div>
 </div>
 {extra_js}

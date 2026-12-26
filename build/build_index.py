@@ -5,13 +5,13 @@ from memory_maps import icon_memory_map
 O=['h1','h2','h34','h5']
 b=f'''<div class="hero big rv"><div class="hero-glow"></div><img class="hero-img" src="img/synod.jpg" alt="" width="420" height="300" fetchpriority="low" decoding="async">
 <div class="chips"><span class="chip">🇳🇱 多特雷赫特 Dordrecht</span><span class="chip">📅 1618.11.13 – 1619.5.29</span><span class="chip">🏷️ {VERSION} · {DATE}</span></div>
-<h1><span class="grad">多特信经</span><span class="h-name">Canons of Dort · 反驳抗辩派的五项教义</span></h1>
+<h1><span class="grad">多特信经</span></h1>
 <p class="sub">一场国际改革宗大会，只回答一个问题：<strong class="m-core">救恩从头到尾是谁的工作？</strong><br>答案贯穿全书：<b style="color:var(--h1)">父拣选</b> · <b style="color:var(--h2)">子救赎</b> · <b style="color:var(--h34)">灵重生</b> · <b style="color:var(--h5)">三一神保守</b> —— <mark class="m-key">一切荣耀归神</mark>。</p>
-<div class="cta"><a class="btn pri" href="#bigpicture">🔭 从整本圣经开始</a><a class="btn" href="history.html">🗺️ 历史与故事</a><a class="btn" href="maps.html">🌍 地图册</a><a class="btn" href="head1.html">📜 逐条精读</a><a class="btn" href="memory.html">🧠 记忆训练</a></div></div>'''
+<div class="cta"><a class="btn pri" href="#bigpicture">🔭 从整本圣经开始</a><a class="btn" href="history.html">🗺️ 历史与故事</a><a class="btn" href="maps.html">🌍 地图册</a><a class="btn" href="head1.html">📜 逐条精读</a><a class="btn" href="topics.html">🔎 专题研读</a><a class="btn" href="memory.html">🧠 记忆训练</a></div></div>'''
 b+='<div class="grid g5 stats">'+''.join(f'<div class="glass stat-c rv"><div class="stat" data-count="{n}">0</div><div class="muted">{t}</div></div>' for n,t in [(5,'项教义（4 部分）'),(59,'条正面陈述'),(34,'条错谬反驳'),(1610,'《抗辩书》'),(1619,'信经签署')])+'</div>'
 # heads cards
 cards=''.join(f'''<a class="glass headcard rv" style="--c:{HEADS[k]['color']}" href="{HEADS[k]['slug']}.html"><div class="hc-top"><span class="big">{HEADS[k]['tulip']}</span><span class="tag" style="--c:{HEADS[k]['color']}">{HEADS[k]['no']}</span></div><h3>{HEADS[k]['icon']} {HEADS[k]['short']}</h3><p class="muted">{HEADS[k]['q']}</p><div class="hc-who">🙏 {HEADS[k]['who']} · <b>{HEADS[k]['verb']}</b></div></a>''' for k in O)
-b+=sec('heads','🌷','五项教义一览',f'<div class="grid g4">{cards}</div>',sub='颜色编码全站一致：<b style="color:var(--h1)">■ 第一项</b> <b style="color:var(--h2)">■ 第二项</b> <b style="color:var(--h34)">■ 第三四项</b> <b style="color:var(--h5)">■ 第五项</b>')
+b+=sec('heads','🌷','五项教义一览',f'<div class="grid g4">{cards}</div>')
 
 # 5-mode icon memory map for index overview
 IDX_CATS=[
@@ -31,13 +31,11 @@ IDX_ITEMS=[
     {'n':'08','ico':'📜','lab':'1610 抗辩书五点','kw':'正反对照·驳斥错谬','cat':'dort','color':'#e11d48','href':'#tulip'},
     {'n':'09','ico':'🗺️','lab':'历史故事与地图册','kw':'1559–今·六幕与传承','cat':'hist','color':'#d97706','href':'history.html'},
     {'n':'10','ico':'⚖️','lab':'三项联合信条对比','kw':'告白·教导·辩正原文对照','cat':'hist','color':'#2563eb','href':'compare.html'},
-    {'n':'11','ico':'📚','lab':'核心术语表','kw':'25个神学与历史词条','cat':'tool','color':'#059669','href':'glossary.html'},
+    {'n':'11','ico':'🔎','lab':'三大专题研读','kw':'普世宣教·圣约儿女·牧养确据','cat':'hist','color':'#7c3aed','href':'topics.html'},
     {'n':'12','ico':'🧠','lab':'记忆训练与测验','kw':'59闪卡·分组测验·四周计划','cat':'tool','color':'#059669','href':'memory.html'},
 ]
 b+=sec('idxmap','🗺️','全站五模式图标记忆图',icon_memory_map('index','多特信经全站知识地图（12 核心模块）','一屏掌握全站结构：可切换图标网格 / 主题分类 / 关键词 / 记忆遮盖 / 逻辑脉络',IDX_ITEMS,IDX_CATS))
 
-# legend
-b+=sec('legend','🏷️','怎样读本站：标记系统',f'<div class="glass rv">{legend_html()}</div>',sub='全站统一的“笔记记号”，随时可点右上角 🏷️ 查看。')
 # big picture: story rail
 rail=[('🌅','创造','神按自己形像造人，完全圣洁','III/IV.1','#0ea5e9'),('🍂','堕落','亚当里全人类当受永死','I.1 · III/IV.1-3','#64748b'),('👑','永恒拣选','创世以前在基督里拣选','第一项','#e11d48'),('✝️','十字架','好牧人为羊舍命，坚立新约','第二项','#d97706'),('🕊️','重生','圣灵藉道叫死人复活','第三四项','#7c3aed'),('🛡️','保守','神必成全他的善工','第五项','#059669'),('🌈','成全','新天新地，羔羊的新妇','II.9 · V.15','#f59e0b')]
 rl=''.join(f'<div class="st rv" style="--c:{c}"><span class="sti">{i}</span><b>{t}</b><small>{d}</small><em>{r}</em></div>' for i,t,d,r,c in rail)
@@ -132,8 +130,10 @@ mis=[('预定论使人宿命、消极','确信蒙拣选使人更谦卑、更爱�
 ('圣徒蒙保守，就可以随便犯罪','真信徒也可能大跌倒并付上沉重代价（V.4-5），确据反而是敬虔的动力（V.12-13）。'),
 ('神是罪的创始者','信经明确否认：不信的原因与罪责在人（I.5,15；II.6；III/IV.9）。')]
 b+=sec('myths','🚫','常见误解与澄清',table(['❌ 常见误解','✅ 信经的回答'],[(f'<span class="m-err">{a}</span>',c) for a,c in mis]))
+b+=sec('legend','🏷️','怎样读本站：标记系统',f'<div class="glass rv">{legend_html()}</div>')
 b+='<nav class="pager"><a class="glass" href="history.html"><small>下一步</small>🗺️ 历史 · 故事线 · 地图 ➡</a><a class="glass r" href="head1.html"><small>或直接</small>📜 开始逐条精读 ➡</a></nav>'
-open('../index.html','w').write(page('index.html','总览',b,notes=[
+open('../index.html','w').write(page('index.html','多特信经',b,notes=[
+    call('note','全站颜色编码','<b style="color:var(--h1)">■ 第一项（无条件拣选）</b> · <b style="color:var(--h2)">■ 第二项（特定救赎）</b> · <b style="color:var(--h34)">■ 第三四项（败坏与恩典）</b> · <b style="color:var(--h5)">■ 第五项（圣徒蒙保守）</b>。'),
     call('note','光谱说明','此表为教学用的简化概括，各传统内部仍有细微差别；用来看清多特在“恩典的主权”这一点上站在哪里。'),
     call('note','1610《抗辩书》编译说明','本页折叠栏中的《抗辩书》五条译文系 GROKstudy 据 Philip Schaff, <i>The Creeds of Christendom</i>, Vol. III (pp. 545–549) 编译，供历史对照，非 ccifellowship.org 原文。'),
     call('note','关于“结语”','多特信经拉丁文/英文版在第五项之后有一段“结语”（Conclusion），驳斥对改革宗教导的种种诬告，并劝勉以敬虔谦卑的方式谈论这些教义。ccifellowship.org 与《敬拜手册》中文版**未收录**该段，本站因此不引用其“原文”，只作此概要说明。'),

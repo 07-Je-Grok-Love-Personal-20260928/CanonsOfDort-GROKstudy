@@ -67,7 +67,7 @@ def build_head(hk):
 <div class="expl"><div class="ex d"><span class="cb">🔬 解析</span>{mk(e['d'])}</div><div class="ex a"><span class="cb">🌱 应用</span>{mk(e['a'])}</div></div>
 <div class="afoot"><div class="ax hook"><span class="cb">🪝 记忆钩</span><span class="m-hook">{e['m']}</span></div>{err}</div>
 </article>'''
-    body+=sec('articles','📜',f'逐条精读（{n_art} 条）',arts,sub='每条：<strong class="m-core">一句话核心</strong> → 原文（<mark class="o-core">核心句</mark>/<mark class="o-key">重点句</mark>标亮）→ 解析 → 应用 → <span class="m-hook">记忆钩</span>/<span class="m-err">易错</span>。点 ☆ 记录背诵进度。')
+    body+=sec('articles','📜',f'逐条精读（{n_art} 条）',arts)
     # pitfalls
     body+=sec('pitfalls','⚠️','易错点汇总',table(['❌ 常见误解','✅ 信经的回答'],[(f'<span class="m-err">{a}</span>',b) for a,b in h['errs']]))
     rej=[x for x in items if x['title']=='错谬反驳'][0]
@@ -88,7 +88,7 @@ def build_head(hk):
     rj=table(['编号','抗辩派错谬（概括）','多特驳斥要点 · 逻辑与正面对应'],rows,cls='rej-t')
     rj+=f'''<article class="glass art rv" style="--c:{c}" id="{hk}-rej"><header class="art-h"><h3 id="{hk}-rej-h" data-toc="错谬反驳原文"><span class="num">⚔️</span><span class="at">错谬反驳 · 原文</span></h3><div class="tools"><button class="tb tts" data-target="{hk}-rej-o">🔊</button></div></header>
 <details><summary>展开 / 收起原文（{len(REJ[hk])} 条）</summary><div class="orig" id="{hk}-rej-o">{clean_html(rej['html'])}</div></details></article>'''
-    body+=sec('rejection','🛡️','错谬反驳（正反一一对应）',rj)
+    body+=sec('rejection','🛡️','错谬反驳',rj)
     cr=f'''<div class="grid g2"><div class="glass rv"><h3 class="h3c" id="xref" data-toc="信条互参">🔗 信条互参</h3>
 <p><span class="tag" style="--c:#2563eb">三项联合信条</span> {mk(h['tfu'])}</p><p><span class="tag" style="--c:#64748b">威斯敏斯特（参考）</span> {mk(h['wcf'])}</p>
 <p><span class="tag" style="--c:#7c3aed">钥匙经文</span> {'　'.join(f'<span class="m-bib">{v}</span>' for v in h['verses'])}</p></div>
@@ -99,7 +99,7 @@ def build_head(hk):
     pg+=f'<a class="glass" href="{HEADS[prev]["slug"]}.html"><small>上一项</small>⬅ {HEADS[prev]["no"]} · {HEADS[prev]["short"]}</a>' if prev else '<a class="glass" href="maps.html"><small>上一页</small>⬅ 地图册</a>'
     pg+=f'<a class="glass r" href="{HEADS[nxt]["slug"]}.html"><small>下一项</small>{HEADS[nxt]["no"]} · {HEADS[nxt]["short"]} ➡</a>' if nxt else '<a class="glass r" href="compare.html"><small>下一页</small>三项联合信条对比 ➡</a>'
     body+=pg+'</nav>'
-    open(f'../{h["slug"]}.html','w').write(page(h['slug']+'.html',f'{h["no"]} {h["short"]}',body,notes=[head_note]))
+    open(f'../{h["slug"]}.html','w').write(page(h['slug']+'.html',f'{h["no"]} {h["short"]}',body,notes=[head_note, call('note','逐条精读结构说明','每条均按「一句话核心 → CCI 逐字原文 → 解析 → 应用 → 记忆钩/易错」编排，点击条文右上角 ☆ 可在本机记录背诵进度。')]))
 for hk in ORDER: build_head(hk)
 if MISSING: print('!! highlight phrases not found:',MISSING)
 print('heads ok')
