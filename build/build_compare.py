@@ -93,7 +93,7 @@ for eid, etitle, esub, bc_i, hc_i, dt_p, dt_href in EX_THEMES:
         f'<div class="cmp-col"><div class="cmp-col-h">📜 <a href="{dt_href}">多特 {H.escape(dt_item["title"])}</a></div><div class="orig hide-sup">{dt_html}</div></div>'
         f'</div></details>'
     )
-b+=sec('excerpts','📜','六大主题 · CCI 原文并排对照','<p class="sec-sub">以下 6 组展开项均逐字引自 ccifellowship.org《敬拜手册》，未作任何改写，可并排细读三份信条在核心教义上的内在一致。</p>' + ''.join(ex_blocks))
+b+=sec('excerpts','📜','六大主题 · CCI 原文并排对照','<p class="sec-sub">以下 6 组展开项均逐字引自《敬拜手册》标准中文信条原文，未作任何改写，可并排细读三份信条在核心教义上的内在一致。</p>' + ''.join(ex_blocks))
 
 b+=sec('same','🤝','相同点：同一个信仰','<div class="grid g3">'+''.join(f'<div class="glass card rv"><h3 style="margin-top:0">{a}</h3><p>{c}</p></div>' for a,c in [
 ('📖 唯独圣经','三者都以圣经为最高、唯一无误的权威（BC 3-7；HC 21-22；多特全篇以经文为据）。'),

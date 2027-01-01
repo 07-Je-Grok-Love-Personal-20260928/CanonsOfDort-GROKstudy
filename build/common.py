@@ -3,7 +3,7 @@ import json, re, os, hashlib, html as H
 from bs4 import BeautifulSoup, NavigableString
 from bible import linkify_html
 SRC='data/'
-VERSION='v7.0.0'; DATE='2026-12-31'
+VERSION='v7.1.0'; DATE='2027-01-01'
 CCI='https://ccifellowship.org'
 NAV_GROUPS=[
  ('①','🌷','多特',[
@@ -50,7 +50,7 @@ MK_STYLES=[
  ('off','🧽','纯净无标','关闭语义标记 · 回归纯净阅读'),
 ]
 PAGES=[(f,ic,t) for _,_,_,items in NAV_GROUPS for _,f,ic,t,_ in items]
-PALS=[('tulip','郁金香','#e11d48','#7c3aed'),('delft','代尔夫特蓝','#1d4ed8','#38bdf8'),('rembrandt','伦勃朗金','#b45309','#fbbf24'),('polder','圩田绿','#059669','#84cc16'),('ink','水墨朱砂','#b91c1c','#64748b')]
+PALS=[('tulip','郁金香','#e11d48','#7c3aed'),('delft','代尔夫特蓝','#1d4ed8','#38bdf8'),('rembrandt','伦勃朗金','#b45309','#fbbf24'),('polder','圩田翠绿','#059669','#84cc16'),('ink','水墨朱砂','#b91c1c','#64748b'),('aurora','极光青紫','#0891b2','#8b5cf6'),('grape','葡萄紫金','#7e22ce','#f59e0b'),('sakura','樱花粉霞','#db2777','#a855f7'),('ember','暮光琥珀','#ea580c','#f43f5e'),('forest','翡翠森林','#047857','#eab308')]
 def load(k): return json.load(open(SRC+f'src_{k}.json'))
 def clean_html(h):
     """keep source text verbatim; only make links absolute and strip attributes"""
@@ -323,6 +323,7 @@ def page(fname,title,body,extra_js='',map_=False,desc='多特信经深度研读 
       <button type="button" data-nav="top" title="到顶部" aria-label="到顶部">⬆</button>
       <button type="button" data-nav="bottom" title="到底部" aria-label="到底部">⬇</button>
       <button type="button" data-nav="home" title="首页" aria-label="首页">⌂</button>
+      <button type="button" data-nav="toc" title="目录 显示/隐藏" aria-label="目录">☰</button>
     </div>
     <div class="pals">{pals}</div>
     <div class="seg dock-modes"><button data-mode="light" title="亮色" aria-label="亮色">☀️</button><button data-mode="dark" title="暗色" aria-label="暗色">🌙</button></div>

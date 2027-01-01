@@ -78,7 +78,7 @@ CLUSTER = re.compile(
     r'(?:\s*[;；]\s*(?:(?:' + BOOK_RE + r')\s*)?(?:第\s*\d+\s*章|\d+\s*(?:[:：]\s*\d+(?:\s*[-–—至]\s*\d+)?)?)(?:\s*[,，、]\s*\d+(?:\s*[:：]\s*\d+)?(?:\s*[-–—至]\s*\d+)?){0,8}){0,8}'
 )
 
-SKIP_PARENTS = {'script','style','textarea','code','pre','svg','noscript','button'}
+SKIP_PARENTS = {'script','style','textarea','code','pre','svg','noscript','button','a'}
 SKIP_ANCESTORS = SKIP_PARENTS | {'text','tspan','desc'}
 
 # Protestant chapter counts (RCUV/CUV same at chapter level)

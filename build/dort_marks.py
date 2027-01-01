@@ -72,7 +72,7 @@ def mark_html_file(path: Path):
         return 0
     total = 0
     # Process paragraph-level containers so per-block cap keeps reading clean & scannable
-    blocks = main.select('p, li, td, .orig, .rtext, .call, .a')
+    blocks = main.select('p, li, td, .orig, .rtext, .call, .a, .ex, .ax, .kline, .cx')
     seen_nodes = set()
     for blk in blocks:
         used_words = set()

@@ -13,7 +13,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('.pop'))pops.forEach(
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){pops.forEach(([,q])=>{const Q=$(q);if(Q)Q.hidden=true});const dp=$('#dockPop'),fb=$('#dockFab');if(dp){dp.hidden=true;fb&&fb.setAttribute('aria-expanded','false')}if(innerWidth<1100)root.classList.remove('toc-open')}});
 /* ---------- 2-dot launcher (themes + icon dock) ---------- */
 const fab=$('#dockFab'), dockPop=$('#dockPop');
-fab?.addEventListener('click',e=>{e.stopPropagation();if(!dockPop)return;pops.forEach(([,q])=>{const Q=$(q);if(Q)Q.hidden=true});const open=dockPop.hidden;dockPop.hidden=!open;fab.setAttribute('aria-expanded',open?'true':'false')});
+fab?.addEventListener('click',e=>{e.stopPropagation();if(!dockPop)return;closeNg();if(mkPop){mkPop.hidden=true;mkBtn?.setAttribute('aria-expanded','false')}pops.forEach(([,q])=>{const Q=$(q);if(Q)Q.hidden=true});const open=dockPop.hidden;dockPop.hidden=!open;fab.setAttribute('aria-expanded',open?'true':'false')});
 document.addEventListener('click',e=>{if(!e.target.closest('.dock')){if(dockPop){dockPop.hidden=true;fab&&fab.setAttribute('aria-expanded','false')}}});
 $$('#dockPop [data-nav]').forEach(b=>b.addEventListener('click',()=>{
   const k=b.dataset.nav;
@@ -22,6 +22,7 @@ $$('#dockPop [data-nav]').forEach(b=>b.addEventListener('click',()=>{
   else if(k==='top') (window.__lenis?window.__lenis.scrollTo(0):scrollTo({top:0,behavior:reduced?'auto':'smooth'}));
   else if(k==='bottom'){const y=document.documentElement.scrollHeight;window.__lenis?window.__lenis.scrollTo(y):scrollTo({top:y,behavior:reduced?'auto':'smooth'})}
   else if(k==='home') location.href='index.html';
+  else if(k==='toc'){$('#tocBtn')?.click()}
   if(dockPop){dockPop.hidden=true;fab&&fab.setAttribute('aria-expanded','false')}
 }));
 function syncSet(){$$('.pal').forEach(b=>b.classList.toggle('on',b.dataset.pal===root.dataset.pal));$$('[data-mode]').forEach(b=>b.classList.toggle('on',b.dataset.mode===root.dataset.theme));
@@ -272,27 +273,52 @@ document.addEventListener('keydown',e=>{
   else if(e.key==='Escape'){closeSrch();closeLb();closeNg();if(mkPop)mkPop.hidden=true}
 });
 
-/* ---------- v6.0.0: Grouped Topbar Dropdowns ---------- */
-const ngs=$$('.ng');
+/* ---------- v7.1.0: Bulletproof Portaled Topbar Dropdowns (HB v15-aligned, never clipped on mobile/Safari) ---------- */
+const ngs=$$('.ng'),ddMap=new WeakMap(),topbarEl=$('.topbar');
+let activeNg=null;
+ngs.forEach(g=>{const d=$('.ndd',g);if(d)ddMap.set(g,d)});
+function placeDd(g){
+  const b=$('.ngb',g),d=ddMap.get(g);
+  if(!b||!d)return;
+  const r=b.getBoundingClientRect(),tb=topbarEl?topbarEl.getBoundingClientRect().bottom:56;
+  const w=Math.min(340,innerWidth-16);
+  const left=Math.max(8,Math.min(r.left,innerWidth-w-8));
+  d.style.setProperty('--ddx',Math.round(left)+'px');
+  d.style.setProperty('--ddy',Math.round(Math.max(tb+4,r.bottom+4))+'px');
+  d.style.width=w+'px';
+}
 function closeNg(except){
-  ngs.forEach(g=>{if(g!==except&&g.classList.contains('open')){g.classList.remove('open');$('.ngb',g)?.setAttribute('aria-expanded','false')}});
+  ngs.forEach(g=>{
+    if(g===except)return;
+    const d=ddMap.get(g);
+    if(g.classList.contains('open')||(d&&d.classList.contains('open'))){
+      g.classList.remove('open');
+      $('.ngb',g)?.setAttribute('aria-expanded','false');
+      if(d){d.classList.remove('open');if(d.parentNode!==g)g.appendChild(d)}
+    }
+  });
+  if(!except)activeNg=null;
 }
 function openNg(g){
   closeNg(g);
-  const b=$('.ngb',g),d=$('.ndd',g);
-  if(b&&d){
-    const r=b.getBoundingClientRect(),w=Math.min(340,innerWidth*.94);
-    d.style.setProperty('--ddx',Math.max(8,Math.min(r.left,innerWidth-w-8))+'px');
-  }
+  if(mkPop){mkPop.hidden=true;mkBtn?.setAttribute('aria-expanded','false')}
+  if(dockPop){dockPop.hidden=true;fab?.setAttribute('aria-expanded','false')}
+  const b=$('.ngb',g),d=ddMap.get(g);
+  if(!b||!d)return;
+  try{b.scrollIntoView({inline:'nearest',block:'nearest'})}catch(e){}
+  if(d.parentNode!==document.body)document.body.appendChild(d);
+  placeDd(g);
   g.classList.add('open');
-  b?.setAttribute('aria-expanded','true');
+  d.classList.add('open');
+  b.setAttribute('aria-expanded','true');
+  activeNg=g;
 }
 ngs.forEach(g=>{
   const b=$('.ngb',g);
   b?.addEventListener('click',e=>{e.stopPropagation();g.classList.contains('open')?closeNg():openNg(g)});
 });
-document.addEventListener('click',e=>{if(!e.target.closest('.ng'))closeNg()});
-window.addEventListener('resize',()=>closeNg(),{passive:true});
+document.addEventListener('click',e=>{if(!e.target.closest('.ng,.ndd'))closeNg()});
+window.addEventListener('resize',()=>{if(activeNg)placeDd(activeNg)},{passive:true});
 
 /* ---------- v6.0.0: TOC Level Expand/Collapse (1级 / 2级 / 3级 / 全部) ---------- */
 const lvBtns=$$('.toclv button');
@@ -324,6 +350,7 @@ setMkStyle(root.dataset.mkstyle||'pastel',false);
 mkBtn?.addEventListener('click',e=>{
   e.stopPropagation();
   if(!mkPop)return;
+  closeNg();if(dockPop){dockPop.hidden=true;fab?.setAttribute('aria-expanded','false')}
   const open=mkPop.hidden;
   mkPop.hidden=!open;
   mkBtn.setAttribute('aria-expanded',String(open));
