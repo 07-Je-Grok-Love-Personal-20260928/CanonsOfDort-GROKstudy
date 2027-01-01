@@ -4,7 +4,7 @@
 set -e
 cd "$(dirname "$0")"
 rm -f mm_pending.json
-run(){ for s in build_heads build_texts build_index build_history build_maps build_compare build_memory build_topics build_glossary; do python3 $s.py; done; }
+run(){ for s in build_heads build_texts build_index build_analysis build_history build_maps build_compare build_memory build_topics build_glossary; do python3 $s.py; done; }
 run
 python3 mmrender.py
 run
@@ -20,3 +20,5 @@ python3 -c "from bible import collect_from_tree, write_json; keys=list(dict.from
 python3 -c "from bible import write_per_page; print(write_per_page())"
 
 python3 search_index.py
+
+python3 dort_marks.py

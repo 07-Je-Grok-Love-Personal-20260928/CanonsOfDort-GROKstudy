@@ -269,7 +269,7 @@ srchIn?.addEventListener('input',e=>runSrch(e.target.value));
 document.addEventListener('keydown',e=>{
   if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openSrch()}
   else if(e.key==='/'&&!/INPUT|TEXTAREA/.test(document.activeElement?.tagName||'')){e.preventDefault();openSrch()}
-  else if(e.key==='Escape'){closeSrch();closeLb();closeNg()}
+  else if(e.key==='Escape'){closeSrch();closeLb();closeNg();if(mkPop)mkPop.hidden=true}
 });
 
 /* ---------- v6.0.0: Grouped Topbar Dropdowns ---------- */
@@ -310,6 +310,41 @@ function setTocLv(lv,save){
 }
 lvBtns.forEach(b=>b.addEventListener('click',()=>setTocLv(+b.dataset.lv,true)));
 try{const savedLv=+localStorage.getItem('gs-toclv');if(savedLv)setTocLv(savedLv,false)}catch(e){}
+
+/* ---------- v7.0.0: 10+1 Marking Style Switcher (🖍️ & M key) ---------- */
+const mkBtn=$('#mkBtn'),mkPop=$('#mkPop'),mkOpts=$$('.mk-opt');
+const MK_ORDER=['pastel','ink','pill','editorial','pen','typo','morandi','flash','rubric','glow','off'];
+function setMkStyle(st,save){
+  if(!MK_ORDER.includes(st))st='pastel';
+  root.dataset.mkstyle=st;
+  mkOpts.forEach(b=>b.classList.toggle('on',b.dataset.mk===st));
+  if(save)try{localStorage.setItem('gs-mkstyle',st)}catch(e){}
+}
+setMkStyle(root.dataset.mkstyle||'pastel',false);
+mkBtn?.addEventListener('click',e=>{
+  e.stopPropagation();
+  if(!mkPop)return;
+  const open=mkPop.hidden;
+  mkPop.hidden=!open;
+  mkBtn.setAttribute('aria-expanded',String(open));
+});
+mkOpts.forEach(b=>b.addEventListener('click',()=>{
+  setMkStyle(b.dataset.mk,true);
+  if(mkPop)mkPop.hidden=true;
+  mkBtn?.setAttribute('aria-expanded','false');
+}));
+document.addEventListener('click',e=>{
+  if(mkPop&&!mkPop.hidden&&!e.target.closest('#mkPop,#mkBtn')){mkPop.hidden=true;mkBtn?.setAttribute('aria-expanded','false')}
+});
+document.addEventListener('keydown',e=>{
+  if(/INPUT|TEXTAREA/.test(document.activeElement?.tagName||''))return;
+  if((e.key==='m'||e.key==='M')&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+    e.preventDefault();
+    const cur=root.dataset.mkstyle||'pastel';
+    const next=MK_ORDER[(MK_ORDER.indexOf(cur)+1)%MK_ORDER.length];
+    setMkStyle(next,true);
+  }
+});
 
 requestAnimationFrame(()=>requestAnimationFrame(()=>root.classList.add('ready')));
 })();

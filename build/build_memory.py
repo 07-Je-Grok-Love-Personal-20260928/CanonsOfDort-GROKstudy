@@ -75,7 +75,7 @@ M_ITEMS=[
     {'n':'07','ico':'🕊️','lab':'第三四项记忆钩','kw':'病有多重，药就多强','cat':'hd','color':'#7c3aed','href':'head34.html'},
     {'n':'08','ico':'🛡️','lab':'第五项记忆钩','kw':'不是我抓紧神，是神抓紧我','cat':'hd','color':'#059669','href':'head5.html'},
     {'n':'09','ico':'🃏','lab':'59 张条文闪卡','kw':'标题→核心→记忆钩翻面自测','cat':'dr','color':'#7c3aed','href':'#flash'},
-    {'n':'10','ico':'✅','lab':'35 题分组测验','kw':'5大模块 + 错题回顾模式','cat':'dr','color':'#7c3aed','href':'#quiz'},
+    {'n':'10','ico':'📋','lab':'35 题分组测验','kw':'5大模块 + 错题回顾模式','cat':'dr','color':'#7c3aed','href':'#quiz'},
     {'n':'11','ico':'📖','lab':'钥匙经文背诵卡','kw':'24 处核心经文点击即看','cat':'dr','color':'#0ea5e9','href':'#verses'},
     {'n':'12','ico':'🗓️','lab':'七天/四周与小组提纲','kw':'个人背诵 + 主日学带领','cat':'pl','color':'#059669','href':'#plan'},
 ]
@@ -104,7 +104,7 @@ quiz_tabs = '''<div class="quiz-tabs" id="quizTabs">
 <button type="button" class="btn" data-qg="三项对比">⚖️ 三项对比（6）</button>
 <button type="button" class="btn" data-qg="__wrong" id="wrongTab">🎯 错题回顾（0）</button>
 </div>'''
-b+=sec('quiz','✅',f'分组自我测验（{len(Q)} 题）',quiz_tabs+'<div class="glass rv qz" id="quizBox"></div><p class="center"><button class="btn on" id="quizReset">🔁 重新测验</button> <button class="btn" id="wrongClear">🧹 清空错题本</button> <span class="chip" id="quizScore"></span></p>')
+b+=sec('quiz','📋',f'分组自我测验（{len(Q)} 题）',quiz_tabs+'<div class="glass rv qz" id="quizBox"></div><p class="center"><button class="btn on" id="quizReset">🔁 重新测验</button> <button class="btn" id="wrongClear">🧹 清空错题本</button> <span class="chip" id="quizScore"></span></p>')
 
 b+=sec('verses','📖','钥匙经文背诵卡','<div class="grid g4">'+''.join(f'<div class="glass card rv" style="border-top:4px solid {HEADS[k]["color"]}"><h3 style="margin-top:0">{HEADS[k]["icon"]} {HEADS[k]["short"]}</h3><p>'+'　'.join(f'<span class="m-bib">{v}</span>' for v in HEADS[k]['verses'])+'</p></div>' for k in ['h1','h2','h34','h5'])+'</div>')
 

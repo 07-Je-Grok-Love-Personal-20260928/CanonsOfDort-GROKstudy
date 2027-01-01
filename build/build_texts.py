@@ -78,11 +78,11 @@ for x in hc[1:]:
         qraw=qa['q']
         qm=re.match(r'(\d+)[．.\s]*问[：:]?\s*(.*)$', qraw)
         if qm:
-            qhtml=f'<span class="qa-n">{qm.group(1)}</span><span class="badge-q">Q</span><span class="q-ask">问：</span><span class="q-txt">{H.escape(qm.group(2))}</span>'
+            qhtml=f'<span class="qa-n">{qm.group(1)}</span><span class="q-ask">问：</span><span class="q-txt">{H.escape(qm.group(2))}</span>'
         else:
             qhtml=H.escape(qraw)
         ans=clean_html(qa['a'])
-        ans=re.sub(r'(<p[^>]*>)?(\s*)(答：)', r'\1\2<span class="badge-a">A</span><span class="a-lab">\3</span>', ans, count=1)
+        ans=re.sub(r'(<p[^>]*>)?(\s*)(答：)', r'\1\2<span class="a-lab">\3</span>', ans, count=1)
         inner+=f'<div class="item" id="q{num}"><div class="q">{qhtml}</div><div class="rtext">{ans}</div></div>'
 b+=toolbar('hcText')+f'<div class="glass clean kwable hide-sup" id="hcText">{inner}</div>'
 open('../texts-heidelberg.html','w').write(page('texts-heidelberg.html','海德堡要理问答 原文干净版',b,notes=[note,hc_intro,legend()]))
