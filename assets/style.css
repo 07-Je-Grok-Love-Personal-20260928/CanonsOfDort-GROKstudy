@@ -26,7 +26,7 @@
 *,*::before,*::after{box-sizing:border-box}
 html{font-size:var(--fs);-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--top) + 16px);background:var(--bg)}
 html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
-body{margin:0;font-family:var(--sans);color:var(--fg);background:transparent;line-height:1.9;letter-spacing:.015em;overflow-x:hidden;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;text-spacing-trim:normal;text-autospace:normal}
+body{margin:0;font-family:var(--sans);color:var(--fg);background:transparent;line-height:var(--lh,1.9);letter-spacing:var(--ls,.015em);overflow-x:hidden;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;text-spacing-trim:normal;text-autospace:normal}
 h1,h2,h3{line-height:1.32;letter-spacing:.01em}
 a{color:var(--t1);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:3px}
 img{max-width:100%;height:auto}
@@ -708,3 +708,209 @@ details[open] > summary::before{transform:rotate(90deg)}
 .dock-pop .pals,.pals{display:grid!important;grid-template-columns:repeat(5,1fr)!important;gap:6px!important;justify-items:center}
 .pal{padding:4px 2px}
 .pal i{width:26px;height:26px}
+
+/* =====================================================================
+   v8.0.0: 16 Curated Themes (Dawn Light Default), Unified Settings Panel,
+   12 Marking Systems x 12 Marking Palettes (clone-safe gradients),
+   Multi-Chapter Bible Popover Tabs, Focus Ruler & Faint 2-Dot Nav Dock
+   ===================================================================== */
+:root{--lh:1.9;--ls:.015em}
+html.no-prog .progress{display:none!important}
+
+/* --- 16 Curated Color Themes (12 Light + 4 Dark) --- */
+[data-pal=dawn]{--a1:#b45309;--a2:#1d4ed8;--a3:#0d9488;--bgL:#faf6ef;--bgD:#15120e;--s1:#b45309;--s2:#1d4ed8;--s3:#0d9488}
+[data-pal=parchment]{--a1:#9a3412;--a2:#7c2d12;--a3:#0f766e;--bgL:#f4ecd8;--bgD:#18130d;--s1:#9a3412;--s2:#7c2d12;--s3:#b45309}
+[data-pal=ivory]{--a1:#334155;--a2:#b91c1c;--a3:#0369a1;--bgL:#f9f8f3;--bgD:#111316;--s1:#334155;--s2:#b91c1c;--s3:#0369a1}
+[data-pal=celadon]{--a1:#0f766e;--a2:#0284c7;--a3:#059669;--bgL:#eef6f5;--bgD:#081617;--s1:#0f766e;--s2:#0284c7;--s3:#14b8a6}
+[data-pal=delft]{--a1:#1d4ed8;--a2:#0ea5e9;--a3:#6366f1;--bgL:#f2f6ff;--bgD:#071224;--s1:#1d4ed8;--s2:#0ea5e9;--s3:#6366f1}
+[data-pal=tulip]{--a1:#e11d48;--a2:#7c3aed;--a3:#f59e0b;--bgL:#fdf6fa;--bgD:#140b1f;--s1:#e11d48;--s2:#7c3aed;--s3:#0ea5e9}
+[data-pal=polder]{--a1:#059669;--a2:#65a30d;--a3:#0284c7;--bgL:#f1faf4;--bgD:#06140f;--s1:#059669;--s2:#65a30d;--s3:#0284c7}
+[data-pal=sakura]{--a1:#db2777;--a2:#a855f7;--a3:#f43f5e;--bgL:#fef4f8;--bgD:#1a0b16;--s1:#db2777;--s2:#a855f7;--s3:#f43f5e}
+[data-pal=lavender]{--a1:#7c3aed;--a2:#6366f1;--a3:#0ea5e9;--bgL:#f6f3ff;--bgD:#110d22;--s1:#7c3aed;--s2:#6366f1;--s3:#0ea5e9}
+[data-pal=amber]{--a1:#d97706;--a2:#e11d48;--a3:#0d9488;--bgL:#fff8ed;--bgD:#171008;--s1:#d97706;--s2:#e11d48;--s3:#f59e0b}
+[data-pal=forest]{--a1:#047857;--a2:#ca8a04;--a3:#0d9488;--bgL:#eef8f1;--bgD:#071610;--s1:#047857;--s2:#ca8a04;--s3:#0d9488}
+[data-pal=morandi]{--a1:#6b5b7b;--a2:#4a6b82;--a3:#8b6f5c;--bgL:#f3f2f0;--bgD:#16161a;--s1:#6b5b7b;--s2:#4a6b82;--s3:#8b6f5c}
+[data-pal=midnight]{--a1:#3b82f6;--a2:#8b5cf6;--a3:#f59e0b;--bgL:#f1f5fe;--bgD:#0b1120;--s1:#3b82f6;--s2:#8b5cf6;--s3:#06b6d4}
+[data-pal=rembrandt]{--a1:#d97706;--a2:#e11d48;--a3:#eab308;--bgL:#fbf6ec;--bgD:#150f09;--s1:#d97706;--s2:#e11d48;--s3:#eab308}
+[data-pal=obsidian]{--a1:#06b6d4;--a2:#a855f7;--a3:#38bdf8;--bgL:#effafc;--bgD:#07151c;--s1:#06b6d4;--s2:#a855f7;--s3:#38bdf8}
+[data-pal=pine]{--a1:#10b981;--a2:#eab308;--a3:#14b8a6;--bgL:#eefaf4;--bgD:#071610;--s1:#10b981;--s2:#eab308;--s3:#14b8a6}
+
+/* --- Unified Top-Right Settings Panel (#cfgPop) --- */
+.cfg-pop{position:fixed;top:calc(var(--top) + 6px);right:10px;z-index:96;width:min(410px,calc(100vw - 16px));max-height:min(80vh,calc(100dvh - var(--top) - 18px));overflow-y:auto;overscroll-behavior:contain;padding:10px 12px 12px!important;border-radius:16px;background:var(--cardS);border:1px solid var(--line2);box-shadow:0 18px 50px rgba(0,0,0,.26)}
+.cfg-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:10px;padding:3px;border-radius:12px;background:color-mix(in srgb,var(--mix) 6%,transparent);border:1px solid var(--line)}
+.cfg-tab{font:700 .76rem/1.2 var(--sans);padding:6px 4px;border-radius:9px;border:0;background:transparent;color:var(--fg2);cursor:pointer;white-space:nowrap;transition:background-color .15s,color .15s}
+.cfg-tab:hover{color:var(--fg)}
+.cfg-tab.on{background:var(--a1);color:#fff}
+.cfg-pane{display:none}
+.cfg-pane.on{display:block}
+.cfg-sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px;font-size:.8rem}
+.th-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.th-btn{display:flex;align-items:center;gap:7px;padding:7px 9px;border-radius:11px;border:1.5px solid transparent;cursor:pointer;text-align:left;font:700 .8rem/1.25 var(--sans);transition:transform .14s,box-shadow .14s}
+.th-btn:hover{transform:translateY(-1px)}
+.th-btn.on{box-shadow:0 0 0 2px var(--a1);border-color:var(--a1)!important}
+.th-dot{width:14px;height:14px;border-radius:50%;flex:0 0 auto;border:1px solid rgba(128,128,128,.25)}
+.th-nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mkp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.mkp-btn{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:6px 7px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer;font:600 .74rem/1.2 var(--sans);transition:border-color .14s,background-color .14s}
+.mkp-btn:hover{border-color:var(--a1)}
+.mkp-btn.on{border-color:var(--a1);background:color-mix(in srgb,var(--a1) 14%,transparent);color:var(--t1);font-weight:800}
+.mkp-sw{display:flex;gap:3px}
+.mkp-sw i{display:inline-block;width:10px;height:10px;border-radius:50%}
+.bsrc-list{display:grid;grid-template-columns:1fr;gap:5px}
+.bsrc-btn{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-radius:11px;border:1px solid var(--line);background:var(--card);color:var(--fg);text-align:left;cursor:pointer;font:inherit;transition:border-color .14s,background-color .14s}
+.bsrc-btn b{font-size:.82rem;line-height:1.3}
+.bsrc-btn small{font-size:.73rem;color:var(--muted);line-height:1.35}
+.bsrc-btn:hover{border-color:var(--a1)}
+.bsrc-btn.on{border-color:var(--a1);background:color-mix(in srgb,var(--a1) 13%,transparent);box-shadow:inset 3px 0 0 var(--a1)}
+.aids-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.aids-grid .tb{justify-content:center;font-size:.78rem;padding:7px 8px}
+
+/* --- Multi-Chapter Tabs inside #refPop --- */
+.ref-tabs{display:flex;flex-wrap:wrap;gap:5px;padding:0 0 8px;margin-bottom:8px;border-bottom:1px solid var(--line)}
+.ref-tab{font:700 .76rem/1.2 var(--sans);padding:4px 9px;border-radius:999px;border:1px solid var(--line2);background:var(--card);color:var(--fg2);cursor:pointer}
+.ref-tab.on{background:var(--a1);color:#fff;border-color:var(--a1)}
+.ref-ch .ref-v{margin:0 0 6px;line-height:1.78}
+.ref-ch .ref-v b{color:var(--t1);font-size:.82em;margin-right:4px}
+
+/* --- Faint, Refined, Semi-Transparent Bottom-Right 2-Dot Nav Dock --- */
+.dock-fab{width:32px!important;height:40px!important;opacity:.42;transition:opacity .2s,transform .2s}
+.dock-fab:hover,.dock-fab[aria-expanded="true"]{opacity:.96}
+.dock-pop.dock-mini{display:flex;flex-direction:column;gap:5px;padding:6px!important;width:auto!important;min-width:0!important;border-radius:999px!important;right:0;bottom:48px}
+.dock-pop.dock-mini[hidden]{display:none!important}
+.dock-pop.dock-mini button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--fg);font-size:.92rem;cursor:pointer;display:grid;place-items:center;transition:background-color .15s,color .15s}
+.dock-pop.dock-mini button:hover{background:color-mix(in srgb,var(--a1) 16%,transparent);color:var(--t1)}
+
+/* --- Focus Reading Ruler --- */
+.focus-ruler{position:fixed;left:0;right:0;top:38vh;height:3.2em;pointer-events:none;z-index:35;background:color-mix(in srgb,var(--a1) 8%,transparent);border-top:1.5px solid color-mix(in srgb,var(--a1) 30%,transparent);border-bottom:1.5px solid color-mix(in srgb,var(--a1) 30%,transparent);transition:top .08s linear}
+.focus-ruler[hidden]{display:none!important}
+
+/* --- 12 Independent Marking Color Palettes (--mk-core, --mk-cov, --mk-logic, --mk-struct, --mk-warn, --mk-pastor) --- */
+:root,[data-mkpal=reformed]{--mk-core:#be123c;--mk-cov:#0369a1;--mk-logic:#6d28d9;--mk-struct:#b45309;--mk-warn:#c2410c;--mk-pastor:#047857}
+[data-mkpal=forest]{--mk-core:#047857;--mk-cov:#0f766e;--mk-logic:#4d7c0f;--mk-struct:#a16207;--mk-warn:#b91c1c;--mk-pastor:#15803d}
+[data-mkpal=warm]{--mk-core:#b45309;--mk-cov:#9a3412;--mk-logic:#7c2d12;--mk-struct:#a16207;--mk-warn:#be123c;--mk-pastor:#0f766e}
+[data-mkpal=jewel]{--mk-core:#7e22ce;--mk-cov:#1d4ed8;--mk-logic:#be185d;--mk-struct:#0f766e;--mk-warn:#b91c1c;--mk-pastor:#047857}
+[data-mkpal=ink]{--mk-core:#1e293b;--mk-cov:#334155;--mk-logic:#475569;--mk-struct:#64748b;--mk-warn:#991b1b;--mk-pastor:#065f46}
+[data-mkpal=tulip]{--mk-core:#e11d48;--mk-cov:#7c3aed;--mk-logic:#db2777;--mk-struct:#d97706;--mk-warn:#ea580c;--mk-pastor:#059669}
+[data-mkpal=delft]{--mk-core:#1d4ed8;--mk-cov:#0284c7;--mk-logic:#4f46e5;--mk-struct:#0d9488;--mk-warn:#c2410c;--mk-pastor:#047857}
+[data-mkpal=rembrandt]{--mk-core:#a16207;--mk-cov:#9a3412;--mk-logic:#7c2d12;--mk-struct:#854d0e;--mk-warn:#9f1239;--mk-pastor:#15803d}
+[data-mkpal=rubric]{--mk-core:#b91c1c;--mk-cov:#1e3a8a;--mk-logic:#92400e;--mk-struct:#78350f;--mk-warn:#9f1239;--mk-pastor:#065f46}
+[data-mkpal=ocean]{--mk-core:#0369a1;--mk-cov:#0891b2;--mk-logic:#1d4ed8;--mk-struct:#0f766e;--mk-warn:#b45309;--mk-pastor:#059669}
+[data-mkpal=morandi]{--mk-core:#9d4e66;--mk-cov:#4a6b82;--mk-logic:#7a6a58;--mk-struct:#8b6f5c;--mk-warn:#a65e4e;--mk-pastor:#4f7a65}
+[data-mkpal=flash]{--mk-core:#dc2626;--mk-cov:#2563eb;--mk-logic:#9333ea;--mk-struct:#d97706;--mk-warn:#ea580c;--mk-pastor:#16a34a}
+
+/* Dark theme automatic contrast brightening for all 12 marking palettes */
+[data-theme=dark]{
+  --mk-c-t:color-mix(in oklab,var(--mk-core) 45%,#fff);
+  --mk-v-t:color-mix(in oklab,var(--mk-cov) 45%,#fff);
+  --mk-l-t:color-mix(in oklab,var(--mk-logic) 42%,#fff);
+  --mk-s-t:color-mix(in oklab,var(--mk-struct) 45%,#fff);
+  --mk-w-t:color-mix(in oklab,var(--mk-warn) 45%,#fff);
+  --mk-p-t:color-mix(in oklab,var(--mk-pastor) 45%,#fff);
+}
+[data-theme=light]{
+  --mk-c-t:color-mix(in oklab,var(--mk-core) 82%,#000);
+  --mk-v-t:color-mix(in oklab,var(--mk-cov) 82%,#000);
+  --mk-l-t:color-mix(in oklab,var(--mk-logic) 82%,#000);
+  --mk-s-t:color-mix(in oklab,var(--mk-struct) 82%,#000);
+  --mk-w-t:color-mix(in oklab,var(--mk-warn) 82%,#000);
+  --mk-p-t:color-mix(in oklab,var(--mk-pastor) 82%,#000);
+}
+
+/* --- Clone-Safe Horizontal Gradient Foundation for ALL 12 Marking Systems (no cross-line cutoff!) --- */
+.sem{-webkit-box-decoration-break:clone;box-decoration-break:clone;border-radius:3px;transition:background .15s,color .15s}
+
+/* 1. pastel — 清雅荧光 */
+[data-mkstyle=pastel] .s-core{background:linear-gradient(to bottom,transparent 10%,color-mix(in srgb,var(--mk-core) 16%,transparent) 10%,color-mix(in srgb,var(--mk-core) 16%,transparent) 92%,transparent 92%);color:var(--mk-c-t);font-weight:700;padding:0 3px}
+[data-mkstyle=pastel] .s-cov{background:linear-gradient(to bottom,transparent 10%,color-mix(in srgb,var(--mk-cov) 15%,transparent) 10%,color-mix(in srgb,var(--mk-cov) 15%,transparent) 92%,transparent 92%);color:var(--mk-v-t);font-weight:600;padding:0 3px}
+[data-mkstyle=pastel] .s-logic{background:linear-gradient(to bottom,transparent 18%,color-mix(in srgb,var(--mk-logic) 14%,transparent) 18%,color-mix(in srgb,var(--mk-logic) 14%,transparent) 92%,transparent 92%);color:var(--mk-l-t);font-weight:600;padding:0 2px}
+[data-mkstyle=pastel] .s-struct{background:linear-gradient(to bottom,transparent 18%,color-mix(in srgb,var(--mk-struct) 15%,transparent) 18%,color-mix(in srgb,var(--mk-struct) 15%,transparent) 92%,transparent 92%);color:var(--mk-s-t);font-weight:700;padding:0 2px}
+[data-mkstyle=pastel] .s-warn{background:linear-gradient(to bottom,transparent 14%,color-mix(in srgb,var(--mk-warn) 15%,transparent) 14%,color-mix(in srgb,var(--mk-warn) 15%,transparent) 92%,transparent 92%);color:var(--mk-w-t);padding:0 3px}
+[data-mkstyle=pastel] .s-pastor{background:linear-gradient(to bottom,transparent 10%,color-mix(in srgb,var(--mk-pastor) 15%,transparent) 10%,color-mix(in srgb,var(--mk-pastor) 15%,transparent) 92%,transparent 92%);color:var(--mk-p-t);font-weight:600;padding:0 3px}
+
+/* 2. ink — 神学彩墨 */
+[data-mkstyle=ink] .s-core{color:var(--mk-c-t);font-weight:800;border-bottom:2px solid var(--mk-core)}
+[data-mkstyle=ink] .s-cov{color:var(--mk-v-t);font-weight:700;border-bottom:1.5px solid var(--mk-cov)}
+[data-mkstyle=ink] .s-logic{color:var(--mk-l-t);font-weight:700}
+[data-mkstyle=ink] .s-struct{color:var(--mk-s-t);font-weight:700;border-bottom:1.5px dotted var(--mk-struct)}
+[data-mkstyle=ink] .s-warn{color:var(--mk-w-t);font-weight:600;text-decoration:underline dashed var(--mk-warn);text-underline-offset:3px}
+[data-mkstyle=ink] .s-pastor{color:var(--mk-p-t);font-weight:700}
+
+/* 3. pill — 结构胶囊 */
+[data-mkstyle=pill] .s-core{background:color-mix(in srgb,var(--mk-core) 16%,transparent);color:var(--mk-c-t);font-weight:800;padding:1px 6px;border-radius:999px;border:1px solid color-mix(in srgb,var(--mk-core) 36%,transparent)}
+[data-mkstyle=pill] .s-cov{background:color-mix(in srgb,var(--mk-cov) 14%,transparent);color:var(--mk-v-t);font-weight:700;padding:1px 6px;border-radius:999px}
+[data-mkstyle=pill] .s-logic{background:color-mix(in srgb,var(--mk-logic) 14%,transparent);color:var(--mk-l-t);font-weight:700;padding:0 5px;border-radius:6px}
+[data-mkstyle=pill] .s-struct{background:color-mix(in srgb,var(--mk-struct) 18%,transparent);color:var(--mk-s-t);font-weight:800;padding:0 5px;border-radius:6px}
+[data-mkstyle=pill] .s-warn{background:color-mix(in srgb,var(--mk-warn) 14%,transparent);color:var(--mk-w-t);padding:1px 5px;border-radius:6px;border:1px dashed color-mix(in srgb,var(--mk-warn) 45%,transparent)}
+[data-mkstyle=pill] .s-pastor{background:color-mix(in srgb,var(--mk-pastor) 15%,transparent);color:var(--mk-p-t);font-weight:700;padding:1px 6px;border-radius:999px}
+
+/* 4. editorial — 双色底纹 */
+[data-mkstyle=editorial] .s-core{border-left:3px solid var(--mk-core);background:linear-gradient(to bottom,color-mix(in srgb,var(--mk-core) 13%,transparent),color-mix(in srgb,var(--mk-core) 13%,transparent));color:var(--mk-c-t);font-weight:800;padding:0 5px 0 4px}
+[data-mkstyle=editorial] .s-cov{border-left:2.5px solid var(--mk-cov);background:linear-gradient(to bottom,color-mix(in srgb,var(--mk-cov) 11%,transparent),color-mix(in srgb,var(--mk-cov) 11%,transparent));color:var(--mk-v-t);font-weight:700;padding:0 4px}
+[data-mkstyle=editorial] .s-logic{color:var(--mk-l-t);font-weight:700;background:linear-gradient(to bottom,transparent 65%,color-mix(in srgb,var(--mk-logic) 24%,transparent) 65%)}
+[data-mkstyle=editorial] .s-struct{color:var(--mk-s-t);font-weight:800;border-bottom:2px double var(--mk-struct)}
+[data-mkstyle=editorial] .s-warn{border-left:2.5px solid var(--mk-warn);color:var(--mk-w-t);padding-left:3px}
+[data-mkstyle=editorial] .s-pastor{background:linear-gradient(to bottom,transparent 58%,color-mix(in srgb,var(--mk-pastor) 22%,transparent) 58%);color:var(--mk-p-t);font-weight:600;padding:0 2px}
+
+/* 5. pen — 手账划线 */
+[data-mkstyle=pen] .s-core{text-decoration:underline solid var(--mk-core) 2.2px;text-underline-offset:4px;font-weight:700}
+[data-mkstyle=pen] .s-cov{text-decoration:underline double var(--mk-cov) 1.5px;text-underline-offset:4px}
+[data-mkstyle=pen] .s-logic{text-decoration:underline dotted var(--mk-logic) 2px;text-underline-offset:4px;font-weight:600}
+[data-mkstyle=pen] .s-struct{text-decoration:underline solid var(--mk-struct) 2px;text-underline-offset:4px;font-weight:700}
+[data-mkstyle=pen] .s-warn{text-decoration:underline wavy var(--mk-warn) 1.6px;text-underline-offset:4px;color:var(--mk-w-t)}
+[data-mkstyle=pen] .s-pastor{text-decoration:underline dashed var(--mk-pastor) 1.8px;text-underline-offset:4px}
+
+/* 6. typo — 层级缩放 */
+[data-mkstyle=typo] .s-core{font-size:1.08em;font-weight:800;color:var(--mk-c-t);letter-spacing:.02em}
+[data-mkstyle=typo] .s-cov{font-size:1.04em;font-weight:700;color:var(--mk-v-t)}
+[data-mkstyle=typo] .s-logic{font-size:.9em;font-weight:800;color:var(--mk-l-t);padding:0 3px;border:1px solid color-mix(in srgb,var(--mk-logic) 35%,transparent);border-radius:4px}
+[data-mkstyle=typo] .s-struct{font-size:.92em;font-weight:800;color:var(--mk-s-t)}
+[data-mkstyle=typo] .s-warn{font-style:italic;font-weight:700;color:var(--mk-w-t)}
+[data-mkstyle=typo] .s-pastor{font-family:var(--serif);font-weight:700;color:var(--mk-p-t)}
+
+/* 7. morandi — 日系莫兰迪 */
+[data-mkstyle=morandi] .s-core{background:linear-gradient(to bottom,transparent 14%,color-mix(in srgb,var(--mk-core) 14%,rgba(148,163,184,.18)) 14%,color-mix(in srgb,var(--mk-core) 14%,rgba(148,163,184,.18)) 92%,transparent 92%);color:var(--mk-c-t);font-weight:700;padding:0 4px}
+[data-mkstyle=morandi] .s-cov{background:linear-gradient(to bottom,transparent 14%,color-mix(in srgb,var(--mk-cov) 13%,rgba(148,163,184,.16)) 14%,color-mix(in srgb,var(--mk-cov) 13%,rgba(148,163,184,.16)) 92%,transparent 92%);color:var(--mk-v-t);padding:0 4px}
+[data-mkstyle=morandi] .s-logic{color:var(--mk-l-t);border-bottom:1.5px solid color-mix(in srgb,var(--mk-logic) 45%,transparent)}
+[data-mkstyle=morandi] .s-struct{color:var(--mk-s-t);font-weight:700}
+[data-mkstyle=morandi] .s-warn{color:var(--mk-w-t);border-bottom:1.5px dashed color-mix(in srgb,var(--mk-warn) 55%,transparent)}
+[data-mkstyle=morandi] .s-pastor{background:linear-gradient(to bottom,transparent 14%,color-mix(in srgb,var(--mk-pastor) 13%,rgba(148,163,184,.16)) 14%,color-mix(in srgb,var(--mk-pastor) 13%,rgba(148,163,184,.16)) 92%,transparent 92%);color:var(--mk-p-t);padding:0 4px}
+
+/* 8. flash — 高对比速背 */
+[data-mkstyle=flash] .s-core{background:var(--mk-core);color:#fff!important;font-weight:800;padding:1px 5px;border-radius:4px}
+[data-mkstyle=flash] .s-cov{background:var(--mk-cov);color:#fff!important;font-weight:700;padding:1px 5px;border-radius:4px}
+[data-mkstyle=flash] .s-logic{background:color-mix(in srgb,var(--mk-logic) 24%,transparent);color:var(--mk-l-t);font-weight:800;padding:0 4px;border-radius:4px}
+[data-mkstyle=flash] .s-struct{background:color-mix(in srgb,var(--mk-struct) 26%,transparent);color:var(--mk-s-t);font-weight:800;padding:0 4px;border-radius:4px}
+[data-mkstyle=flash] .s-warn{background:color-mix(in srgb,var(--mk-warn) 22%,transparent);color:var(--mk-w-t);font-weight:700;padding:0 4px;border-bottom:2px solid var(--mk-warn)}
+[data-mkstyle=flash] .s-pastor{background:color-mix(in srgb,var(--mk-pastor) 22%,transparent);color:var(--mk-p-t);font-weight:800;padding:0 4px;border-radius:4px}
+
+/* 9. rubric — 古卷朱批 */
+[data-mkstyle=rubric] .s-core{color:var(--mk-c-t);font-family:var(--serif);font-weight:800;border-bottom:1.5px solid var(--mk-core)}
+[data-mkstyle=rubric] .s-cov{color:var(--mk-v-t);font-family:var(--serif);font-weight:700}
+[data-mkstyle=rubric] .s-logic{color:var(--mk-l-t);font-weight:700;font-style:italic}
+[data-mkstyle=rubric] .s-struct{border:1px solid var(--mk-struct);color:var(--mk-s-t);padding:0 3px;border-radius:3px;font-size:.92em;font-weight:700}
+[data-mkstyle=rubric] .s-warn{color:var(--mk-w-t);text-decoration:underline wavy var(--mk-warn);text-underline-offset:3px}
+[data-mkstyle=rubric] .s-pastor{color:var(--mk-p-t);font-family:var(--serif);font-weight:700}
+
+/* 10. glow — 极简微光 */
+[data-mkstyle=glow] .s-core{background:linear-gradient(to bottom,transparent 58%,color-mix(in srgb,var(--mk-core) 26%,transparent) 58%,color-mix(in srgb,var(--mk-core) 26%,transparent) 95%,transparent 95%);font-weight:700;padding:0 2px}
+[data-mkstyle=glow] .s-cov{background:linear-gradient(to bottom,transparent 58%,color-mix(in srgb,var(--mk-cov) 24%,transparent) 58%,color-mix(in srgb,var(--mk-cov) 24%,transparent) 95%,transparent 95%);font-weight:600;padding:0 2px}
+[data-mkstyle=glow] .s-logic{border-bottom:2px solid color-mix(in srgb,var(--mk-logic) 55%,transparent);font-weight:700}
+[data-mkstyle=glow] .s-struct{border-bottom:2px solid color-mix(in srgb,var(--mk-struct) 55%,transparent);font-weight:600}
+[data-mkstyle=glow] .s-warn{background:linear-gradient(to bottom,transparent 58%,color-mix(in srgb,var(--mk-warn) 24%,transparent) 58%,color-mix(in srgb,var(--mk-warn) 24%,transparent) 95%,transparent 95%)}
+[data-mkstyle=glow] .s-pastor{background:linear-gradient(to bottom,transparent 58%,color-mix(in srgb,var(--mk-pastor) 24%,transparent) 58%,color-mix(in srgb,var(--mk-pastor) 24%,transparent) 95%,transparent 95%);font-weight:600;padding:0 2px}
+
+/* 11. sermon — 讲台大纲 */
+[data-mkstyle=sermon] .s-core{border:1.5px solid color-mix(in srgb,var(--mk-core) 55%,transparent);background:linear-gradient(to bottom,color-mix(in srgb,var(--mk-core) 10%,transparent),color-mix(in srgb,var(--mk-core) 10%,transparent));color:var(--mk-c-t);font-weight:800;padding:0 5px;border-radius:5px}
+[data-mkstyle=sermon] .s-cov{border-bottom:2px solid var(--mk-cov);color:var(--mk-v-t);font-weight:700;padding:0 2px}
+[data-mkstyle=sermon] .s-logic{color:var(--mk-l-t);font-weight:800}
+[data-mkstyle=sermon] .s-struct{background:var(--mk-struct);color:#fff!important;font-weight:800;padding:0 5px;border-radius:4px;font-size:.92em}
+[data-mkstyle=sermon] .s-warn{color:var(--mk-w-t);border-bottom:2px dotted var(--mk-warn);font-weight:600}
+[data-mkstyle=sermon] .s-pastor{border-left:3px solid var(--mk-pastor);padding-left:4px;color:var(--mk-p-t);font-weight:700}
+
+/* 12. underline — 线条秩序 */
+[data-mkstyle=underline] .s-core{border-bottom:2.5px solid var(--mk-core);font-weight:700}
+[data-mkstyle=underline] .s-cov{border-bottom:2px solid var(--mk-cov)}
+[data-mkstyle=underline] .s-logic{border-bottom:1.5px dashed var(--mk-logic)}
+[data-mkstyle=underline] .s-struct{border-bottom:2px double var(--mk-struct);font-weight:700}
+[data-mkstyle=underline] .s-warn{border-bottom:2px dotted var(--mk-warn)}
+[data-mkstyle=underline] .s-pastor{border-bottom:2px solid var(--mk-pastor)}

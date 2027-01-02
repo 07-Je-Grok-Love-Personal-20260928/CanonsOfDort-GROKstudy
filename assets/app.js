@@ -13,7 +13,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('.pop'))pops.forEach(
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){pops.forEach(([,q])=>{const Q=$(q);if(Q)Q.hidden=true});const dp=$('#dockPop'),fb=$('#dockFab');if(dp){dp.hidden=true;fb&&fb.setAttribute('aria-expanded','false')}if(innerWidth<1100)root.classList.remove('toc-open')}});
 /* ---------- 2-dot launcher (themes + icon dock) ---------- */
 const fab=$('#dockFab'), dockPop=$('#dockPop');
-fab?.addEventListener('click',e=>{e.stopPropagation();if(!dockPop)return;closeNg();if(mkPop){mkPop.hidden=true;mkBtn?.setAttribute('aria-expanded','false')}pops.forEach(([,q])=>{const Q=$(q);if(Q)Q.hidden=true});const open=dockPop.hidden;dockPop.hidden=!open;fab.setAttribute('aria-expanded',open?'true':'false')});
+fab?.addEventListener('click',e=>{e.stopPropagation();if(!dockPop)return;closeNg();if(typeof closeCfg==='function')closeCfg();pops.forEach(([,q])=>{const Q=$(q);if(Q)Q.hidden=true});const open=dockPop.hidden;dockPop.hidden=!open;fab.setAttribute('aria-expanded',open?'true':'false')});
 document.addEventListener('click',e=>{if(!e.target.closest('.dock')){if(dockPop){dockPop.hidden=true;fab&&fab.setAttribute('aria-expanded','false')}}});
 $$('#dockPop [data-nav]').forEach(b=>b.addEventListener('click',()=>{
   const k=b.dataset.nav;
@@ -270,7 +270,7 @@ srchIn?.addEventListener('input',e=>runSrch(e.target.value));
 document.addEventListener('keydown',e=>{
   if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openSrch()}
   else if(e.key==='/'&&!/INPUT|TEXTAREA/.test(document.activeElement?.tagName||'')){e.preventDefault();openSrch()}
-  else if(e.key==='Escape'){closeSrch();closeLb();closeNg();if(mkPop)mkPop.hidden=true}
+  else if(e.key==='Escape'){closeSrch();closeLb();closeNg();if(typeof closeCfg==='function')closeCfg()}
 });
 
 /* ---------- v7.1.0: Bulletproof Portaled Topbar Dropdowns (HB v15-aligned, never clipped on mobile/Safari) ---------- */
@@ -301,7 +301,7 @@ function closeNg(except){
 }
 function openNg(g){
   closeNg(g);
-  if(mkPop){mkPop.hidden=true;mkBtn?.setAttribute('aria-expanded','false')}
+  if(typeof closeCfg==='function')closeCfg()
   if(dockPop){dockPop.hidden=true;fab?.setAttribute('aria-expanded','false')}
   const b=$('.ngb',g),d=ddMap.get(g);
   if(!b||!d)return;
@@ -337,33 +337,136 @@ function setTocLv(lv,save){
 lvBtns.forEach(b=>b.addEventListener('click',()=>setTocLv(+b.dataset.lv,true)));
 try{const savedLv=+localStorage.getItem('gs-toclv');if(savedLv)setTocLv(savedLv,false)}catch(e){}
 
-/* ---------- v7.0.0: 10+1 Marking Style Switcher (🖍️ & M key) ---------- */
-const mkBtn=$('#mkBtn'),mkPop=$('#mkPop'),mkOpts=$$('.mk-opt');
-const MK_ORDER=['pastel','ink','pill','editorial','pen','typo','morandi','flash','rubric','glow','off'];
+/* ---------- v8.0.0: Unified Top-Right Settings Panel (16 Themes, 12x12 Marking, 6 Bible Sources, Reading Aids) ---------- */
+const cfgBtn=$('#cfgBtn'),cfgPop=$('#cfgPop'),ruler=$('#focusRuler');
+const MK_ORDER=['pastel','ink','pill','editorial','pen','typo','morandi','flash','rubric','glow','sermon','underline','off'];
+const DARK_TH={midnight:1,rembrandt:1,obsidian:1,pine:1};
+
+function closeCfg(){
+  if(cfgPop){cfgPop.hidden=true;cfgBtn?.setAttribute('aria-expanded','false')}
+}
+function openCfg(){
+  closeNg();
+  if(dockPop){dockPop.hidden=true;fab?.setAttribute('aria-expanded','false')}
+  if(!cfgPop)return;
+  if(cfgPop.parentNode!==document.body)document.body.appendChild(cfgPop);
+  cfgPop.hidden=false;
+  cfgBtn?.setAttribute('aria-expanded','true');
+  syncCfgUI();
+}
+cfgBtn?.addEventListener('click',e=>{
+  e.stopPropagation();
+  if(!cfgPop)return;
+  cfgPop.hidden?openCfg():closeCfg();
+});
+document.addEventListener('click',e=>{
+  if(cfgPop&&!cfgPop.hidden&&!e.target.closest('#cfgPop,#cfgBtn'))closeCfg();
+});
+
+// Tabs inside #cfgPop
+$$('.cfg-tab').forEach(t=>t.addEventListener('click',()=>{
+  const k=t.dataset.ctab;
+  $$('.cfg-tab').forEach(x=>{const on=x===t;x.classList.toggle('on',on);x.setAttribute('aria-selected',String(on))});
+  $$('.cfg-pane').forEach(p=>p.classList.toggle('on',p.dataset.cpane===k));
+}));
+
+// 16 Curated Themes
+function setTheme(id,save){
+  const mode=DARK_TH[id]?'dark':'light';
+  root.dataset.pal=id;
+  root.dataset.theme=mode;
+  if(save){set('gs-pal',id);set('gs-theme',mode)}
+  $$('.th-btn').forEach(b=>b.classList.toggle('on',b.dataset.th===id));
+  document.dispatchEvent(new Event('gs-theme'));
+}
+$$('.th-btn').forEach(b=>b.addEventListener('click',()=>setTheme(b.dataset.th,true)));
+
+// 12+1 Marking Styles & 12 Marking Palettes
 function setMkStyle(st,save){
   if(!MK_ORDER.includes(st))st='pastel';
   root.dataset.mkstyle=st;
-  mkOpts.forEach(b=>b.classList.toggle('on',b.dataset.mk===st));
-  if(save)try{localStorage.setItem('gs-mkstyle',st)}catch(e){}
+  $$('.mk-opt').forEach(b=>b.classList.toggle('on',b.dataset.mk===st));
+  if(save)set('gs-mkstyle',st);
 }
-setMkStyle(root.dataset.mkstyle||'pastel',false);
-mkBtn?.addEventListener('click',e=>{
-  e.stopPropagation();
-  if(!mkPop)return;
-  closeNg();if(dockPop){dockPop.hidden=true;fab?.setAttribute('aria-expanded','false')}
-  const open=mkPop.hidden;
-  mkPop.hidden=!open;
-  mkBtn.setAttribute('aria-expanded',String(open));
-});
-mkOpts.forEach(b=>b.addEventListener('click',()=>{
-  setMkStyle(b.dataset.mk,true);
-  if(mkPop)mkPop.hidden=true;
-  mkBtn?.setAttribute('aria-expanded','false');
+function setMkPal(pl,save){
+  root.dataset.mkpal=pl||'reformed';
+  $$('.mkp-btn').forEach(b=>b.classList.toggle('on',b.dataset.mkp===root.dataset.mkpal));
+  if(save)set('gs-mkpal',root.dataset.mkpal);
+}
+$$('.mk-opt').forEach(b=>b.addEventListener('click',()=>setMkStyle(b.dataset.mk,true)));
+$$('.mkp-btn').forEach(b=>b.addEventListener('click',()=>setMkPal(b.dataset.mkp,true)));
+
+// 6 Bible Sources
+$$('.bsrc-btn').forEach(b=>b.addEventListener('click',()=>{
+  const id=b.dataset.bsrc;
+  set('gs-bsrc',id);
+  if(window.__setBibleSource)window.__setBibleSource(id);
+  $$('.bsrc-btn').forEach(x=>x.classList.toggle('on',x.dataset.bsrc===id));
 }));
-document.addEventListener('click',e=>{
-  if(mkPop&&!mkPop.hidden&&!e.target.closest('#mkPop,#mkBtn')){mkPop.hidden=true;mkBtn?.setAttribute('aria-expanded','false')}
+
+// Reading Aids (Line height, Letter spacing, Focus ruler, Progress bar, Recite all, Mem reset)
+$$('[data-lh]').forEach(b=>b.addEventListener('click',()=>{
+  root.style.setProperty('--lh',b.dataset.lh);set('gs-lh',b.dataset.lh);
+  $$('[data-lh]').forEach(x=>x.classList.toggle('on',x===b));
+}));
+$$('[data-ls]').forEach(b=>b.addEventListener('click',()=>{
+  root.style.setProperty('--ls',b.dataset.ls);set('gs-ls',b.dataset.ls);
+  $$('[data-ls]').forEach(x=>x.classList.toggle('on',x===b));
+}));
+function updateRuler(on){
+  root.classList.toggle('ruler-on',on);
+  if(ruler)ruler.hidden=!on;
+  $('#rulerBtn')?.classList.toggle('on',on);
+  set('gs-ruler',on?'1':'0');
+}
+$('#rulerBtn')?.addEventListener('click',()=>updateRuler(!root.classList.contains('ruler-on')));
+document.addEventListener('pointermove',e=>{
+  if(ruler&&!ruler.hidden)ruler.style.top=Math.max(56,Math.min(innerHeight-56,e.clientY-24))+'px';
+},{passive:true});
+
+$('#progBtn')?.addEventListener('click',()=>{
+  const off=root.classList.toggle('no-prog');
+  set('gs-prog',off?'0':'1');
+  $('#progBtn')?.classList.toggle('on',!off);
 });
+$('#reciteAllBtn')?.addEventListener('click',()=>{
+  const m=$('main');if(!m)return;
+  const on=m.classList.toggle('recite');
+  $('#reciteAllBtn')?.classList.toggle('on',on);
+});
+function refreshMemCnt(){
+  let n=0;try{const d=JSON.parse(get('gs-mem','{}'));n=Object.values(d).filter(Boolean).length}catch(e){}
+  const el=$('#memCnt');if(el)el.textContent=String(n);
+}
+$('#memResetBtn')?.addEventListener('click',()=>{
+  set('gs-mem','{}');
+  $$('.memBtn.on').forEach(b=>{b.classList.remove('on');b.textContent='☆ 已背'});
+  refreshMemCnt();
+});
+document.addEventListener('click',e=>{if(e.target.closest('.memBtn'))setTimeout(refreshMemCnt,30)});
+
+function syncCfgUI(){
+  $$('.th-btn').forEach(b=>b.classList.toggle('on',b.dataset.th===(root.dataset.pal||'dawn')));
+  $$('.mk-opt').forEach(b=>b.classList.toggle('on',b.dataset.mk===(root.dataset.mkstyle||'pastel')));
+  $$('.mkp-btn').forEach(b=>b.classList.toggle('on',b.dataset.mkp===(root.dataset.mkpal||'reformed')));
+  const bs=get('gs-bsrc','rcuv-local');
+  $$('.bsrc-btn').forEach(b=>b.classList.toggle('on',b.dataset.bsrc===bs));
+  const lh=get('gs-lh','1.9'),ls=get('gs-ls','0.015em');
+  $$('[data-lh]').forEach(b=>b.classList.toggle('on',b.dataset.lh===lh));
+  $$('[data-ls]').forEach(b=>b.classList.toggle('on',b.dataset.ls===ls));
+  const rOn=root.classList.contains('ruler-on');
+  if(ruler)ruler.hidden=!rOn;
+  $('#rulerBtn')?.classList.toggle('on',rOn);
+  $('#progBtn')?.classList.toggle('on',!root.classList.contains('no-prog'));
+  $('#smoothBtn')?.classList.toggle('on',!!window.__lenis);
+  $('#motionBtn')?.classList.toggle('on',!root.classList.contains('no-motion'));
+  refreshMemCnt();
+}
+syncCfgUI();
+
+// Keyboard shortcuts: M cycles marking styles, Esc closes settings
 document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){closeCfg();return}
   if(/INPUT|TEXTAREA/.test(document.activeElement?.tagName||''))return;
   if((e.key==='m'||e.key==='M')&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
     e.preventDefault();

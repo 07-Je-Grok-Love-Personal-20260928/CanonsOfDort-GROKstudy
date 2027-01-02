@@ -3,7 +3,7 @@ import json, re, os, hashlib, html as H
 from bs4 import BeautifulSoup, NavigableString
 from bible import linkify_html
 SRC='data/'
-VERSION='v7.1.0'; DATE='2027-01-01'
+VERSION='v8.0.0'; DATE='2027-01-01'
 CCI='https://ccifellowship.org'
 NAV_GROUPS=[
  ('①','🌷','多特',[
@@ -47,10 +47,52 @@ MK_STYLES=[
  ('flash','⚡','高对比速背','强视觉区分 · 适合快读速背'),
  ('rubric','📜','古卷朱批','改教古卷朱红 / 靛青 / 古铜批注'),
  ('glow','✨','极简微光','轻盈微光底晕 + 精致细线'),
+ ('sermon','🎙️','讲台大纲','讲道提纲式重点框与引导线'),
+ ('underline','📏','线条秩序','纯几何彩色线条 · 零底色干扰'),
  ('off','🧽','纯净无标','关闭语义标记 · 回归纯净阅读'),
 ]
+MK_PALS=[
+ ('reformed','改革宗经典','#be123c','#0369a1','#6d28d9','#047857'),
+ ('forest','清新森系','#047857','#0f766e','#b45309','#15803d'),
+ ('warm','暖阳书卷','#b45309','#c2410c','#9f1239','#0f766e'),
+ ('jewel','宝石典雅','#7e22ce','#1d4ed8','#be185d','#047857'),
+ ('ink','极简雅墨','#1e293b','#334155','#475569','#0f172a'),
+ ('tulip','郁金香玫瑰','#e11d48','#7c3aed','#db2777','#059669'),
+ ('delft','代尔夫特青蓝','#1d4ed8','#0284c7','#4f46e5','#0d9488'),
+ ('rembrandt','伦勃朗暖金','#a16207','#9a3412','#7c2d12','#15803d'),
+ ('rubric','古卷朱砂','#b91c1c','#1e3a8a','#92400e','#065f46'),
+ ('ocean','海洋碧波','#0369a1','#0891b2','#1d4ed8','#059669'),
+ ('morandi','莫兰迪柔雾','#9d4e66','#4a6b82','#7a6a58','#4f7a65'),
+ ('flash','高对比速记','#dc2626','#2563eb','#9333ea','#16a34a'),
+]
+# 16 Refined Color Themes (12 Light + 4 Dark), default = dawn (晨曦米白)
+THEMES=[
+ ('dawn','light','🌅','晨曦米白','#faf6ef','#1f2433','#b45309','#1d4ed8'),
+ ('parchment','light','📜','羊皮纸','#f4ecd8','#2c241b','#9a3412','#7c2d12'),
+ ('ivory','light','🕊️','象牙宣纸','#f9f8f3','#1f2328','#334155','#b91c1c'),
+ ('celadon','light','🏺','瓷青雅韵','#eef6f5','#182b2c','#0f766e','#0284c7'),
+ ('delft','light','💙','代尔夫特蓝','#f2f6ff','#16223d','#1d4ed8','#0ea5e9'),
+ ('tulip','light','🌷','郁金香粉','#fdf6fa','#251828','#e11d48','#7c3aed'),
+ ('polder','light','🌿','圩田青岚','#f1faf4','#162920','#059669','#65a30d'),
+ ('sakura','light','🌸','樱花云霞','#fef4f8','#2b1a24','#db2777','#a855f7'),
+ ('lavender','light','💜','薰衣草雾','#f6f3ff','#1f1b33','#7c3aed','#6366f1'),
+ ('amber','light','☀️','暖阳琥珀','#fff8ed','#2b2014','#d97706','#e11d48'),
+ ('forest','light','🌲','翡翠松风','#eef8f1','#14281d','#047857','#ca8a04'),
+ ('morandi','light','🎨','莫兰迪雅灰','#f3f2f0','#27272a','#6b5b7b','#4a6b82'),
+ ('midnight','dark','🌌','深夜墨蓝','#0b1120','#e8edf7','#60a5fa','#a78bfa'),
+ ('rembrandt','dark','🕯️','伦勃朗金夜','#150f09','#f3eadc','#f59e0b','#fb7185'),
+ ('obsidian','dark','🌠','黑曜极光','#07151c','#e5f3f7','#22d3ee','#a855f7'),
+ ('pine','dark','🌙','墨林静夜','#071610','#e5f4ec','#34d399','#facc15'),
+]
+BIBLE_SOURCES=[
+ ('rcuv-local','和合本修订版 2010（本地离线主源 · 默认）','零延迟离线直出，覆盖单节/单章/多章'),
+ ('fhl-rcuv','信望爱 FHL · 和合本修订版 2010（在线）','实时拉取 FHL rcuv，超时自动回退本地'),
+ ('fhl-unv','信望爱 FHL · 传统和合本 CUV（在线）','对照 1919 传统和合本，自动回退本地'),
+ ('fhl-tcv','信望爱 FHL · 现代中文译本 TCV（在线）','白话意译对照，自动回退本地'),
+ ('bolls-cuvs','Bolls.life · 和合本简体 CUVS（在线）','全球 CDN 备用源，自动回退本地'),
+ ('fhl-lcc','信望爱 FHL · 吕振中译本（在线）','贴近原文直译对照，自动回退本地'),
+]
 PAGES=[(f,ic,t) for _,_,_,items in NAV_GROUPS for _,f,ic,t,_ in items]
-PALS=[('tulip','郁金香','#e11d48','#7c3aed'),('delft','代尔夫特蓝','#1d4ed8','#38bdf8'),('rembrandt','伦勃朗金','#b45309','#fbbf24'),('polder','圩田翠绿','#059669','#84cc16'),('ink','水墨朱砂','#b91c1c','#64748b'),('aurora','极光青紫','#0891b2','#8b5cf6'),('grape','葡萄紫金','#7e22ce','#f59e0b'),('sakura','樱花粉霞','#db2777','#a855f7'),('ember','暮光琥珀','#ea580c','#f43f5e'),('forest','翡翠森林','#047857','#eab308')]
 def load(k): return json.load(open(SRC+f'src_{k}.json'))
 def clean_html(h):
     """keep source text verbatim; only make links absolute and strip attributes"""
@@ -259,7 +301,7 @@ def page(fname,title,body,extra_js='',map_=False,desc='多特信经深度研读 
     body=body+sources_footer(notes, src_open)
     has_refs='data-ref=' in body
     REFPOP='''<div id="refPop" class="ref-pop" hidden role="dialog" aria-modal="false" aria-label="经文">
-  <div class="ref-pop-h"><b id="refPopLab"></b><small>和合本修订版 2010</small><button type="button" class="ib sm" id="refPopX" aria-label="关闭">✕</button></div>
+  <div class="ref-pop-h"><b id="refPopLab"></b><small id="refPopSrc">和合本修订版 2010</small><button type="button" class="ib sm" id="refPopX" aria-label="关闭">✕</button></div>
   <div class="ref-pop-b" id="refPopBody"></div>
 </div>''' if has_refs else ''
     BIBLE_JS='<script src="assets/bible.js" defer></script>' if has_refs else ''
@@ -280,12 +322,20 @@ def page(fname,title,body,extra_js='',map_=False,desc='多特信经深度研读 
         pl=''.join(f'<a{" class=on" if f==fname else ""} href="{f}"><span class="pn">{pn}</span><span>{ic} {t}</span></a>' for pn,f,ic,t,_ in items)
         toc_pages_parts.append(f'<div class="tpg"><b class="tpgh">{gn} {gi} {gt}</b>{pl}</div>')
     toc_pages=''.join(toc_pages_parts)
-    pals=''.join(f'<button class="pal" data-pal="{k}" title="{n}" style="--p1:{a};--p2:{b}" aria-label="{n}"><i></i></button>' for k,n,a,b in PALS)
-    return f'''<!doctype html><html lang="zh-Hans" data-theme="dark" data-pal="tulip" data-mkstyle="pastel"><head><meta charset="utf-8">
+    theme_btns=''.join(
+        f'<button type="button" class="th-btn" data-th="{tid}" data-mode="{md}" style="background:{bg};color:{fg};border-color:{a1}55" title="{nm}">'
+        f'<span class="th-dot" style="background:linear-gradient(135deg,{a1},{a2})"></span>'
+        f'<span class="th-nm">{ic} {nm}</span></button>'
+        for tid,md,ic,nm,bg,fg,a1,a2 in THEMES
+    )
+    mk_style_btns=''.join(f'<button type="button" class="mk-opt" data-mk="{k}"><span class="mko-i">{ic}</span><span><b>{nm}</b><small>{ds}</small></span></button>' for k,ic,nm,ds in MK_STYLES)
+    mk_pal_btns=''.join(f'<button type="button" class="mkp-btn" data-mkp="{k}" title="{nm}"><span class="mkp-sw"><i style="background:{c1}"></i><i style="background:{c2}"></i><i style="background:{c3}"></i><i style="background:{c4}"></i></span><span>{nm}</span></button>' for k,nm,c1,c2,c3,c4 in MK_PALS)
+    bsrc_btns=''.join(f'<button type="button" class="bsrc-btn" data-bsrc="{bid}"><b>{nm}</b><small>{ds}</small></button>' for bid,nm,ds in BIBLE_SOURCES)
+    return f'''<!doctype html><html lang="zh-Hans" data-theme="light" data-pal="dawn" data-mkstyle="pastel" data-mkpal="reformed"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>{title} · 多特信经 GROKstudy</title><meta name="description" content="{desc}"><meta name="color-scheme" content="dark light">
+<title>{title} · 多特信经 GROKstudy</title><meta name="description" content="{desc}"><meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌷</text></svg>">
-<script>(function(){{var d=document.documentElement,s=localStorage;d.classList.add('js');try{{d.dataset.theme=s.getItem('gs-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');d.dataset.pal=s.getItem('gs-pal')||'tulip';d.dataset.mkstyle=s.getItem('gs-mkstyle')||'pastel';var f=s.getItem('gs-fs');if(f)d.style.setProperty('--fs',f+'px');if(innerWidth>=1100&&s.getItem('gs-toc')!=='0')d.classList.add('toc-open');var tw=s.getItem('gs-tocw');if(tw)d.style.setProperty('--tocw',tw+'px');if(s.getItem('gs-motion')==='0')d.classList.add('no-motion')}}catch(e){{}}}})()</script>
+<script>(function(){{var d=document.documentElement,s=localStorage;d.classList.add('js');try{{var darks={{midnight:1,rembrandt:1,obsidian:1,pine:1}};var pal=s.getItem('gs-pal')||'dawn';d.dataset.pal=pal;d.dataset.theme=s.getItem('gs-theme')||(darks[pal]?'dark':'light');d.dataset.mkstyle=s.getItem('gs-mkstyle')||'pastel';d.dataset.mkpal=s.getItem('gs-mkpal')||'reformed';var f=s.getItem('gs-fs');if(f)d.style.setProperty('--fs',f+'px');var lh=s.getItem('gs-lh');if(lh)d.style.setProperty('--lh',lh);var ls=s.getItem('gs-ls');if(ls)d.style.setProperty('--ls',ls);if(s.getItem('gs-prog')==='0')d.classList.add('no-prog');if(s.getItem('gs-ruler')==='1')d.classList.add('ruler-on');if(innerWidth>=1100&&s.getItem('gs-toc')!=='0')d.classList.add('toc-open');var tw=s.getItem('gs-tocw');if(tw)d.style.setProperty('--tocw',tw+'px');if(s.getItem('gs-motion')==='0')d.classList.add('no-motion')}}catch(e){{}}}})()</script>
 <link rel="stylesheet" href="assets/style.css">
 {('<link rel="stylesheet" href="vendor/leaflet.css">\n<link rel="stylesheet" href="assets/maps.css">') if map_ else ''}
 <script src="assets/app.js" defer></script>
@@ -298,13 +348,49 @@ def page(fname,title,body,extra_js='',map_=False,desc='多特信经深度研读 
  <a class="brand" href="index.html" title="多特信经 · 五项总览" aria-label="多特信经首页"><span class="logo">🌷</span></a>
  <nav class="nav" aria-label="全站分组导航">{nav}</nav>
  <button class="ib" id="srchBtn" title="全站搜索 ( / )" aria-label="全站搜索">🔍</button>
- <button class="ib" id="mkBtn" title="切换标记体系 ( M )" aria-label="切换标记体系" aria-expanded="false">🖍️</button>
+ <button class="ib cfg-btn" id="cfgBtn" title="主题 · 标记 · 经文源 · 阅读辅助" aria-label="外观与阅读设置" aria-expanded="false">🎨</button>
 </header>
 <div class="progress"><i></i></div>
-<div class="pop mk-pop" id="mkPop" hidden role="dialog" aria-label="标记体系切换">
-  <div class="mk-pop-h"><b>🖍️ 标记体系 · 10 套风格一键切换</b><small class="muted">快捷键 M</small></div>
-  <div class="mk-opts">{''.join(f'<button type="button" class="mk-opt" data-mk="{k}"><span class="mko-i">{ic}</span><span><b>{nm}</b><small>{ds}</small></span></button>' for k,ic,nm,ds in MK_STYLES)}</div>
-  <div class="mk-leg tiny muted"><span><i class="sem s-core">核心</i></span><span><i class="sem s-cov">圣约</i></span><span><i class="sem s-logic">逻辑</i></span><span><i class="sem s-struct">结构</i></span><span><i class="sem s-warn">警诫</i></span><span><i class="sem s-pastor">牧养</i></span></div>
+<div class="focus-ruler" id="focusRuler" hidden aria-hidden="true"></div>
+<div class="pop cfg-pop" id="cfgPop" hidden role="dialog" aria-label="外观与阅读设置">
+  <div class="cfg-tabs" role="tablist" aria-label="设置分类">
+    <button type="button" class="cfg-tab on" data-ctab="themes" role="tab" aria-selected="true">🎨 主题 16</button>
+    <button type="button" class="cfg-tab" data-ctab="marks" role="tab" aria-selected="false">🖍️ 标记 12×12</button>
+    <button type="button" class="cfg-tab" data-ctab="bible" role="tab" aria-selected="false">📖 经文 6源</button>
+    <button type="button" class="cfg-tab" data-ctab="aids" role="tab" aria-selected="false">🛠️ 辅助</button>
+  </div>
+  <div class="cfg-pane on" data-cpane="themes">
+    <div class="cfg-sec-h"><b>16 套精选主题（默认晨曦米白）</b><small class="muted">12 浅色 · 4 深色</small></div>
+    <div class="th-grid">{theme_btns}</div>
+  </div>
+  <div class="cfg-pane" data-cpane="marks">
+    <div class="cfg-sec-h"><b>12 套语义标记体系 + 纯净无标</b><small class="muted">快捷键 M</small></div>
+    <div class="mk-opts">{mk_style_btns}</div>
+    <div class="cfg-sec-h" style="margin-top:10px"><b>12 套独立标记配色</b><small class="muted">与 12 体系自由组合</small></div>
+    <div class="mkp-grid">{mk_pal_btns}</div>
+    <div class="mk-leg tiny muted"><span><i class="sem s-core">核心</i></span><span><i class="sem s-cov">圣约</i></span><span><i class="sem s-logic">逻辑</i></span><span><i class="sem s-struct">结构</i></span><span><i class="sem s-warn">警诫</i></span><span><i class="sem s-pastor">牧养</i></span></div>
+  </div>
+  <div class="cfg-pane" data-cpane="bible">
+    <div class="cfg-sec-h"><b>6 个可切换圣经来源</b><small class="muted">超时自动回退本地 RCUV 2010</small></div>
+    <div class="bsrc-list">{bsrc_btns}</div>
+  </div>
+  <div class="cfg-pane" data-cpane="aids">
+    <div class="cfg-sec-h"><b>字号与排版</b></div>
+    <div class="seg"><button type="button" id="fsDn">A−</button><button type="button" id="fsRe">标准</button><button type="button" id="fsUp">A+</button></div>
+    <div class="cfg-sec-h" style="margin-top:8px"><b>行距</b></div>
+    <div class="seg"><button type="button" data-lh="1.68">紧凑</button><button type="button" data-lh="1.9">舒适</button><button type="button" data-lh="2.18">宽松</button></div>
+    <div class="cfg-sec-h" style="margin-top:8px"><b>字距</b></div>
+    <div class="seg"><button type="button" data-ls="0.015em">标准</button><button type="button" data-ls="0.045em">舒展</button></div>
+    <div class="cfg-sec-h" style="margin-top:8px"><b>阅读与背诵辅助</b></div>
+    <div class="aids-grid">
+      <button type="button" class="tb" id="rulerBtn">📏 专注阅读标尺</button>
+      <button type="button" class="tb" id="progBtn">📊 顶部进度条</button>
+      <button type="button" class="tb" id="reciteAllBtn">🙈 全页背诵遮盖</button>
+      <button type="button" class="tb" id="smoothBtn">🌊 丝滑滚动</button>
+      <button type="button" class="tb" id="motionBtn">🎞️ 浮动云动画</button>
+      <button type="button" class="tb" id="memResetBtn">🔄 重置已背 (<span id="memCnt">0</span>)</button>
+    </div>
+  </div>
 </div>
 <aside class="toc" id="toc" data-lenis-prevent><div class="toc-h"><b>📑 本页目录</b><button class="ib sm" id="tocClose" title="隐藏目录">✕</button></div>
 <div class="toclv" role="group" aria-label="目录展开层级"><span>展开到</span><button type="button" data-lv="1" aria-pressed="false" title="只看一级">1级</button><button type="button" data-lv="2" aria-pressed="false" title="展开到二级">2级</button><button type="button" data-lv="3" aria-pressed="false" title="展开到三级">3级</button><button type="button" data-lv="9" aria-pressed="false" title="全部展开">全部</button></div>
@@ -315,20 +401,14 @@ def page(fname,title,body,extra_js='',map_=False,desc='多特信经深度研读 
 <footer><div>🌷 <b>多特信经 GROKstudy</b> · <span class="ver-pill">{VERSION} · {DATE}</span> · <a href="#src-foot">说明与来源</a></div></footer>
 <button class="ib totop" title="回到顶部" aria-label="回到顶部">⬆</button>
 <div class="dock" id="dock">
-  <button type="button" class="dock-fab" id="dockFab" aria-label="导航与主题" aria-expanded="false"><i></i><i></i></button>
-  <div class="dock-pop" id="dockPop" hidden>
-    <div class="dock-row" role="toolbar" aria-label="页面导航">
-      <button type="button" data-nav="back" title="后退" aria-label="后退">◀</button>
-      <button type="button" data-nav="fwd" title="前进" aria-label="前进">▶</button>
-      <button type="button" data-nav="top" title="到顶部" aria-label="到顶部">⬆</button>
-      <button type="button" data-nav="bottom" title="到底部" aria-label="到底部">⬇</button>
-      <button type="button" data-nav="home" title="首页" aria-label="首页">⌂</button>
-      <button type="button" data-nav="toc" title="目录 显示/隐藏" aria-label="目录">☰</button>
-    </div>
-    <div class="pals">{pals}</div>
-    <div class="seg dock-modes"><button data-mode="light" title="亮色" aria-label="亮色">☀️</button><button data-mode="dark" title="暗色" aria-label="暗色">🌙</button></div>
-    <div class="seg"><button id="fsDn" title="减小字号">A−</button><button id="fsRe" title="默认字号">A</button><button id="fsUp" title="增大字号">A+</button></div>
-    <div class="seg"><button id="smoothBtn" title="丝滑滚动">🌊</button><button id="motionBtn" title="动画">🎞️</button></div>
+  <button type="button" class="dock-fab" id="dockFab" aria-label="快捷导航" aria-expanded="false" title="快捷导航"><i></i><i></i></button>
+  <div class="dock-pop dock-mini" id="dockPop" hidden role="toolbar" aria-label="页面快捷导航">
+    <button type="button" data-nav="back" title="后退" aria-label="后退">◀</button>
+    <button type="button" data-nav="fwd" title="前进" aria-label="前进">▶</button>
+    <button type="button" data-nav="top" title="到顶部" aria-label="到顶部">⬆</button>
+    <button type="button" data-nav="bottom" title="到底部" aria-label="到底部">⬇</button>
+    <button type="button" data-nav="home" title="首页" aria-label="首页">⌂</button>
+    <button type="button" data-nav="toc" title="目录 显示/隐藏" aria-label="目录">☰</button>
   </div>
 </div>
 {REFPOP}

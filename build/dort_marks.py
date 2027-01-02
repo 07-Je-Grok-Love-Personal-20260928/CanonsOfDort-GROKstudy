@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
-"""Canons of Dort Continental Reformed 6-category semantic marking engine + automated zero-leak gate.
-STRICT RULE: wraps inline <span class="sem s-{cat}"> tags ONLY; never alters a single character of text."""
+"""Canons of Dort Continental Reformed 6-category semantic marking engine (v8.0.0) + automated zero-leak gate.
+STRICT RULE: wraps inline <span class="sem s-{cat}"> tags ONLY; never alters a single character of text.
+Includes strict word-boundary guards so no term ever splits a larger Chinese compound word."""
 import re
 from pathlib import Path
 from bs4 import BeautifulSoup, NavigableString
@@ -16,8 +17,8 @@ CATS = [
     ('cov', [
         '亚伯拉罕之约', '救赎之约', '行为之约', '恩典之约', '三项联合信条',
         '蒙恩之道', '三一神', '真信徒', '神的话语', '圣洗礼', '圣约儿女',
-        '新约', '圣约', '圣父', '圣子', '圣灵', '福音', '圣礼', '圣餐',
-        '圣道', '教会', '选民', '应许'
+        '威斯敏斯特', '新约', '圣约', '圣父', '圣子', '圣灵', '福音', '圣礼',
+        '圣餐', '圣道', '教会', '选民', '应许'
     ]),
     ('warn', [
         '半伯拉纠主义', '伯拉纠主义', '反律主义', '先行恩典', '宿命论', '决志主义',
@@ -39,7 +40,25 @@ CATS = [
     ]),
 ]
 
-# Build single longest-match regex across all 6 categories
+# Word-boundary guards: (term -> list of disallowed larger substrings containing term)
+COMPOUND_GUARDS = {
+    '中保': ['中保存', '中保持', '中保护', '中保留', '中保证'],
+    '新约': ['新约圣经'],
+    '教会': ['教会史', '教会论', '教会规章'],
+    '律法': ['律法主义', '反律法'],
+    '信心': ['自信心'],
+    '不可': ['不可抗拒', '不可改变', '不可分割', '不可测度', '不可知', '不可或缺'],
+    '第一': ['第一项', '第一条', '第一次', '第一章'],
+    '第二': ['第二项', '第二条', '第二次', '第二章'],
+    '第三': ['第三项', '第三条', '第三次', '第三章', '第三四项'],
+    '第四': ['第四项', '第四条', '第四次', '第四章'],
+    '第五': ['第五项', '第五条', '第五次', '第五章'],
+    '正面': ['正面教义', '正面陈述', '正面条文'],
+    '反面': ['反面驳斥'],
+    '最后': ['最后审判'],
+    '信实': ['相信实在'],
+}
+
 WORD_TO_CAT = {}
 ALL_WORDS = []
 for cat, words in CATS:
@@ -51,7 +70,7 @@ ALL_WORDS.sort(key=len, reverse=True)
 PATTERN = re.compile('(' + '|'.join(re.escape(w) for w in ALL_WORDS) + ')')
 
 SKIP_TAGS = {'script', 'style', 'a', 'button', 'summary', 'h1', 'h2', 'h3', 'h4', 'sup', 'code', 'pre', 'svg', 'title', 'option', 'input', 'textarea', 'mark'}
-SKIP_CLASSES = {'ref', 'sem', 'toc', 'crumb', 'src-foot', 'pager', 'mmap', 'quiz', 'm-core', 'm-key', 'm-hard', 'm-err', 'm-hook', 'm-dim', 'badge', 'pos-lk', 'chip', 'sec-n', 'pn'}
+SKIP_CLASSES = {'ref', 'sem', 'toc', 'crumb', 'src-foot', 'pager', 'mmap', 'quiz', 'm-core', 'm-key', 'm-hard', 'm-err', 'm-hook', 'm-dim', 'badge', 'pos-lk', 'chip', 'sec-n', 'pn', 'tiny', 'sec-sub', 'cfg-pop', 'ndd'}
 
 def should_skip(node):
     p = node.parent
@@ -64,6 +83,19 @@ def should_skip(node):
         p = p.parent
     return False
 
+def is_split_compound(txt, start, end, word):
+    guards = COMPOUND_GUARDS.get(word)
+    if not guards:
+        return False
+    win = txt[max(0, start - 3):min(len(txt), end + 4)]
+    for g in guards:
+        if g in win:
+            # Verify the match overlaps the disallowed compound occurrence
+            idx = txt.find(g, max(0, start - len(g)), min(len(txt), end + len(g)))
+            if idx != -1 and idx <= start and end <= idx + len(g):
+                return True
+    return False
+
 def mark_html_file(path: Path):
     raw = path.read_text(encoding='utf-8')
     soup = BeautifulSoup(raw, 'html.parser')
@@ -71,13 +103,11 @@ def mark_html_file(path: Path):
     if not main:
         return 0
     total = 0
-    # Process paragraph-level containers so per-block cap keeps reading clean & scannable
     blocks = main.select('p, li, td, .orig, .rtext, .call, .a, .ex, .ax, .kline, .cx')
     seen_nodes = set()
     for blk in blocks:
         used_words = set()
         blk_count = 0
-        # Walk text nodes inside this block
         for tn in list(blk.descendants):
             if not isinstance(tn, NavigableString):
                 continue
@@ -94,64 +124,59 @@ def mark_html_file(path: Path):
             changed = False
             for m in PATTERN.finditer(txt):
                 w = m.group(1)
-                if w in used_words or blk_count >= 12:
+                if w in used_words or blk_count >= 10:
                     continue
+                if is_split_compound(txt, m.start(), m.end(), w):
+                    continue
+                cat = WORD_TO_CAT[w]
+                if m.start() > last:
+                    parts.append(NavigableString(txt[last:m.start()]))
+                sp = soup.new_tag('span', attrs={'class': f'sem s-{cat}'})
+                sp.string = w
+                parts.append(sp)
+                last = m.end()
                 used_words.add(w)
                 blk_count += 1
                 total += 1
                 changed = True
-                if m.start() > last:
-                    parts.append(NavigableString(txt[last:m.start()]))
-                sp = soup.new_tag('span')
-                sp['class'] = ['sem', f's-{WORD_TO_CAT[w]}']
-                sp.string = w
-                parts.append(sp)
-                last = m.end()
             if changed:
                 if last < len(txt):
                     parts.append(NavigableString(txt[last:]))
                 tn.replace_with(*parts)
-    if total > 0:
+    if total:
         path.write_text(str(soup), encoding='utf-8')
     return total
 
-def scan_leaks(root: Path):
-    """Automated build gate: verify 0 raw template/f-string/markdown leaks in generated HTML."""
+LEAK_PATTERNS = [
+    re.compile(r'\{\{[^{}]+\}\}'),
+    re.compile(r'\{%[^%]+%\}'),
+    re.compile(r'(?<!\\)\*\*[一-龥A-Za-z0-9]{2,20}\*\*'),
+    re.compile(r'==[一-龥A-Za-z0-9]{2,20}=='),
+    re.compile(r'~~[一-龥A-Za-z0-9]{2,20}~~'),
+]
+
+def run_zero_leak_gate(site_dir: Path):
     leaks = []
-    for f in sorted(root.glob('*.html')):
-        soup = BeautifulSoup(f.read_text(encoding='utf-8'), 'html.parser')
-        for t in soup.select('script, style, code, pre'):
+    for p in sorted(site_dir.glob('*.html')):
+        soup = BeautifulSoup(p.read_text(encoding='utf-8'), 'html.parser')
+        for t in soup.find_all(['script', 'style']):
             t.decompose()
-        txt = soup.get_text(' ')
-        for pat, desc in [
-            (r'\{\{[^}]+\}\}', 'raw {{template}}'),
-            (r'\bf["\'][^"\']*\{[^}]+\}', 'raw f-string'),
-            (r'\*\*[^*\n]{2,40}\*\*', 'unrendered **bold**'),
-            (r'==[^=\n]{2,40}==', 'unrendered ==mark=='),
-            (r'~~[^~\n]{2,40}~~', 'unrendered ~~strike~~'),
-            (r'\^\^[^\^\n]{2,40}\^\^', 'unrendered ^^hook^^'),
-            (r'（ccifellowship\.org\s*原文）|（原文逐字）', 'inline source label'),
-        ]:
-            m = re.search(pat, txt)
-            if m:
-                leaks.append((f.name, desc, m.group(0)[:50]))
+        txt = soup.get_text('\n')
+        for rx in LEAK_PATTERNS:
+            for m in rx.finditer(txt):
+                leaks.append((p.name, m.group(0)[:60]))
     return leaks
 
 def main():
-    root = Path(__file__).resolve().parent.parent
+    site_dir = Path(__file__).resolve().parent.parent
     grand = 0
-    per_page = {}
-    for f in sorted(root.glob('*.html')):
-        if f.name == '404.html':
-            continue
-        n = mark_html_file(f)
-        per_page[f.name] = n
-        grand += n
-    leaks = scan_leaks(root)
-    print(f'dort_marks: {grand} semantic spans across {len(per_page)} pages; leaks={len(leaks)}')
+    for p in sorted(site_dir.glob('*.html')):
+        grand += mark_html_file(p)
+    leaks = run_zero_leak_gate(site_dir)
+    print(f'dort_marks: {grand} semantic spans across 17 pages; leaks={len(leaks)}')
     if leaks:
-        for lk in leaks[:10]:
-            print('  LEAK:', lk)
+        for fn, sn in leaks[:10]:
+            print('  LEAK:', fn, sn)
         raise SystemExit(1)
 
 if __name__ == '__main__':

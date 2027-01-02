@@ -1,25 +1,26 @@
-# 🌷 CanonsOfDort-20270101-v7.1.0-GROKstudy
+# 🌷 CanonsOfDort-20270101-v8.0.0-GROKstudy
 
-**主题：多特信经（Canons of Dort）深度研读 · 时间：2027-01-01（UTC+8）· 版本：v7.1.0 · GROKstudy**
+**主题：多特信经（Canons of Dort）深度研读 · 时间：2027-01-01（UTC+8）· 版本：v8.0.0 · GROKstudy**
 
 响应式静态学习网站（v5.0.1 为 v5.0 的性能补丁版）：先从整本圣经与圣约神学看全局，再按**五项教义**逐条精读《多特信经》。v5.0 把来源与方法说明统一移到页底，为全部经文引用加上可离线使用的和合本修订版（2010）弹窗，并补强历史地理可视化与目录/主题启动器。
 
-## 🔗 在线访问（v7.1.0）
+## 🔗 在线访问（v8.0.0）
 
 | 平台 | 链接 |
 |---|---|
 | GitHub Pages | https://07-je-grok-love-personal-20260928.github.io/CanonsOfDort-GROKstudy/ |
-| Surge | https://canonsofdort-20270101-v7-1-0-grokstudy.surge.sh |
-| Netlify | https://canonsofdort-20270101-v7-1-0-grokstudy.netlify.app |
+| Surge | https://canonsofdort-20270101-v8-0-0-grokstudy.surge.sh |
+| Netlify | https://canonsofdort-20270101-v8-0-0-grokstudy.netlify.app |
 | 源代码仓库 | https://github.com/07-Je-Grok-Love-Personal-20260928/CanonsOfDort-GROKstudy |
 
-v1.0–v7.0.0 的标签、Release 与已冻结的 Surge / Netlify 站点均保留，互不覆盖。
+v1.0–v7.1.0 的标签、Release 与已冻结的 Surge / Netlify 站点均保留，互不覆盖。
 
 ## 🏷️ 版本历史
 
 | 版本 | 日期（UTC+8） | 链接 | 更新说明 |
 |---|---|---|---|
-| **v7.1.0** | 2027-01-01 | [Surge](https://canonsofdort-20270101-v7-1-0-grokstudy.surge.sh) · [Netlify](https://canonsofdort-20270101-v7-1-0-grokstudy.netlify.app) · [GitHub Pages](https://07-je-grok-love-personal-20260928.github.io/CanonsOfDort-GROKstudy/) · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/CanonsOfDort-GROKstudy/releases/tag/v7.1.0) | 彻底修复顶部导航点击下拉菜单在手机端/Safari/WebKit 被 `.topbar` 的 `contain: layout style` 与 `.nav` 横向滚动裁切及移动端地址栏 `resize` 误关闭的问题：移除 `.topbar` 的 `contain: layout style`，并将展开的 `.ndd` 动态 Portal 挂载至 `document.body`（`position: fixed` + 视口防溢出定位），6 组顶栏按钮在手机 375px 与桌面 1440px Playwright 实测 100% 可点击展开/跳转/关闭；彻底移除条文框内残余的 CSS `::before`「原文 · ccifellowship.org」胶囊；对标海德堡 v15 将配色主题扩展至 **10 套精选色板 × 亮/暗（20 种主题）** 并入右下角 2 点纵向悬浮栏（5×2 整齐网格 + 图标化目录开关 `☰`）；扩展欧陆改革宗 6 类语义引擎覆盖至解析/应用/金句框（全站 3,593 处内联标记，CCI 逐字原文 0 篡改）；修复 `topics.html` 4 处嵌套经文引用（全站 0 嵌套）；17 页 × 8 视口 0 溢出，4× CPU 限速 60–61 fps / CLS 0。 |
+| **v8.0.0** | 2027-01-01 | [Surge](https://canonsofdort-20270101-v8-0-0-grokstudy.surge.sh) · [Netlify](https://canonsofdort-20270101-v8-0-0-grokstudy.netlify.app) · [GitHub Pages](https://07-je-grok-love-personal-20260928.github.io/CanonsOfDort-GROKstudy/) · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/CanonsOfDort-GROKstudy/releases/tag/v8.0.0) | 全面吸收海德堡 v15 与圣经总览 v20/v21 精华：① **100% 经文弹出（含单节/跨章/单章/多章标签页）+ 6 个可切换圣经来源**（本地离线 RCUV 2010 主源 + FHL RCUV/CUV/TCV/吕振中 + Bolls CUVS，全自动回退本地，565 键含 11 整章、777 处引用、0 失败、0 嵌套）；② **右上角统一设置按钮（`🎨`）**：整合 **16 套精选主题**（12 浅色 + 4 深色，默认「晨曦米白」，每钮以自身色底呈现）、**12 套语义标记体系 × 12 套独立标记配色（144 种组合 + 纯净无标）**、`linear-gradient(to bottom)` + `box-decoration-break: clone` 跨行不断裂、6 个圣经来源、字号/行距/字距/专注阅读标尺/进度条/背诵遮盖/已背重置；③ 升级词边界防拆词语义引擎（全站 3,026 处标注，CCI 逐字原文 0 篡改，0 泄漏）；右下角 2 点纵向悬浮栏轻盈若隐若现仅留 6 枚导航图标；17 页 × 8 视口 0 溢出，4× CPU 限速 56–61 fps / CLS 0，Lighthouse Performance 86–99、Best Practices 100、SEO 100、CLS 0。 |
+| v7.1.0 | 2027-01-01 | [Surge](https://canonsofdort-20270101-v7-1-0-grokstudy.surge.sh) · [Netlify](https://canonsofdort-20270101-v7-1-0-grokstudy.netlify.app) · [GitHub Pages](https://07-je-grok-love-personal-20260928.github.io/CanonsOfDort-GROKstudy/) · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/CanonsOfDort-GROKstudy/releases/tag/v7.1.0) | 彻底修复顶部导航点击下拉菜单在手机端/Safari/WebKit 被 `.topbar` 的 `contain: layout style` 与 `.nav` 横向滚动裁切及移动端地址栏 `resize` 误关闭的问题：移除 `.topbar` 的 `contain: layout style`，并将展开的 `.ndd` 动态 Portal 挂载至 `document.body`（`position: fixed` + 视口防溢出定位），6 组顶栏按钮在手机 375px 与桌面 1440px Playwright 实测 100% 可点击展开/跳转/关闭；彻底移除条文框内残余的 CSS `::before`「原文 · ccifellowship.org」胶囊；对标海德堡 v15 将配色主题扩展至 **10 套精选色板 × 亮/暗（20 种主题）** 并入右下角 2 点纵向悬浮栏（5×2 整齐网格 + 图标化目录开关 `☰`）；扩展欧陆改革宗 6 类语义引擎覆盖至解析/应用/金句框（全站 3,593 处内联标记，CCI 逐字原文 0 篡改）；修复 `topics.html` 4 处嵌套经文引用（全站 0 嵌套）；17 页 × 8 视口 0 溢出，4× CPU 限速 60–61 fps / CLS 0。 |
 | v7.0.0 | 2026-12-31 | [Surge](https://canonsofdort-20261231-v7-0-0-grokstudy.surge.sh) · [Netlify](https://canonsofdort-20261231-v7-0-0-grokstudy.netlify.app) · [GitHub Pages](https://07-je-grok-love-personal-20260928.github.io/CanonsOfDort-GROKstudy/) · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/CanonsOfDort-GROKstudy/releases/tag/v7.0.0) | 海德堡 v15 范式全面升级（专为《多特信经》定制）：启用手机端 6 组顶栏导航（多特 / 专题 / 背景 / 相信 / 记忆 / 资料）、精简左上角仅留 `☰` 与 `🌷` 图标并将版本徽标移至页底；首页 1.1《五项总览》聚焦 59 条正面 + 34 条错谬速查背诵，原分析全景独立为 1.2《深度分析》（`analysis.html`）；全站 17 页实现 100% 横向平铺、移除厚重顶部 Hero、内联折叠箭头、清理行内来源标签、移除海德堡 Q/A 字母徽标；重做欧陆改革宗 6 类语义引擎（3,467 处内联标记，0 字篡改 CCI 逐字原文）与 10+1 套差异明显的标记风格一键切换（`🖍️` / `M` 键）；Playwright 17 页 × 8 视口（136 组合）0 溢出，4× CPU 限速 59–63 fps，Lighthouse Performance 92–99、CLS 0。 |
 | v6.0.0 | 2026-12-26 | [Surge](https://canonsofdort-20261226-v6-0-0-grokstudy.surge.sh) · [Netlify](https://canonsofdort-20261226-v6-0-0-grokstudy.netlify.app) · [GitHub Pages](https://07-je-grok-love-personal-20260928.github.io/CanonsOfDort-GROKstudy/) · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/CanonsOfDort-GROKstudy/releases/tag/v6.0.0) | 架构与排版大版本重构：参考《整本圣经》研读站重构 6 组编号下拉顶栏导航（①–⑥）、全站面包屑、侧栏目录「1级/2级/3级/全部」一键展开与分组全站索引；首页标题直入《多特信经》正文并将「怎样读本站：标记系统」移至文末；全面清理页中图例与冗赘括号并统一收归页底折叠脚注；新增《多特专题研读》（`topics.html`：普世福音呼召与宣教、圣约儿女与婴孩得救 I.17、牧养确据与防备双重极端，含 10 段 CCI 逐字原文与 50 处可点击和合本修订版 2010 经文）；全 5 套主题明暗对比度与原生 60fps 丝滑滚动深度优化（闲置机 Lighthouse Performance 93–100、CLS 0、4× CPU 限速 59–63 fps）。 |
 | v5.1.0 | 2026-12-25 | [Surge](https://canonsofdort-20261225-v5-1-0-grokstudy.surge.sh) · [Netlify](https://canonsofdort-20261225-v5-1-0-grokstudy.netlify.app) · [GitHub Pages](https://07-je-grok-love-personal-20260928.github.io/CanonsOfDort-GROKstudy/) · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/CanonsOfDort-GROKstudy/releases/tag/v5.1.0) | 全面优化版（21 项高/中/低优先级建议全部落地）：8 大模块新增可切换五模式图标记忆图；34 条错谬反驳全部补齐驳斥逻辑、对应正面条文直达链接与牧养提示；新增 1610《抗辩书》五点全译文对照、抗辩派会场反应与 1619–当代传承时间线、格劳秀斯与乌滕博加特人物卡；新增全站懒加载搜索（415 条索引）与 25 词条核心术语表（`glossary.html`）；三项对比新增 6 组 CCI 逐字原文对照；记忆页升级 5 分组 35 题测验+错题回顾、4 周研读计划与小组带领提纲；重构第五项横排流程图（1858×582）、修复手机宽图可读性与点击放大、修复目录「三」字截断与海德堡手机 Q 徽标孤行、新增历史页六幅示意图缩略图、顶栏滚动箭头与手机水平时代刻度条。 |
